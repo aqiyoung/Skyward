@@ -159,6 +159,7 @@
   "core": "Cœur",
   "tabAnimation": "Animation des onglets",
   "desc": "Un client proxy multiplateforme basé sur ClashMeta, simple d’utilisation, open source et sans publicité.",
+  "descRust": "Un client proxy multiplateforme propulsé par un cœur Rust développé en interne, simple d’utilisation, open source et sans publicité.",
   "startVpn": "Démarrage du VPN…",
   "stopVpn": "Arrêt du VPN…",
   "localNetworkDeniedTip": "Autorisation du réseau local refusée : la pile gvisor est utilisée, le LAN est inaccessible.",

@@ -159,6 +159,7 @@
   "core": "Núcleo",
   "tabAnimation": "Animación de pestañas",
   "desc": "Un cliente proxy multiplataforma basado en ClashMeta, sencillo de usar, de código abierto y sin anuncios.",
+  "descRust": "Un cliente proxy multiplataforma con un núcleo Rust propio, sencillo de usar, de código abierto y sin anuncios.",
   "startVpn": "Iniciando VPN…",
   "stopVpn": "Deteniendo VPN…",
   "localNetworkDeniedTip": "Permiso de red local denegado: con la pila gvisor, la LAN no es accesible.",

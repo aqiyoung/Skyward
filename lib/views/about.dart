@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:skyward/common/common.dart';
 import 'package:skyward/enum/enum.dart';
 import 'package:skyward/providers/providers.dart';
+import 'package:skyward/state.dart';
 import 'package:skyward/ui/icons/icons.dart';
 import 'package:skyward/ui/ui.dart';
 import 'package:material_ui/material_ui.dart';
@@ -103,6 +104,11 @@ class _AboutViewState extends ConsumerState<AboutView> {
   @override
   Widget build(BuildContext context) {
     final appLocalizations = context.appLocalizations;
+    // The Rust build ships a from-scratch Rust core, not mihomo: its
+    // description and credits must not name ClashMeta. Same package-name
+    // check the update flow uses to keep Go tags off a Rust app.
+    final isRustCore = globalState.hasPackageInfo &&
+        globalState.packageInfo.packageName.endsWith('.rust');
     // A pushed page reached from Settings: it carries a back button, so it
     // keeps the ordinary inline bar title beside that button (← 关于 Skyward)
     // rather than the tabs' fixed large title. A large title here would only
@@ -114,6 +120,7 @@ class _AboutViewState extends ConsumerState<AboutView> {
       ),
       children: [
         _AboutHero(
+          isRustCore: isRustCore,
           onEnterDeveloperMode: () {
             ref
                 .read(appSettingProvider.notifier)
@@ -179,10 +186,9 @@ class _AboutViewState extends ConsumerState<AboutView> {
         generateSection(
           title: appLocalizations.acknowledgments,
           items: [
-            // FlClash is the upstream this build forked from and mihomo is the
-            // core it runs on — both belong in the same credit, so the footer
-            // below can name them together rather than split the story across
-            // two sections. The icon designers close the section: one credit
+            // FlClash is the upstream this build forked from; mihomo is the
+            // core the Go build runs on and has no place in the Rust build's
+            // credits. The icon designers close the section: one credit
             // block for everything Skyward stands on and the people behind it.
             _buildLogoLinkItem(
               asset: 'assets/images/avatar/flclash.png',
@@ -190,12 +196,13 @@ class _AboutViewState extends ConsumerState<AboutView> {
               url: 'https://github.com/chen08209/FlClash',
               label: 'github.com/chen08209/FlClash',
             ),
-            _buildLinkItem(
-              glyph: AppGlyphs.cpu,
-              title: 'mihomo (Clash.Meta)',
-              url: 'https://github.com/MetaCubeX/mihomo',
-              label: 'github.com/MetaCubeX/mihomo',
-            ),
+            if (!isRustCore)
+              _buildLinkItem(
+                glyph: AppGlyphs.cpu,
+                title: 'mihomo (Clash.Meta)',
+                url: 'https://github.com/MetaCubeX/mihomo',
+                label: 'github.com/MetaCubeX/mihomo',
+              ),
             _buildContributors(appLocalizations.appIconDesign),
           ],
         ),
@@ -279,9 +286,10 @@ class _ContributorDivider extends StatelessWidget {
 }
 
 class _AboutHero extends StatelessWidget {
+  final bool isRustCore;
   final VoidCallback onEnterDeveloperMode;
 
-  const _AboutHero({required this.onEnterDeveloperMode});
+  const _AboutHero({required this.isRustCore, required this.onEnterDeveloperMode});
 
   static const _logoSize = 96.0;
 
@@ -317,7 +325,7 @@ class _AboutHero extends StatelessWidget {
           ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 420),
             child: Text(
-              appLocalizations.desc,
+              isRustCore ? appLocalizations.descRust : appLocalizations.desc,
               textAlign: TextAlign.center,
               style: AppTextStyle.subheadline
                   .of(context)

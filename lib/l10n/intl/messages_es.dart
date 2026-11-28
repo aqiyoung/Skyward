@@ -858,6 +858,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "desc": MessageLookupByLibrary.simpleMessage(
       "Un cliente proxy multiplataforma basado en ClashMeta, sencillo de usar, de código abierto y sin anuncios.",
     ),
+    "descRust": MessageLookupByLibrary.simpleMessage(
+      "Un cliente proxy multiplataforma con un núcleo Rust propio, sencillo de usar, de código abierto y sin anuncios.",
+    ),
     "destination": MessageLookupByLibrary.simpleMessage("Destino"),
     "destinationGeoIP": MessageLookupByLibrary.simpleMessage(
       "GeoIP de destino",

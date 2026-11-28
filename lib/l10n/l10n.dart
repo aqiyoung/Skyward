@@ -1271,6 +1271,16 @@ class AppLocalizations {
     );
   }
 
+  /// `A multi-platform proxy client powered by a from-scratch Rust core, simple and easy to use, open-source and ad-free.`
+  String get descRust {
+    return Intl.message(
+      'A multi-platform proxy client powered by a from-scratch Rust core, simple and easy to use, open-source and ad-free.',
+      name: 'descRust',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Starting VPN…`
   String get startVpn {
     return Intl.message('Starting VPN…', name: 'startVpn', desc: '', args: []);
