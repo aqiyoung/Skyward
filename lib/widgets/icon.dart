@@ -350,6 +350,17 @@ abstract final class GroupIconSource {
     return logo;
   }
 
+  /// The bundled brand mark for a connection's process name, when one
+  /// matches. Process names are hostnames (`api.openai.com`) or Android
+  /// packages (`org.telegram.messenger`); the same keyword table that dresses
+  /// routing groups recognises both, so a request can wear its service's logo
+  /// instead of a generic Android placeholder.
+  static String? processIcon(String process) {
+    if (process.isEmpty) return null;
+    final guessed = _guess(process.toLowerCase(), _serviceKeywords);
+    return guessed == null ? null : '$_dir$guessed';
+  }
+
   /// `<地区>-自动选择` is how the default config names the url-test group it
   /// builds beside each region, and it wears the same picture as the rest.
   static String? _regionAuto(String name) =>
@@ -994,6 +1005,16 @@ class _PackageIconState extends State<PackageIcon> {
 
   void _loadIcon() {
     final generation = _generation;
+    // A connection's process is often a hostname rather than an installed
+    // package, so the Android icon lookup would miss it. Prefer the bundled
+    // brand mark when the name matches a known service.
+    final brand = GroupIconSource.processIcon(widget.packageName);
+    if (brand != null) {
+      setState(() {
+        _icon = AssetImage(brand);
+      });
+      return;
+    }
     app?.getPackageIcon(widget.packageName).then((icon) {
       if (!mounted ||
           generation != _generation ||

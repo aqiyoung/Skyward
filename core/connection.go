@@ -41,17 +41,22 @@ func handleResetTraffic() {
 	statistic.DefaultManager.ResetStatistic()
 }
 
-func handleGetConnections() []*requestSnapshot {
+type connectionSnapshot struct {
+	Connections []*requestSnapshot `json:"connections"`
+}
+
+func handleGetConnections() *connectionSnapshot {
 	// The live-connections page used to get the raw tracker snapshot, which
 	// never carries the app name -- only the RequestMessage event did. Give
-	// every connection the same process-attributed snapshot so the list and
-	// the request history show the same logo.
+	// every connection the same process-attributed snapshot, in the shape the
+	// host expects (`{"connections": [...]}`), so the list and the request
+	// history show the same logo.
 	connections := make([]*requestSnapshot, 0)
 	statistic.DefaultManager.Range(func(track statistic.Tracker) bool {
 		connections = append(connections, snapshotRequest(track.Info(), tun.FindPackageName))
 		return true
 	})
-	return connections
+	return &connectionSnapshot{Connections: connections}
 }
 
 func handleGetConnectionCount() int {
