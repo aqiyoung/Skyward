@@ -180,25 +180,18 @@ class _PortFormState extends ConsumerState<_PortForm> {
               FormRow(
                 title: field.label(appLocalizations),
                 invalid: issues.containsKey(field),
-                trailing: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  spacing: 8,
-                  children: [
-                    FormRowTextField(
-                      controller: field.controller,
-                      hintText: appLocalizations.required,
-                      keyboardType: TextInputType.number,
-                      textInputAction: field == _fields.last
-                          ? TextInputAction.done
-                          : TextInputAction.next,
-                      inputFormatters: TextInputLimits.digitsOnly(
-                        TextInputLimits.port,
-                      ),
-                      onChanged: (_) => setState(() {}),
-                      onFieldSubmitted: (_) => _handleUpdate(),
-                    ),
-                    const GlyphIcon(AppGlyphs.chevronForward, size: 16),
-                  ],
+                trailing: FormRowTextField(
+                  controller: field.controller,
+                  hintText: appLocalizations.required,
+                  keyboardType: TextInputType.number,
+                  textInputAction: field == _fields.last
+                      ? TextInputAction.done
+                      : TextInputAction.next,
+                  inputFormatters: TextInputLimits.digitsOnly(
+                    TextInputLimits.port,
+                  ),
+                  onChanged: (_) => setState(() {}),
+                  onFieldSubmitted: (_) => _handleUpdate(),
                 ),
               ),
           ],
