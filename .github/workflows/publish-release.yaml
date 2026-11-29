@@ -77,7 +77,10 @@ jobs:
         run: |
           set -euo pipefail
           case "$CHANNEL" in
-            stable) pick='[.[] | select(.prerelease == false)]' ;;
+            # The Rust core publishes its own non-prerelease `-rust` tags;
+            # they are a different product line and must not become the
+            # baseline for the Go core's stable changelog.
+            stable) pick='[.[] | select(.prerelease == false and (.tag_name | contains("rust") | not))]' ;;
             *) pick='[.[] | select(.prerelease == true and (.tag_name | startswith("v")))]' ;;
           esac
           previous=$(gh api "repos/${GITHUB_REPOSITORY}/releases?per_page=100" \
@@ -94,19 +97,22 @@ jobs:
             # API for the messages of the commits it actually returns and pull
             # the trailers out of them; the same source release_changelog.mjs
             # uses.
-            entries=$(gh api "repos/${GITHUB_REPOSITORY}/compare/${previous}...${commit}" \
-              --jq '.commits[].commit.message' 2>/dev/null \
+            messages=$(gh api "repos/${GITHUB_REPOSITORY}/compare/${previous}...${commit}" \
+              --jq '.commits[].commit.message' 2>/dev/null || true)
+            # Prefer the Chinese trailer, but always fall back to the English
+            # subject so a release never ships without an update log just
+            # because the commits omitted Changelog-Zh.
+            entries=$(printf '%s\n' "$messages" \
               | sed -n 's/^Changelog-Zh:[[:space:]]*//p' \
               | awk 'NF { print "- " $0 }' \
               | tac | awk 'NR<=40' || true)
             if [ -z "$entries" ]; then
-              echo "::notice::the compare API carried no Changelog-Zh trailer; trying the local range"
-              git fetch --tags --quiet || true
-              entries=$(git log --no-merges --reverse \
-                --format='%h%x00%(trailers:key=Changelog-Zh,valueonly)' \
-                "$previous..$commit" 2>/dev/null \
-                | awk -F'\0' 'NF > 1 && $2 != "" { print "- " $2 }' \
+              entries=$(printf '%s\n' "$messages" \
+                | awk 'NF && $0 !~ /^Changelog-/ { line=$0; sub(/[[:space:]]*$/, "", line); print "- " line }' \
                 | tac | awk 'NR<=40' || true)
+              if [ -n "$entries" ]; then
+                echo "changelog source: English commit subjects (no Changelog-Zh trailer)"
+              fi
             fi
           else
             echo "::notice::no earlier release of this channel; the changelog starts here"
