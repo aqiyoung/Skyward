@@ -39,8 +39,53 @@ class _TrafficStatisticsViewState extends ConsumerState<TrafficStatisticsView> {
   TrafficPeriod _period = TrafficPeriod.day;
   TrafficRankKind _kind = TrafficRankKind.domain;
 
+  /// `_kind` is a parameter of trafficStatisticsProvider, so tapping a ranking
+  /// tab creates a fresh provider that briefly reports loading. Without this
+  /// cache the body collapses to a small spinner: the ListView's content
+  /// height drops, its scroll offset is clamped, and the page jumps to the
+  /// top. Keep rendering the last good data until the new one arrives.
+  TrafficStatistics? _lastData;
+
   void _refresh() {
     ref.invalidate(trafficStatisticsProvider);
+  }
+
+  Widget _statisticsBody(
+    TrafficStatistics data,
+    ColorScheme cs,
+    Map<String, String> groupIcons,
+  ) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _OverviewCard(data: data),
+        const SizedBox(height: 12),
+        _TrendCard(
+          data: data,
+          downloadColor: cs.primary,
+          uploadColor: cs.tertiary,
+        ),
+        const SizedBox(height: 16),
+        _SectionLabel(context.appLocalizations.ruleHits),
+        const SizedBox(height: 8),
+        _RuleHits(hits: data.ruleHits),
+        const SizedBox(height: 16),
+        _SectionLabel(context.appLocalizations.trafficRanking),
+        const SizedBox(height: 8),
+        SegmentedControl<TrafficRankKind>(
+          segments: [
+            (TrafficRankKind.domain, context.appLocalizations.domain),
+            (TrafficRankKind.rule, context.appLocalizations.rule),
+            (TrafficRankKind.node, context.appLocalizations.nodes),
+            (TrafficRankKind.config, context.appLocalizations.configuration),
+          ],
+          value: _kind,
+          onChanged: (v) => setState(() => _kind = v),
+        ),
+        const SizedBox(height: 8),
+        _Ranking(items: data.ranking, kind: _kind, groupIcons: groupIcons),
+      ],
+    );
   }
 
   @override
@@ -82,48 +127,18 @@ class _TrafficStatisticsViewState extends ConsumerState<TrafficStatisticsView> {
             _DateStrip(period: _period, range: range),
             const SizedBox(height: 12),
             stats.when(
-              data: (data) => Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  _OverviewCard(data: data),
-                  const SizedBox(height: 12),
-                  _TrendCard(
-                    data: data,
-                    downloadColor: cs.primary,
-                    uploadColor: cs.tertiary,
-                  ),
-                  const SizedBox(height: 16),
-                  _SectionLabel(context.appLocalizations.ruleHits),
-                  const SizedBox(height: 8),
-                  _RuleHits(hits: data.ruleHits),
-                  const SizedBox(height: 16),
-                  _SectionLabel(context.appLocalizations.trafficRanking),
-                  const SizedBox(height: 8),
-                  SegmentedControl<TrafficRankKind>(
-                    segments: [
-                      (TrafficRankKind.domain, context.appLocalizations.domain),
-                      (TrafficRankKind.rule, context.appLocalizations.rule),
-                      (TrafficRankKind.node, context.appLocalizations.nodes),
-                      (
-                        TrafficRankKind.config,
-                        context.appLocalizations.configuration,
-                      ),
-                    ],
-                    value: _kind,
-                    onChanged: (v) => setState(() => _kind = v),
-                  ),
-                  const SizedBox(height: 8),
-                  _Ranking(
-                    items: data.ranking,
-                    kind: _kind,
-                    groupIcons: groupIcons,
-                  ),
-                ],
-              ),
-              loading: () => const Padding(
-                padding: EdgeInsets.all(48),
-                child: Center(child: CommonCircleLoading.page()),
-              ),
+              data: (data) {
+                _lastData = data;
+                return _statisticsBody(data, cs, groupIcons);
+              },
+              // Keep the previous body mounted so the ListView never shrinks
+              // to a spinner and yanks the reader back to the top.
+              loading: () => _lastData == null
+                  ? const Padding(
+                      padding: EdgeInsets.all(48),
+                      child: Center(child: CommonCircleLoading.page()),
+                    )
+                  : _statisticsBody(_lastData!, cs, groupIcons),
               error: (error, _) => Padding(
                 padding: const EdgeInsets.all(48),
                 child: Center(child: Text('$error')),
