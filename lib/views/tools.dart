@@ -18,12 +18,17 @@ import 'package:skyward/widgets/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'config/ad_block.dart';
 import 'config/advanced.dart';
 import 'config/network.dart';
 import 'developer.dart';
 
 class ToolsView extends ConsumerStatefulWidget {
-  const ToolsView({super.key, this.label = PageLabel.tools});
+  const ToolsView({
+    super.key,
+    this.label = PageLabel.tools,
+    this.liteAndroid = false,
+  });
 
   /// Which dock label this page was opened under. The dashboard's mobile
   /// fourth tab calls it "Mine", so the heading follows that label instead of
@@ -31,6 +36,7 @@ class ToolsView extends ConsumerStatefulWidget {
   /// its own tab, so this page no longer carries a settings-only search
   /// button in the bar.
   final PageLabel label;
+  final bool liteAndroid;
 
   @override
   ConsumerState<ToolsView> createState() => _ToolViewState();
@@ -40,7 +46,9 @@ class _ToolViewState extends ConsumerState<ToolsView> {
   Widget _buildNavigationMenuItem(NavigationItem navigationItem) {
     return ListItem.open(
       leading: IconWell(navigationItem.glyph),
-      title: Text(navigationItem.label.label),
+      title: Text(
+        navigationItem.label.localizedLabel(androidLite: widget.liteAndroid),
+      ),
       widget: navigationItem.builder(context),
       forceFull: navigationItem.modes.contains(NavigationItemMode.moreFull),
     );
@@ -67,6 +75,18 @@ class _ToolViewState extends ConsumerState<ToolsView> {
     );
   }
 
+  Widget _getLiteSettingList() {
+    return generateSection(
+      title: context.appLocalizations.settings,
+      items: const [
+        _NetworkItem(),
+        _AdBlockItem(),
+        _PreferencesItem(),
+        _DiagnosticsItem(),
+      ],
+    );
+  }
+
   /// What the tab ends on: one way into the about page, and the build it is —
   /// the row that also asks whether a newer one exists.
   Widget _getAboutList() {
@@ -84,25 +104,28 @@ class _ToolViewState extends ConsumerState<ToolsView> {
 
   @override
   Widget build(BuildContext context) {
-    final developerMode = ref.watch(
-      appSettingProvider.select((state) => state.developerMode),
-    );
-    final items = [
-      Consumer(
-        builder: (_, ref, _) {
-          final state = ref.watch(moreToolsSelectorStateProvider);
-          if (state.navigationItems.isEmpty) {
-            return Container();
-          }
-          return generateSection(
-            leadingGap: false,
-            items: state.navigationItems.map(_buildNavigationMenuItem),
-          );
-        },
-      ),
-      _getSettingList(developerMode),
-      _getAboutList(),
-    ];
+    final items = widget.liteAndroid
+        ? [_getLiteSettingList(), _getAboutList()]
+        : [
+            Consumer(
+              builder: (_, ref, _) {
+                final state = ref.watch(moreToolsSelectorStateProvider);
+                if (state.navigationItems.isEmpty) {
+                  return Container();
+                }
+                return generateSection(
+                  leadingGap: false,
+                  items: state.navigationItems.map(_buildNavigationMenuItem),
+                );
+              },
+            ),
+            _getSettingList(
+              ref.watch(
+                appSettingProvider.select((state) => state.developerMode),
+              ),
+            ),
+            _getAboutList(),
+          ];
     // On a phone the heading moves into the page and the bar is left empty.
     // Desktop and compact sheets keep the ordinary bar title and layout.
     final largeTitle =
@@ -123,11 +146,13 @@ class _ToolViewState extends ConsumerState<ToolsView> {
     );
     return CommonScaffold(
       rowSeparators: false,
-      title: widget.label.label,
+      title: widget.label.localizedLabel(androidLite: widget.liteAndroid),
       largeTitle: largeTitle,
       body: largeTitle
           ? PageLargeTitle(
-              title: widget.label.label,
+              title: widget.label.localizedLabel(
+                androidLite: widget.liteAndroid,
+              ),
               statusBarTop: statusBarTop,
               body: body,
             )
@@ -319,6 +344,19 @@ class _NetworkItem extends StatelessWidget {
         title: appLocalizations.network,
         body: const NetworkListView(),
       ),
+    );
+  }
+}
+
+class _AdBlockItem extends StatelessWidget {
+  const _AdBlockItem();
+
+  @override
+  Widget build(BuildContext context) {
+    return ListItem.open(
+      leading: const IconWell(AppGlyphs.filter),
+      title: Text(context.appLocalizations.rulePresetAdBlock),
+      widget: const AdBlockView(),
     );
   }
 }

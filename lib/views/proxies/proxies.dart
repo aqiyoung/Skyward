@@ -156,6 +156,9 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
     final style = ref.watch(proxiesStyleSettingProvider);
     final isLoading = ref.watch(loadingProvider(LoadingTag.proxies));
     final picker = widget.picker;
+    final pageTitle = system.isAndroid && !picker
+        ? context.appLocalizations.nodes
+        : context.appLocalizations.proxies;
     final primaryAction = _buildPrimaryAction();
     final menuItems = picker
         ? <CommonPopupMenuItem>[]
@@ -199,12 +202,12 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
       searchActions: largeTitle ? const [] : [?primaryAction],
       iconActions: largeTitle ? const [] : iconActions,
       menuItems: largeTitle ? const [] : menuItems,
-      title: context.appLocalizations.proxies,
+      title: pageTitle,
       searchState: largeTitle ? null : AppBarSearchState(onSearch: _onSearch),
       largeTitle: largeTitle,
       body: largeTitle
           ? PageLargeTitle(
-              title: context.appLocalizations.proxies,
+              title: pageTitle,
               statusBarTop: statusBarTop,
               actions: [?primaryAction, ...iconActions],
               menuItems: menuItems,

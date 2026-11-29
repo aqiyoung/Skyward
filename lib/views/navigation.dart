@@ -12,7 +12,34 @@ class Navigation implements NavigationPort {
   List<NavigationItem> getItems({
     bool openLogs = false,
     bool hasProxies = false,
+    bool androidLite = false,
   }) {
+    if (androidLite) {
+      return [
+        NavigationItem(
+          glyph: AppGlyphs.dashboard,
+          label: PageLabel.dashboard,
+          builder: (_) => const LiteDashboardView(
+            key: GlobalObjectKey(PageLabel.dashboard),
+          ),
+        ),
+        NavigationItem(
+          glyph: AppGlyphs.proxies,
+          label: PageLabel.proxies,
+          builder: (_) =>
+              const ProxiesView(key: GlobalObjectKey(PageLabel.proxies)),
+        ),
+        NavigationItem(
+          glyph: AppGlyphs.settings,
+          label: PageLabel.mine,
+          builder: (_) => const ToolsView(
+            key: GlobalObjectKey(PageLabel.mine),
+            label: PageLabel.mine,
+            liteAndroid: true,
+          ),
+        ),
+      ];
+    }
     return [
       NavigationItem(
         glyph: AppGlyphs.dashboard,

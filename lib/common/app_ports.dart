@@ -36,7 +36,11 @@ abstract interface class TrayPort {
 }
 
 abstract interface class NavigationPort {
-  List<NavigationItem> getItems({bool openLogs, bool hasProxies});
+  List<NavigationItem> getItems({
+    bool openLogs = false,
+    bool hasProxies = false,
+    bool androidLite = false,
+  });
 }
 
 WindowPort? windowPort;

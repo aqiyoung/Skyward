@@ -4,6 +4,7 @@ export 'backup_and_restore.dart';
 export 'connection/connections.dart';
 export 'connection/requests.dart';
 export 'dashboard/dashboard.dart';
+export 'dashboard/lite.dart';
 export 'developer.dart';
 export 'disclaimer.dart';
 export 'dns_queries.dart';

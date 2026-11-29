@@ -195,7 +195,10 @@ class _HomeShellState extends ConsumerState<_HomeShell> {
     _dockHides = style != NavigationBarStyle.capsule;
     final dockDestinations = [
       for (final item in navigationItems)
-        NavigationDockDestination(glyph: item.glyph, label: item.label.label),
+        NavigationDockDestination(
+          glyph: item.glyph,
+          label: item.label.localizedLabel(androidLite: system.isAndroid),
+        ),
     ];
     return Material(
       color: SurfaceLevel.page.colorOf(context.colorScheme),
@@ -290,7 +293,9 @@ class _HomeShellState extends ConsumerState<_HomeShell> {
                         glyph: item.glyph,
                         filled: index == state.currentIndex,
                       ),
-                      label: item.label.label,
+                      label: item.label.localizedLabel(
+                        androidLite: system.isAndroid,
+                      ),
                     ),
                 ],
                 selectedIndex: state.currentIndex,

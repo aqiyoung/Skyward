@@ -5,11 +5,15 @@ import 'package:material_ui/material_ui.dart';
 import 'app_localizations.dart';
 
 extension PageLabelL10n on PageLabel {
-  String get label {
+  String get label => localizedLabel();
+
+  String localizedLabel({bool androidLite = false}) {
     final appLocalizations = currentAppLocalizations;
     return switch (this) {
-      PageLabel.dashboard => appLocalizations.dashboard,
-      PageLabel.proxies => appLocalizations.proxies,
+      PageLabel.dashboard =>
+        androidLite ? appLocalizations.proxies : appLocalizations.dashboard,
+      PageLabel.proxies =>
+        androidLite ? appLocalizations.nodes : appLocalizations.proxies,
       PageLabel.profiles => appLocalizations.profiles,
       PageLabel.tools => appLocalizations.tools,
       PageLabel.logs => appLocalizations.logs,
@@ -17,7 +21,8 @@ extension PageLabelL10n on PageLabel {
       PageLabel.resources => appLocalizations.resources,
       PageLabel.connections => appLocalizations.liveConnections,
       PageLabel.dns => appLocalizations.dnsQueries,
-      PageLabel.mine => appLocalizations.mine,
+      PageLabel.mine =>
+        androidLite ? appLocalizations.settings : appLocalizations.mine,
       PageLabel.search => appLocalizations.search,
     };
   }
