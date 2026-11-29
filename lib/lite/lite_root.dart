@@ -1,13 +1,12 @@
-import 'dart:ui' show ImageFilter;
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:skyward/enum/enum.dart';
 import 'package:skyward/lite/lite_dashboard.dart';
 import 'package:skyward/lite/lite_groups.dart';
 import 'package:skyward/lite/lite_settings.dart';
+import 'package:skyward/lite/lite_style.dart';
 import 'package:skyward/lite/lite_subscriptions.dart';
 import 'package:skyward/providers/providers.dart';
-import 'package:skyward/state.dart';
 import 'package:skyward/ui/navigator.dart';
 
 class LiteRoot extends ConsumerStatefulWidget {
@@ -20,6 +19,7 @@ class LiteRoot extends ConsumerStatefulWidget {
 class _LiteRootState extends ConsumerState<LiteRoot> {
   int _selectedIndex = 0;
   bool _connectionBusy = false;
+  bool _contentScrolled = false;
 
   void _navigateTo(int index) {
     if (index < 0 || index > 2 || index == _selectedIndex) return;
@@ -44,25 +44,37 @@ class _LiteRootState extends ConsumerState<LiteRoot> {
 
   @override
   Widget build(BuildContext context) {
+    final palette = LitePalette.of(context);
     return Scaffold(
-      backgroundColor: LiteHomeColors.background,
+      backgroundColor: palette.page,
       body: Stack(
         children: [
-          const Positioned.fill(child: _LiteRootBackdrop()),
+          const Positioned.fill(child: LiteAtmosphere()),
           Positioned.fill(
             bottom: 102,
-            child: IndexedStack(
-              index: _selectedIndex,
-              children: [
-                LiteDashboardView(
-                  onNavigate: _navigateTo,
-                  onOpenSubscriptions: _openSubscriptions,
-                  onToggleProxy: _toggleProxy,
-                  connectionBusy: _connectionBusy,
-                ),
-                LiteGroupsView(onOpenSubscriptions: _openSubscriptions),
-                const LiteSettingsView(),
-              ],
+            child: NotificationListener<ScrollNotification>(
+              onNotification: (notification) {
+                if (notification.metrics.axis == Axis.vertical) {
+                  final scrolled = notification.metrics.pixels > 20;
+                  if (scrolled != _contentScrolled) {
+                    setState(() => _contentScrolled = scrolled);
+                  }
+                }
+                return false;
+              },
+              child: IndexedStack(
+                index: _selectedIndex,
+                children: [
+                  LiteDashboardView(
+                    onNavigate: _navigateTo,
+                    onOpenSubscriptions: _openSubscriptions,
+                    onToggleProxy: _toggleProxy,
+                    connectionBusy: _connectionBusy,
+                  ),
+                  LiteGroupsView(onOpenSubscriptions: _openSubscriptions),
+                  const LiteSettingsView(),
+                ],
+              ),
             ),
           ),
           Positioned(
@@ -71,6 +83,7 @@ class _LiteRootState extends ConsumerState<LiteRoot> {
             bottom: 0,
             child: _LiteDock(
               selectedIndex: _selectedIndex,
+              contentScrolled: _contentScrolled,
               onSelected: _navigateTo,
             ),
           ),
@@ -80,81 +93,15 @@ class _LiteRootState extends ConsumerState<LiteRoot> {
   }
 }
 
-class _LiteRootBackdrop extends StatelessWidget {
-  const _LiteRootBackdrop();
-
-  @override
-  Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        const DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [Color(0xFFFCFBFA), Color(0xFFF7F3F1), Color(0xFFF2F3F4)],
-            ),
-          ),
-          child: SizedBox.expand(),
-        ),
-        Positioned(
-          top: -105,
-          right: -92,
-          child: _GlowOrb(
-            size: 280,
-            color: LiteHomeColors.orange.withOpacity(.12),
-          ),
-        ),
-        Positioned(
-          top: 365,
-          left: -145,
-          child: _GlowOrb(
-            size: 300,
-            color: const Color(0xFFDFE9F0).withOpacity(.42),
-          ),
-        ),
-        Positioned(
-          bottom: 30,
-          right: -120,
-          child: _GlowOrb(
-            size: 250,
-            color: LiteHomeColors.accent.withOpacity(.08),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _GlowOrb extends StatelessWidget {
-  const _GlowOrb({required this.size, required this.color});
-
-  final double size;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return ImageFiltered(
-      imageFilter: ImageFilter.blur(sigmaX: 34, sigmaY: 34),
-      child: Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          gradient: RadialGradient(
-            colors: [color, color.withOpacity(.06), Colors.transparent],
-            stops: const [0, .55, 1],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _LiteDock extends StatelessWidget {
-  const _LiteDock({required this.selectedIndex, required this.onSelected});
+class _LiteDock extends ConsumerWidget {
+  const _LiteDock({
+    required this.selectedIndex,
+    required this.contentScrolled,
+    required this.onSelected,
+  });
 
   final int selectedIndex;
+  final bool contentScrolled;
   final ValueChanged<int> onSelected;
 
   static const _icons = [
@@ -162,49 +109,60 @@ class _LiteDock extends StatelessWidget {
     Icons.hub_rounded,
     Icons.settings_rounded,
   ];
-  static const _labels = ['代理', '节点', '设置'];
-
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final palette = LitePalette.of(context);
+    final labels = [
+      liteCopy(context, 'Proxy', '代理'),
+      liteCopy(context, 'Nodes', '节点'),
+      liteCopy(context, 'Settings', '设置'),
+    ];
+    final scale = ref.watch(
+      themeSettingProvider.select((state) => state.dockScale),
+    );
+    final hideLabelOnScroll = ref.watch(
+      themeSettingProvider.select((state) => state.dockHideLabelOnScroll),
+    );
+    final style = ref.watch(
+      appSettingProvider.select((state) => state.navigationBarStyle),
+    );
+    final hideLabels = hideLabelOnScroll && contentScrolled;
+    final isDocked = style == NavigationBarStyle.docked;
+    final isCapsule = style == NavigationBarStyle.capsule;
+    final horizontal = isDocked ? 0.0 : 18.0;
+    final dock = LitePanel(
+      padding: EdgeInsets.symmetric(horizontal: 7 * scale, vertical: 6 * scale),
+      radius: isDocked ? 22 : (isCapsule ? 38 : 28),
+      child: SizedBox(
+        height: 66 * scale,
+        child: Row(
+          children: [
+            for (var index = 0; index < labels.length; index++)
+              Expanded(
+                child: _LiteDockItem(
+                  icon: _icons[index],
+                  label: labels[index],
+                  selected: selectedIndex == index,
+                  showLabel: !hideLabels,
+                  scale: scale,
+                  palette: palette,
+                  onTap: () => onSelected(index),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
     return SafeArea(
       top: false,
-      minimum: const EdgeInsets.fromLTRB(18, 0, 18, 8),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(28),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
-          child: Container(
-            height: 68,
-            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 6),
-            decoration: BoxDecoration(
-              color: Colors.white.withOpacity(.70),
-              borderRadius: BorderRadius.circular(28),
-              border: Border.all(
-                color: Colors.white.withOpacity(.92),
-                width: 1.1,
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: const Color(0xFF614E47).withOpacity(.12),
-                  blurRadius: 24,
-                  offset: const Offset(0, 8),
-                ),
-              ],
-            ),
-            child: Row(
-              children: [
-                for (var index = 0; index < _labels.length; index++)
-                  Expanded(
-                    child: _LiteDockItem(
-                      icon: _icons[index],
-                      label: _labels[index],
-                      selected: selectedIndex == index,
-                      onTap: () => onSelected(index),
-                    ),
-                  ),
-              ],
-            ),
+      minimum: EdgeInsets.fromLTRB(horizontal, 0, horizontal, 8),
+      child: Align(
+        alignment: Alignment.bottomCenter,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            maxWidth: isCapsule ? 330 * scale : double.infinity,
           ),
+          child: dock,
         ),
       ),
     );
@@ -216,12 +174,18 @@ class _LiteDockItem extends StatelessWidget {
     required this.icon,
     required this.label,
     required this.selected,
+    required this.showLabel,
+    required this.scale,
+    required this.palette,
     required this.onTap,
   });
 
   final IconData icon;
   final String label;
   final bool selected;
+  final bool showLabel;
+  final double scale;
+  final LitePalette palette;
   final VoidCallback onTap;
 
   @override
@@ -235,32 +199,33 @@ class _LiteDockItem extends StatelessWidget {
           duration: const Duration(milliseconds: 180),
           decoration: BoxDecoration(
             color: selected
-                ? LiteHomeColors.accent.withOpacity(.10)
+                ? palette.accent.withOpacity(palette.isDark ? .18 : .12)
                 : Colors.transparent,
             borderRadius: BorderRadius.circular(21),
           ),
-          padding: const EdgeInsets.symmetric(vertical: 5),
+          padding: EdgeInsets.symmetric(vertical: 5 * scale),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
             children: [
               Icon(
                 icon,
-                size: 22,
-                color: selected ? LiteHomeColors.accent : LiteHomeColors.muted,
+                size: 22 * scale,
+                color: selected ? palette.accent : palette.muted,
               ),
-              const SizedBox(height: 3),
-              Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: selected
-                      ? LiteHomeColors.accent
-                      : LiteHomeColors.muted,
-                  fontSize: 10,
-                  fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+              if (showLabel) ...[
+                SizedBox(height: 3 * scale),
+                Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: selected ? palette.accent : palette.muted,
+                    fontSize: 10 * scale,
+                    fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+                  ),
                 ),
-              ),
+              ],
             ],
           ),
         ),

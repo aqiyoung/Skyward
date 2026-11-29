@@ -1,12 +1,10 @@
 import 'dart:async';
-import 'dart:ui' show ImageFilter;
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:skyward/enum/enum.dart';
 import 'package:skyward/models/models.dart';
 import 'package:skyward/providers/providers.dart';
-import 'package:skyward/state.dart';
+import 'package:skyward/lite/lite_style.dart';
 
 class LiteHomeColors {
   static const background = Color(0xFFF8F5F4);
@@ -18,6 +16,11 @@ class LiteHomeColors {
   static const green = Color(0xFF17894D);
   static const amber = Color(0xFFB67B19);
   static const glassBorder = Color(0xDFFFFFFF);
+
+  static Color inkOf(BuildContext context) => LitePalette.of(context).text;
+  static Color mutedOf(BuildContext context) => LitePalette.of(context).muted;
+  static Color glassBorderOf(BuildContext context) =>
+      LitePalette.of(context).border;
 }
 
 class LiteDashboardView extends ConsumerWidget {
@@ -57,7 +60,8 @@ class LiteDashboardView extends ConsumerWidget {
         : ref.watch(
             delayProvider(proxyName: selectedName, testUrl: group.testUrl),
           );
-    final isTesting = group != null &&
+    final isTesting =
+        group != null &&
         ref.watch(
           delayTestingGroupsProvider.select(
             (state) => state.contains(group.name),
@@ -68,7 +72,7 @@ class LiteDashboardView extends ConsumerWidget {
         ? LiteHomeColors.green
         : coreStatus == CoreStatus.connecting
         ? LiteHomeColors.amber
-        : LiteHomeColors.muted;
+        : LiteHomeColors.mutedOf(context);
     final statusLabel = isRunning
         ? '代理已连接'
         : coreStatus == CoreStatus.connecting
@@ -109,8 +113,8 @@ class LiteDashboardView extends ConsumerWidget {
                   : isRunning
                   ? '点击断开连接'
                   : '点击连接代理',
-              style: const TextStyle(
-                color: LiteHomeColors.muted,
+              style: TextStyle(
+                color: LiteHomeColors.mutedOf(context),
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
               ),
@@ -134,7 +138,9 @@ class LiteDashboardView extends ConsumerWidget {
                   .read(appSettingProvider.notifier)
                   .update((state) => state.copyWith(adBlock: value));
               unawaited(
-                ref.read(setupActionProvider.notifier).applyProfile(force: true),
+                ref
+                    .read(setupActionProvider.notifier)
+                    .applyProfile(force: true),
               );
             },
           ),
@@ -143,11 +149,7 @@ class LiteDashboardView extends ConsumerWidget {
     );
   }
 
-  String _selectedName(
-    String name,
-    Profile? profile,
-    List<Group> rawGroups,
-  ) {
+  String _selectedName(String name, Profile? profile, List<Group> rawGroups) {
     final index = rawGroups.indexWhere((group) => group.name == name);
     final currentSelection = index < 0 ? null : rawGroups[index].now;
     if (currentSelection != null && currentSelection.isNotEmpty) {
@@ -180,10 +182,10 @@ class _BrandHeader extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 10),
-        const Text(
+        Text(
           'Skyward',
           style: TextStyle(
-            color: LiteHomeColors.ink,
+            color: LiteHomeColors.inkOf(context),
             fontSize: 20,
             fontWeight: FontWeight.w800,
             letterSpacing: -.5,
@@ -219,10 +221,11 @@ class _HeaderAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = LitePalette.of(context);
     return Tooltip(
       message: tooltip,
       child: Material(
-        color: Colors.white.withOpacity(.58),
+        color: palette.surface.withOpacity(palette.isDark ? .70 : .62),
         shape: const CircleBorder(),
         child: InkWell(
           customBorder: const CircleBorder(),
@@ -230,7 +233,7 @@ class _HeaderAction extends StatelessWidget {
           child: SizedBox(
             width: 42,
             height: 42,
-            child: Icon(icon, color: LiteHomeColors.ink, size: 21),
+            child: Icon(icon, color: palette.text, size: 21),
           ),
         ),
       ),
@@ -251,6 +254,7 @@ class _ConnectionHeading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = LitePalette.of(context);
     return Column(
       children: [
         Row(
@@ -286,8 +290,8 @@ class _ConnectionHeading extends StatelessWidget {
         Text(
           headline,
           textAlign: TextAlign.center,
-          style: const TextStyle(
-            color: LiteHomeColors.ink,
+          style: TextStyle(
+            color: palette.text,
             fontSize: 31,
             height: 1.15,
             fontWeight: FontWeight.w800,
@@ -307,14 +311,18 @@ class _PowerButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = LitePalette.of(context);
     return Container(
       width: 164,
       height: 164,
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: Colors.white.withOpacity(.52),
-        border: Border.all(color: Colors.white.withOpacity(.88), width: 1.2),
+        color: palette.surface.withOpacity(palette.isDark ? .76 : .52),
+        border: Border.all(
+          color: Colors.white.withOpacity(palette.isDark ? .24 : .88),
+          width: 1.2,
+        ),
         boxShadow: [
           BoxShadow(
             color: LiteHomeColors.accent.withOpacity(.22),
@@ -392,34 +400,35 @@ class _StrategyPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = LitePalette.of(context);
     if (group == null) {
       return _GlassPanel(
         padding: const EdgeInsets.fromLTRB(17, 16, 16, 15),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
+            Text(
               '策略组',
               style: TextStyle(
-                color: LiteHomeColors.muted,
+                color: palette.muted,
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
               ),
             ),
             const SizedBox(height: 10),
-            const Text(
+            Text(
               '暂无策略组',
               style: TextStyle(
-                color: LiteHomeColors.ink,
+                color: palette.text,
                 fontSize: 20,
                 fontWeight: FontWeight.w800,
               ),
             ),
             const SizedBox(height: 5),
-            const Text(
+            Text(
               '先添加或切换订阅配置，再加载策略组。',
               style: TextStyle(
-                color: LiteHomeColors.muted,
+                color: palette.muted,
                 fontSize: 12,
                 height: 1.35,
               ),
@@ -428,7 +437,7 @@ class _StrategyPanel extends StatelessWidget {
             TextButton.icon(
               onPressed: onOpenSubscriptions,
               style: TextButton.styleFrom(
-                foregroundColor: LiteHomeColors.accentDeep,
+                foregroundColor: palette.accentInk,
                 padding: EdgeInsets.zero,
               ),
               icon: const Icon(Icons.cloud_sync_outlined, size: 18),
@@ -446,7 +455,7 @@ class _StrategyPanel extends StatelessWidget {
         ? '— ms'
         : '$currentDelay ms';
     final delayColor = currentDelay == null
-        ? LiteHomeColors.muted
+        ? palette.muted
         : currentDelay < 250
         ? LiteHomeColors.green
         : currentDelay < 650
@@ -457,12 +466,12 @@ class _StrategyPanel extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(17, 15, 16, 14),
       child: Column(
         children: [
-          const Align(
+          Align(
             alignment: Alignment.centerLeft,
             child: Text(
               '策略组',
               style: TextStyle(
-                color: LiteHomeColors.muted,
+                color: palette.muted,
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
               ),
@@ -480,8 +489,8 @@ class _StrategyPanel extends StatelessWidget {
                       group!.name,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: LiteHomeColors.ink,
+                      style: TextStyle(
+                        color: palette.text,
                         fontSize: 20,
                         fontWeight: FontWeight.w800,
                       ),
@@ -493,16 +502,14 @@ class _StrategyPanel extends StatelessWidget {
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(.70),
+                        color: palette.surface.withOpacity(.72),
                         borderRadius: BorderRadius.circular(14),
-                        border: Border.all(
-                          color: LiteHomeColors.glassBorder,
-                        ),
+                        border: Border.all(color: palette.border),
                       ),
-                      child: const Text(
+                      child: Text(
                         '当前策略组',
                         style: TextStyle(
-                          color: LiteHomeColors.muted,
+                          color: palette.muted,
                           fontSize: 10,
                           fontWeight: FontWeight.w700,
                         ),
@@ -534,8 +541,8 @@ class _StrategyPanel extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             textAlign: TextAlign.right,
-                            style: const TextStyle(
-                              color: LiteHomeColors.ink,
+                            style: TextStyle(
+                              color: palette.text,
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
                             ),
@@ -557,16 +564,16 @@ class _StrategyPanel extends StatelessWidget {
               ),
             ],
           ),
-          const Padding(
+          Padding(
             padding: EdgeInsets.symmetric(vertical: 14),
-            child: Divider(height: 1, color: Color(0x557B7270)),
+            child: Divider(height: 1, color: palette.border.withOpacity(.68)),
           ),
           Row(
             children: [
               InkWell(
                 borderRadius: BorderRadius.circular(12),
                 onTap: onManageGroups,
-                child: const Padding(
+                child: Padding(
                   padding: EdgeInsets.symmetric(vertical: 6, horizontal: 1),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -574,7 +581,7 @@ class _StrategyPanel extends StatelessWidget {
                       Text(
                         '管理策略组',
                         style: TextStyle(
-                          color: LiteHomeColors.ink,
+                          color: palette.text,
                           fontSize: 13,
                           fontWeight: FontWeight.w700,
                         ),
@@ -582,7 +589,7 @@ class _StrategyPanel extends StatelessWidget {
                       SizedBox(width: 3),
                       Icon(
                         Icons.chevron_right_rounded,
-                        color: LiteHomeColors.ink,
+                        color: palette.text,
                         size: 18,
                       ),
                     ],
@@ -609,25 +616,22 @@ class _StrategyPanel extends StatelessWidget {
 }
 
 class _SmallStat extends StatelessWidget {
-  const _SmallStat({
-    required this.label,
-    required this.value,
-    this.valueColor = LiteHomeColors.ink,
-  });
+  const _SmallStat({required this.label, required this.value, this.valueColor});
 
   final String label;
   final String value;
-  final Color valueColor;
+  final Color? valueColor;
 
   @override
   Widget build(BuildContext context) {
+    final palette = LitePalette.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           label,
-          style: const TextStyle(
-            color: LiteHomeColors.muted,
+          style: TextStyle(
+            color: palette.muted,
             fontSize: 10,
             fontWeight: FontWeight.w500,
           ),
@@ -636,7 +640,7 @@ class _SmallStat extends StatelessWidget {
         Text(
           value,
           style: TextStyle(
-            color: valueColor,
+            color: valueColor ?? palette.text,
             fontSize: 13,
             fontWeight: FontWeight.w800,
           ),
@@ -654,6 +658,7 @@ class _AdFilterPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = LitePalette.of(context);
     return _GlassPanel(
       padding: const EdgeInsets.fromLTRB(17, 14, 13, 14),
       child: Row(
@@ -662,24 +667,20 @@ class _AdFilterPanel extends StatelessWidget {
             width: 42,
             height: 42,
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(.62),
+              color: palette.surface.withOpacity(.68),
               borderRadius: BorderRadius.circular(14),
             ),
-            child: const Icon(
-              Icons.shield_outlined,
-              color: LiteHomeColors.ink,
-              size: 22,
-            ),
+            child: Icon(Icons.shield_outlined, color: palette.text, size: 22),
           ),
           const SizedBox(width: 12),
-          const Expanded(
+          Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   '广告过滤',
                   style: TextStyle(
-                    color: LiteHomeColors.ink,
+                    color: palette.text,
                     fontSize: 14,
                     fontWeight: FontWeight.w800,
                   ),
@@ -689,18 +690,12 @@ class _AdFilterPanel extends StatelessWidget {
                   '拦截常见广告与跟踪请求',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: LiteHomeColors.muted,
-                    fontSize: 11,
-                  ),
+                  style: TextStyle(color: palette.muted, fontSize: 11),
                 ),
                 SizedBox(height: 3),
                 Text(
                   'DNS 过滤 · 可随时关闭',
-                  style: TextStyle(
-                    color: LiteHomeColors.muted,
-                    fontSize: 10,
-                  ),
+                  style: TextStyle(color: palette.muted, fontSize: 10),
                 ),
               ],
             ),
@@ -708,7 +703,7 @@ class _AdFilterPanel extends StatelessWidget {
           const SizedBox(width: 6),
           Switch.adaptive(
             value: enabled,
-            activeColor: LiteHomeColors.accent,
+            activeColor: palette.accent,
             onChanged: onChanged,
           ),
         ],
@@ -728,28 +723,7 @@ class _GlassPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(25),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 13, sigmaY: 13),
-        child: Container(
-          padding: padding,
-          decoration: BoxDecoration(
-            color: Colors.white.withOpacity(.48),
-            borderRadius: BorderRadius.circular(25),
-            border: Border.all(color: LiteHomeColors.glassBorder, width: 1),
-            boxShadow: [
-              BoxShadow(
-                color: const Color(0xFF77594E).withOpacity(.08),
-                blurRadius: 20,
-                offset: const Offset(0, 8),
-              ),
-            ],
-          ),
-          child: child,
-        ),
-      ),
-    );
+    return LitePanel(child: child, padding: padding, radius: 25);
   }
 }
 

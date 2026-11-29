@@ -2,13 +2,12 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:skyward/lite/lite_diagnostics.dart';
+import 'package:skyward/lite/lite_logs.dart';
+import 'package:skyward/lite/lite_network_settings.dart';
+import 'package:skyward/lite/lite_preferences.dart';
 import 'package:skyward/providers/providers.dart';
 import 'package:skyward/ui/navigator.dart';
-import 'package:skyward/ui/scaffold.dart';
-import 'package:skyward/views/appearance.dart';
-import 'package:skyward/views/config/diagnostics.dart';
-import 'package:skyward/views/config/network.dart';
-import 'package:skyward/views/logs.dart';
 
 import 'lite_style.dart';
 
@@ -17,19 +16,12 @@ class LiteSettingsView extends ConsumerWidget {
 
   void _openNetwork(BuildContext context) {
     unawaited(
-      BaseNavigator.push<void>(
-        context,
-        BaseScaffold(
-          rowSeparators: false,
-          title: liteCopy(context, 'Network', '网络'),
-          body: const NetworkListView(),
-        ),
-      ),
+      BaseNavigator.push<void>(context, const LiteNetworkSettingsView()),
     );
   }
 
   void _openPreferences(BuildContext context) {
-    unawaited(BaseNavigator.push<void>(context, const AppearanceView()));
+    unawaited(BaseNavigator.push<void>(context, const LitePreferencesView()));
   }
 
   Future<void> _openDiagnostics(BuildContext context) async {
@@ -56,15 +48,21 @@ class LiteSettingsView extends ConsumerWidget {
                     ),
                   ),
                 ),
-                ListTile(
-                  leading: const Icon(Icons.fact_check_outlined),
-                  title: Text(liteCopy(context, 'Diagnostics', '诊断')),
-                  onTap: () => Navigator.of(sheetContext).pop(0),
+                Material(
+                  color: Colors.transparent,
+                  child: ListTile(
+                    leading: const Icon(Icons.fact_check_outlined),
+                    title: Text(liteCopy(context, 'Diagnostics', '诊断')),
+                    onTap: () => Navigator.of(sheetContext).pop(0),
+                  ),
                 ),
-                ListTile(
-                  leading: const Icon(Icons.article_outlined),
-                  title: Text(liteCopy(context, 'Connection logs', '连接日志')),
-                  onTap: () => Navigator.of(sheetContext).pop(1),
+                Material(
+                  color: Colors.transparent,
+                  child: ListTile(
+                    leading: const Icon(Icons.article_outlined),
+                    title: Text(liteCopy(context, 'Connection logs', '连接日志')),
+                    onTap: () => Navigator.of(sheetContext).pop(1),
+                  ),
                 ),
               ],
             ),
@@ -75,7 +73,7 @@ class LiteSettingsView extends ConsumerWidget {
     if (!context.mounted || destination == null) return;
     await BaseNavigator.push<void>(
       context,
-      destination == 0 ? const DiagnosticsView() : const LogsView(),
+      destination == 0 ? const LiteDiagnosticsView() : const LiteLogsView(),
     );
   }
 

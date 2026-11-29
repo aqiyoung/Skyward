@@ -1,0 +1,169 @@
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:skyward/lite/lite_diagnostics.dart';
+import 'package:skyward/lite/lite_logs.dart';
+import 'package:skyward/lite/lite_network_settings.dart';
+import 'package:skyward/lite/lite_preferences.dart';
+import 'package:skyward/lite/lite_root.dart';
+import 'package:skyward/lite/lite_style.dart';
+
+import '../helpers/test_app.dart';
+
+const _frameSize = Size(430, 932);
+const _captureKey = ValueKey<String>('lite-page-screenshot-capture');
+const _pathProviderChannel = MethodChannel('plugins.flutter.io/path_provider');
+
+Directory _materialFontDirectory() {
+  final roots = <Directory>[
+    if (Platform.environment['FLUTTER_ROOT'] case final root?) Directory(root),
+    File(Platform.resolvedExecutable).parent,
+  ];
+  for (final root in roots) {
+    var directory = root;
+    while (true) {
+      final candidate = Directory(
+        '${directory.path}/bin/cache/artifacts/material_fonts',
+      );
+      if (File('${candidate.path}/Roboto-Regular.ttf').existsSync()) {
+        return candidate;
+      }
+      if (directory.parent.path == directory.path) break;
+      directory = directory.parent;
+    }
+  }
+  throw StateError('Could not locate Flutter SDK material fonts');
+}
+
+Future<ByteData> _fontData(String name) async {
+  final bytes = await File(
+    '${_materialFontDirectory().path}/$name',
+  ).readAsBytes();
+  return ByteData.sublistView(bytes);
+}
+
+Future<void> _loadScreenshotFonts() async {
+  final roboto = FontLoader('Roboto')
+    ..addFont(_fontData('Roboto-Regular.ttf'))
+    ..addFont(_fontData('Roboto-Bold.ttf'));
+  await roboto.load();
+  final icons = FontLoader('MaterialIcons')
+    ..addFont(_fontData('MaterialIcons-Regular.otf'));
+  await icons.load();
+}
+
+Future<void> _capture(
+  WidgetTester tester,
+  String name,
+  Widget page, {
+  Future<void> Function(WidgetTester tester)? prepare,
+}) async {
+  final pluginDirectory = Directory(
+    'build/lite-page-screenshots/test-data',
+  ).absolute;
+  await tester.runAsync(() => pluginDirectory.create(recursive: true));
+  tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+    _pathProviderChannel,
+    (_) async => pluginDirectory.path,
+  );
+  addTearDown(
+    () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      _pathProviderChannel,
+      null,
+    ),
+  );
+  stdout.writeln('capture:$name:before-pumpWidget');
+  tester.view
+    ..physicalSize = _frameSize
+    ..devicePixelRatio = 1;
+  await tester.pumpWidget(
+    TestApp(
+      locale: const Locale('en'),
+      theme: ThemeData(fontFamily: 'Roboto'),
+      wrapInProviderScope: true,
+      homeBuilder: (child) => Scaffold(
+        backgroundColor: Colors.transparent,
+        body: RepaintBoundary(
+          key: _captureKey,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [const LiteAtmosphere(), child],
+          ),
+        ),
+      ),
+      child: page,
+    ),
+  );
+  if (prepare != null) await prepare(tester);
+  stdout.writeln('capture:$name:after-pumpWidget');
+  // Render a deterministic frame without waiting forever on live log streams
+  // or animated controls used by the real settings pages.
+  await tester.pump(const Duration(milliseconds: 300));
+  stdout.writeln('capture:$name:after-pump');
+
+  final boundary = tester.renderObject<RenderRepaintBoundary>(
+    find.byKey(_captureKey),
+  );
+  final bytes = await tester.runAsync(() async {
+    stdout.writeln('capture:$name:before-toImage');
+    final image = await boundary.toImage(pixelRatio: 1);
+    try {
+      final data = await image.toByteData(format: ui.ImageByteFormat.png);
+      stdout.writeln('capture:$name:after-toByteData');
+      return data;
+    } finally {
+      image.dispose();
+    }
+  });
+  if (bytes == null) throw StateError('PNG encoding failed for $name');
+
+  await tester.runAsync(() async {
+    final directory = Directory('build/lite-page-screenshots');
+    await directory.create(recursive: true);
+    await File(
+      '${directory.path}/$name.png',
+    ).writeAsBytes(bytes.buffer.asUint8List(), flush: true);
+  });
+  stdout.writeln('capture:$name:after-file-write');
+
+  await tester.pumpWidget(const SizedBox.shrink());
+  await tester.pump(const Duration(milliseconds: 1));
+  stdout.writeln('capture:$name:after-unmount');
+  tester.view
+    ..resetPhysicalSize()
+    ..resetDevicePixelRatio();
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(_loadScreenshotFonts);
+
+  testWidgets('captures Lite settings root', (tester) async {
+    await _capture(
+      tester,
+      'settings',
+      const LiteRoot(),
+      prepare: (tester) async => tester.tap(find.text('Settings').last),
+    );
+  });
+
+  testWidgets('captures Lite network settings', (tester) async {
+    await _capture(tester, 'network', const LiteNetworkSettingsView());
+  });
+
+  testWidgets('captures Lite preferences', (tester) async {
+    await _capture(tester, 'preferences', const LitePreferencesView());
+  });
+
+  testWidgets('captures Lite diagnostics', (tester) async {
+    await _capture(tester, 'diagnostics', const LiteDiagnosticsView());
+  });
+
+  testWidgets('captures Lite connection logs', (tester) async {
+    await _capture(tester, 'logs', const LiteLogsView(listenToCore: false));
+  });
+}

@@ -199,7 +199,15 @@ jobs:
         run: flutter pub get
 
       - name: Test Lite interface and build flavor
-        run: flutter test test/views/navigation_lite_test.dart test/lite/lite_flavor_test.dart test/setup_test.dart
+        run: flutter test test/views/navigation_lite_test.dart test/lite/lite_flavor_test.dart test/lite/lite_settings_routes_test.dart test/lite/lite_subpage_screenshots_test.dart test/setup_test.dart
+
+      - name: Upload Lite settings screenshots
+        uses: actions/upload-artifact@v7
+        with:
+          name: skyward-lite-settings-screenshots
+          path: build/lite-page-screenshots/*.png
+          if-no-files-found: error
+          retention-days: 14
 
       - name: Build signed arm64 APK
         env:
