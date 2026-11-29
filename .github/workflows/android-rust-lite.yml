@@ -36,13 +36,13 @@ jobs:
     timeout-minutes: 90
     steps:
       - name: Checkout rust-core-lite
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: rust-core-lite
           submodules: recursive
 
       - name: Checkout pinned Rust core source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: aqiyoung/skyward-core
           ref: ${{ inputs.core_ref || '3ec7a09e1721a4965265ef1a06f0db34293f56a7' }}
@@ -148,7 +148,7 @@ jobs:
         run: echo 'rustCore=true' >> android/gradle.properties
 
       - name: Setup Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "17"
@@ -284,7 +284,7 @@ jobs:
           echo "APK SHA-256: $sha"
 
       - name: Upload installable APK artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: skyward-rust-lite-arm64
           path: dist/skyward-rust-lite-arm64.apk
