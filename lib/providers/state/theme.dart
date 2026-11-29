@@ -43,6 +43,7 @@ ColorScheme genColorScheme(
   bool ignoreConfig = false,
   bool? pureBlack,
 }) {
+  const isLiteBuild = bool.fromEnvironment('SKYWARD_LITE');
   final themeSetting = ref.watch(
     themeSettingProvider.select(
       (state) => (
@@ -54,7 +55,9 @@ ColorScheme genColorScheme(
   );
   final dynamicColor = ref.watch(dynamicColorProvider);
   final Color seedColor;
-  if (color == null &&
+  if (isLiteBuild) {
+    seedColor = const Color(0xFFF04B28);
+  } else if (color == null &&
       (ignoreConfig == true || themeSetting.primaryColor == null)) {
     seedColor = dynamicColor.seedOf(brightness);
   } else {
@@ -63,8 +66,8 @@ ColorScheme genColorScheme(
   return _cachedColorScheme(
     seedColor,
     brightness,
-    themeSetting.colorStyle,
-    pureBlack ?? themeSetting.pureBlack,
+    isLiteBuild ? ColorStyle.vivid : themeSetting.colorStyle,
+    isLiteBuild ? false : pureBlack ?? themeSetting.pureBlack,
   );
 }
 
@@ -111,10 +114,12 @@ WindowBlurRequest windowBlurRequest(Ref ref) {
 
 @riverpod
 Brightness currentBrightness(Ref ref) {
+  final systemBrightness = ref.watch(systemBrightnessProvider);
+  if (const bool.fromEnvironment('SKYWARD_LITE')) return systemBrightness;
+
   final themeMode = ref.watch(
     themeSettingProvider.select((state) => state.themeMode),
   );
-  final systemBrightness = ref.watch(systemBrightnessProvider);
   return switch (themeMode) {
     ThemeMode.system => systemBrightness,
     ThemeMode.light => Brightness.light,

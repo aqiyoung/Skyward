@@ -1,9 +1,6 @@
 import 'dart:ui' show ImageFilter;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:skyward/enum/enum.dart';
-import 'package:skyward/providers/providers.dart';
 
 class LitePalette {
   const LitePalette._(this.isDark);
@@ -129,7 +126,7 @@ class _LiteGlowOrb extends StatelessWidget {
   }
 }
 
-class LitePanel extends ConsumerWidget {
+class LitePanel extends StatelessWidget {
   const LitePanel({
     super.key,
     required this.child,
@@ -144,50 +141,30 @@ class LitePanel extends ConsumerWidget {
   final double radius;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final palette = LitePalette.of(context);
-    final glassMode = ref.watch(
-      themeSettingProvider.select((state) => state.liquidGlass),
-    );
-    final blur = switch (glassMode) {
-      LiquidGlassMode.none => 0.0,
-      LiquidGlassMode.standard => 15.0,
-      LiquidGlassMode.ultra => 25.0,
-    };
-    final opacity = switch (glassMode) {
-      LiquidGlassMode.none => 1.0,
-      LiquidGlassMode.standard => palette.isDark ? .80 : .62,
-      LiquidGlassMode.ultra => palette.isDark ? .68 : .48,
-    };
+    final opacity = palette.isDark ? .80 : .62;
     final fill = color ?? palette.surface;
-    final gradient = glassMode == LiquidGlassMode.none
-        ? null
-        : LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              Colors.white.withOpacity(palette.isDark ? .13 : .88),
-              fill.withOpacity(opacity),
-              (palette.isDark
-                      ? const Color(0xFF89989A)
-                      : const Color(0xFFFFF2EC))
-                  .withOpacity(palette.isDark ? .06 : .42),
-            ],
-            stops: const [0, .42, 1],
-          );
+    final gradient = LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: [
+        Colors.white.withOpacity(palette.isDark ? .13 : .88),
+        fill.withOpacity(opacity),
+        (palette.isDark ? const Color(0xFF89989A) : const Color(0xFFFFF2EC))
+            .withOpacity(palette.isDark ? .06 : .42),
+      ],
+      stops: const [0, .42, 1],
+    );
     Widget surface = Container(
       decoration: BoxDecoration(
-        color: gradient == null ? fill : null,
+        color: null,
         gradient: gradient,
         borderRadius: BorderRadius.circular(radius),
         border: Border.all(
           color: palette.isDark
-              ? Colors.white.withOpacity(
-                  glassMode == LiquidGlassMode.none ? .12 : .22,
-                )
-              : Colors.white.withOpacity(
-                  glassMode == LiquidGlassMode.none ? .7 : .96,
-                ),
+              ? Colors.white.withOpacity(.22)
+              : Colors.white.withOpacity(.96),
           width: 1.15,
         ),
         boxShadow: [
@@ -195,7 +172,7 @@ class LitePanel extends ConsumerWidget {
             color: palette.isDark
                 ? Colors.black.withOpacity(.25)
                 : const Color(0xFF614E47).withOpacity(.12),
-            blurRadius: glassMode == LiquidGlassMode.ultra ? 28 : 21,
+            blurRadius: 21,
             offset: const Offset(0, 8),
           ),
         ],
@@ -226,12 +203,10 @@ class LitePanel extends ConsumerWidget {
         ],
       ),
     );
-    if (blur > 0) {
-      surface = BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: blur, sigmaY: blur),
-        child: surface,
-      );
-    }
+    surface = BackdropFilter(
+      filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
+      child: surface,
+    );
     return ClipRRect(
       borderRadius: BorderRadius.circular(radius),
       child: surface,

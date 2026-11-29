@@ -39,10 +39,11 @@ Widget _closeButtonIcon(BuildContext context) =>
 final _appThemes = <Brightness, ({Object inputs, ThemeData theme})>{};
 
 ThemeData watchAppTheme(WidgetRef ref, Brightness brightness) {
+  const isLiteBuild = bool.fromEnvironment('SKYWARD_LITE');
   final locale = ref.watch(appSettingProvider.select((state) => state.locale));
-  final fontFamily = ref.watch(
-    themeSettingProvider.select((state) => state.fontFamily),
-  );
+  final fontFamily = isLiteBuild
+      ? null
+      : ref.watch(themeSettingProvider.select((state) => state.fontFamily));
   final colorScheme = ref.watch(genColorSchemeProvider(brightness));
   final locales = [
     ?getLocaleForString(locale),
@@ -115,16 +116,24 @@ class ThemeManager extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, ref) {
-    final textScale = ref.read(
-      themeSettingProvider.select((state) => state.textScale),
-    );
-    final double textScaleFactor = max(
-      min(
-        textScale.enable ? textScale.scale : systemTextScaleOf(context),
-        maxTextScale,
-      ),
-      minTextScale,
-    );
+    final double textScaleFactor;
+    if (const bool.fromEnvironment('SKYWARD_LITE')) {
+      textScaleFactor = max(
+        min(systemTextScaleOf(context), maxTextScale),
+        minTextScale,
+      );
+    } else {
+      final textScale = ref.read(
+        themeSettingProvider.select((state) => state.textScale),
+      );
+      textScaleFactor = max(
+        min(
+          textScale.enable ? textScale.scale : systemTextScaleOf(context),
+          maxTextScale,
+        ),
+        minTextScale,
+      );
+    }
 
     final measure = Measure.of(context, textScaleFactor);
     globalState.measure = measure;
@@ -179,9 +188,9 @@ class _LiquidGlassSetting extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final mode = ref.watch(
-      themeSettingProvider.select((state) => state.liquidGlass),
-    );
+    final mode = const bool.fromEnvironment('SKYWARD_LITE')
+        ? LiquidGlassMode.standard
+        : ref.watch(themeSettingProvider.select((state) => state.liquidGlass));
     return LiquidGlassScope(
       enabled: mode != LiquidGlassMode.none,
       quality: mode == LiquidGlassMode.ultra

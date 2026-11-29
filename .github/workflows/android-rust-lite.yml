@@ -212,6 +212,7 @@ jobs:
             test/lite/lite_settings_routes_test.dart \
             test/setup_test.dart \
             test/views/theme_test.dart
+          flutter test --dart-define=SKYWARD_LITE=true test/lite/lite_theme_test.dart
           flutter test --dart-define=SKYWARD_LITE=true test/lite/lite_subpage_screenshots_test.dart
 
       - name: Upload Lite settings screenshots

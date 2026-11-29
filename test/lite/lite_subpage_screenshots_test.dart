@@ -1,16 +1,16 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:skyward/lite/lite_diagnostics.dart';
-import 'package:skyward/lite/lite_logs.dart';
 import 'package:skyward/lite/lite_network_settings.dart';
 import 'package:skyward/lite/lite_preferences.dart';
 import 'package:skyward/lite/lite_root.dart';
 import 'package:skyward/lite/lite_style.dart';
+import 'package:skyward/providers/providers.dart';
 
 import '../helpers/test_app.dart';
 
@@ -82,6 +82,7 @@ Future<void> _capture(
   String name,
   Widget page, {
   Future<void> Function(WidgetTester tester)? prepare,
+  Brightness brightness = Brightness.light,
 }) async {
   final pluginDirectory = Directory(
     'build/lite-page-screenshots/test-data',
@@ -98,16 +99,32 @@ Future<void> _capture(
     ),
   );
   stdout.writeln('capture:$name:before-pumpWidget');
+  tester.binding.platformDispatcher.platformBrightnessTestValue = brightness;
   tester.view
     ..physicalSize = _frameSize
     ..devicePixelRatio = 1;
+  final paletteContainer = ProviderContainer();
+  final lightColorScheme = paletteContainer.read(
+    genColorSchemeProvider(Brightness.light),
+  );
+  final darkColorScheme = paletteContainer.read(
+    genColorSchemeProvider(Brightness.dark),
+  );
+  paletteContainer.dispose();
   await tester.pumpWidget(
     TestApp(
       locale: const Locale('zh', 'CN'),
       theme: ThemeData(
+        colorScheme: lightColorScheme,
         fontFamily: 'Roboto',
         fontFamilyFallback: const ['LiteScreenshotCjk'],
       ),
+      darkTheme: ThemeData(
+        colorScheme: darkColorScheme,
+        fontFamily: 'Roboto',
+        fontFamilyFallback: const ['LiteScreenshotCjk'],
+      ),
+      themeMode: ThemeMode.system,
       wrapInProviderScope: true,
       homeBuilder: (child) => Scaffold(
         backgroundColor: Colors.transparent,
@@ -124,8 +141,7 @@ Future<void> _capture(
   );
   if (prepare != null) await prepare(tester);
   stdout.writeln('capture:$name:after-pumpWidget');
-  // Render a deterministic frame without waiting forever on live log streams
-  // or animated controls used by the real settings pages.
+  // Render a deterministic frame without waiting on animated controls.
   await tester.pump(const Duration(milliseconds: 300));
   stdout.writeln('capture:$name:after-pump');
 
@@ -160,6 +176,7 @@ Future<void> _capture(
   tester.view
     ..resetPhysicalSize()
     ..resetDevicePixelRatio();
+  tester.binding.platformDispatcher.clearPlatformBrightnessTestValue();
 }
 
 void main() {
@@ -193,16 +210,22 @@ void main() {
       'preferences',
       const LitePreferencesView(),
       prepare: (tester) async {
-        expect(find.text('标准'), findsOneWidget);
+        expect(find.text('浅色 · 系统'), findsOneWidget);
       },
     );
   });
 
-  testWidgets('captures Lite diagnostics', (tester) async {
-    await _capture(tester, 'diagnostics', const LiteDiagnosticsView());
-  });
-
-  testWidgets('captures Lite connection logs', (tester) async {
-    await _capture(tester, 'logs', const LiteLogsView(listenToCore: false));
+  testWidgets('captures Lite preferences following dark system appearance', (
+    tester,
+  ) async {
+    await _capture(
+      tester,
+      'preferences-dark',
+      const LitePreferencesView(),
+      brightness: Brightness.dark,
+      prepare: (tester) async {
+        expect(find.text('深色 · 系统'), findsOneWidget);
+      },
+    );
   });
 }

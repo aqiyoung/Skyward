@@ -31,8 +31,8 @@ class LiteNetworkSettingsView extends ConsumerWidget {
       title: liteCopy(context, 'Network', '网络'),
       subtitle: liteCopy(
         context,
-        'VPN, routes and leak protection',
-        'VPN、路由与泄漏防护',
+        'VPN, routing and proxy behavior',
+        'VPN、路由与代理转发',
       ),
       icon: Icons.language_rounded,
       body: ListView(
@@ -119,20 +119,22 @@ class LiteNetworkSettingsView extends ConsumerWidget {
             title: liteCopy(context, 'Proxy behavior', '代理行为'),
             subtitle: liteCopy(
               context,
-              'System proxy, bypass domains and DNS protection.',
-              '系统代理、绕过域名与 DNS 防护。',
+              'System proxy, bypass domains, DNS and WebRTC traffic.',
+              '系统代理、绕过域名、DNS 与 WebRTC 流量处理。',
             ),
             footer: [
               if (authenticationEnabled)
                 localizations.authenticationSystemProxyDesc,
               localizations.bypassDomainDesc,
               localizations.ipv6InboundDesc,
+              localizations.webrtcGuardDesc,
             ].join('\n'),
             child: generateGroup(const [
               VpnSystemProxyItem(),
               BypassDomainItem(),
               Ipv6Item(),
               DNSHijackingItem(),
+              WebrtcGuardItem(),
             ]),
           ),
           LiteGlassSection(
@@ -153,16 +155,6 @@ class LiteNetworkSettingsView extends ConsumerWidget {
             ),
             footer: localizations.tunRouteDesc,
             child: generateGroup(tunItems(isMipsStack: isMipsStack)),
-          ),
-          LiteGlassSection(
-            title: localizations.webrtcGuard,
-            subtitle: liteCopy(
-              context,
-              'Select how WebRTC discovery traffic is handled.',
-              '选择 WebRTC 探测流量的处理方式。',
-            ),
-            footer: localizations.webrtcGuardDesc,
-            child: generateGroup(const [WebrtcGuardItem()]),
           ),
         ],
       ),

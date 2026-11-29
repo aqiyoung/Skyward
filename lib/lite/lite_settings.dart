@@ -2,8 +2,6 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:skyward/lite/lite_diagnostics.dart';
-import 'package:skyward/lite/lite_logs.dart';
 import 'package:skyward/lite/lite_network_settings.dart';
 import 'package:skyward/lite/lite_preferences.dart';
 import 'package:skyward/providers/providers.dart';
@@ -24,59 +22,6 @@ class LiteSettingsView extends ConsumerWidget {
     unawaited(BaseNavigator.push<void>(context, const LitePreferencesView()));
   }
 
-  Future<void> _openDiagnostics(BuildContext context) async {
-    final destination = await showModalBottomSheet<int>(
-      context: context,
-      backgroundColor: Colors.transparent,
-      builder: (sheetContext) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: LitePanel(
-            padding: const EdgeInsets.fromLTRB(16, 18, 16, 8),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.only(left: 8, bottom: 8),
-                  child: Text(
-                    liteCopy(context, 'Diagnostics & logs', '诊断与日志'),
-                    style: TextStyle(
-                      color: LitePalette.of(context).text,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ),
-                Material(
-                  color: Colors.transparent,
-                  child: ListTile(
-                    leading: const Icon(Icons.fact_check_outlined),
-                    title: Text(liteCopy(context, 'Diagnostics', '诊断')),
-                    onTap: () => Navigator.of(sheetContext).pop(0),
-                  ),
-                ),
-                Material(
-                  color: Colors.transparent,
-                  child: ListTile(
-                    leading: const Icon(Icons.article_outlined),
-                    title: Text(liteCopy(context, 'Connection logs', '连接日志')),
-                    onTap: () => Navigator.of(sheetContext).pop(1),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-    if (!context.mounted || destination == null) return;
-    await BaseNavigator.push<void>(
-      context,
-      destination == 0 ? const LiteDiagnosticsView() : const LiteLogsView(),
-    );
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final palette = LitePalette.of(context);
@@ -89,94 +34,67 @@ class LiteSettingsView extends ConsumerWidget {
         padding: const EdgeInsets.fromLTRB(20, 18, 20, 122),
         children: [
           LitePageHeading(
-            eyebrow: 'PREFERENCES  /  LITE',
+            eyebrow: 'PROXY CONTROL  /  LITE',
             title: liteCopy(context, 'Settings', '设置'),
             subtitle: liteCopy(
               context,
-              'A smaller control surface for your proxy experience.',
-              '为代理体验保留最常用的控制项。',
+              'Only the controls needed for a stable proxy connection.',
+              '只保留稳定代理所需的设置。',
             ),
           ),
           _SettingsCard(
             title: liteCopy(context, 'Proxy connection', '代理连接'),
-            child: _SettingRow(
-              icon: Icons.language_rounded,
-              title: liteCopy(context, 'Network', '网络'),
-              subtitle: liteCopy(
-                context,
-                'View and configure network options',
-                '查看与配置网络选项',
-              ),
-              onTap: () => _openNetwork(context),
-            ),
-          ),
-          const SizedBox(height: 14),
-          _SettingsCard(
-            title: liteCopy(context, 'Optional features', '可选功能'),
-            child: _SettingRow(
-              icon: Icons.block_rounded,
-              title: liteCopy(context, 'Ad filtering', '广告过滤'),
-              subtitle: liteCopy(
-                context,
-                'Enable on demand, turn off any time',
-                '按需开启，可随时关闭',
-              ),
-              trailing: Switch.adaptive(
-                value: adBlock,
-                activeColor: palette.accent,
-                onChanged: (value) {
-                  ref
-                      .read(appSettingProvider.notifier)
-                      .update((state) => state.copyWith(adBlock: value));
-                  unawaited(
-                    ref
-                        .read(setupActionProvider.notifier)
-                        .applyProfile(force: true),
-                  );
-                },
-              ),
-            ),
-          ),
-          const SizedBox(height: 14),
-          _SettingsCard(
-            title: liteCopy(context, 'Maintenance', '维护'),
             child: Column(
               children: [
                 _SettingRow(
-                  icon: Icons.tune_rounded,
-                  title: liteCopy(context, 'Preferences', '偏好设置'),
-                  onTap: () => _openPreferences(context),
+                  icon: Icons.language_rounded,
+                  title: liteCopy(context, 'Network settings', '网络设置'),
+                  subtitle: liteCopy(
+                    context,
+                    'VPN, routes and traffic handling',
+                    'VPN、路由与流量处理',
+                  ),
+                  onTap: () => _openNetwork(context),
                 ),
                 Divider(height: 1, color: palette.border),
                 _SettingRow(
-                  icon: Icons.fact_check_outlined,
-                  title: liteCopy(context, 'Diagnostics & logs', '诊断与日志'),
-                  onTap: () => unawaited(_openDiagnostics(context)),
+                  icon: Icons.block_rounded,
+                  title: liteCopy(context, 'Ad filtering', '广告过滤'),
+                  subtitle: liteCopy(
+                    context,
+                    'Optional; turn it on or off any time',
+                    '可选功能，可随时开启或关闭',
+                  ),
+                  trailing: Switch.adaptive(
+                    value: adBlock,
+                    activeColor: palette.accent,
+                    onChanged: (value) {
+                      ref
+                          .read(appSettingProvider.notifier)
+                          .update((state) => state.copyWith(adBlock: value));
+                      unawaited(
+                        ref
+                            .read(setupActionProvider.notifier)
+                            .applyProfile(force: true),
+                      );
+                    },
+                  ),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 18),
-          Center(
-            child: Column(
-              children: [
-                Image.asset(
-                  'assets/images/icon.png',
-                  width: 34,
-                  height: 34,
-                  filterQuality: FilterQuality.high,
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  'Skyward Lite',
-                  style: TextStyle(
-                    color: palette.muted,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: .2,
-                  ),
-                ),
-              ],
+          const SizedBox(height: 14),
+          _SettingsCard(
+            title: liteCopy(context, 'Interface', '界面'),
+            child: _SettingRow(
+              icon: Icons.tune_rounded,
+              title: liteCopy(context, 'Preferences', '偏好设置'),
+              subtitle: liteCopy(
+                context,
+                'Language and system appearance',
+                '语言与跟随系统的外观',
+              ),
+              onTap: () => _openPreferences(context),
             ),
           ),
         ],
