@@ -118,7 +118,7 @@ jobs:
           fi
 
           if [ -n "$entries" ]; then
-            echo "changelog source: Changelog-Zh trailers"
+            echo "changelog source: Changelog-Zh trailers or English subjects"
           elif [ -f CHANGELOG.zh.md ]; then
             entries=$(awk '
               /^## 未发布[[:space:]]*$/ { capture = 1; next }
