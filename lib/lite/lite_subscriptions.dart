@@ -161,13 +161,13 @@ class _LiteCurrentSubscriptionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = LitePalette.of(context);
-    final info = profile.subscriptionInfo;
+    final remote = profile.type == ProfileType.url;
+    final info = remote ? profile.subscriptionInfo : null;
     final usage = info?.usage;
     final title = profile.label.isNotEmpty
         ? profile.label
         : liteCopy(context, 'Unnamed profile', '未命名配置');
     final expiry = info?.expireDate;
-    final remote = profile.type == ProfileType.url;
 
     return LitePanel(
       color: palette.surface,

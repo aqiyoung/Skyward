@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:skyward/providers/providers.dart';
 import 'package:skyward/ui/navigator.dart';
+import 'package:skyward/ui/scaffold.dart';
 import 'package:skyward/views/appearance.dart';
 import 'package:skyward/views/config/diagnostics.dart';
 import 'package:skyward/views/config/network.dart';
