@@ -245,7 +245,7 @@ jobs:
 
           badging=$("$build_tools/aapt" dump badging "$artifact")
           app_id=$(sed -n "s/^package: name='\\([^']*\\)'.*/\\1/p" <<<"$badging")
-          test "$app_id" = 'com.threely.skyward.rust'
+          test "$app_id" = 'com.threely.skyward.rust.lite'
           zip_listing=$(unzip -Z1 "$artifact")
           mapfile -t abis < <(printf '%s\n' "$zip_listing" \
             | awk -F/ '$1 == "lib" && NF == 3 && $3 ~ /\.so$/ {print $2}' \

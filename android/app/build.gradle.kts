@@ -13,8 +13,8 @@ val localProperties = Properties().apply {
     }
 }
 
-// Rust-core test build: distinct applicationId so it installs alongside the
-// Go version ("不能和现有 go 的冲突"). Signature is injected separately.
+// Rust-core Lite uses a separate applicationId so it can coexist with both
+// the Go app and the full Rust app. Signature is injected separately.
 val useRustCore = (project.findProperty("rustCore") as String?)?.toBoolean() ?: false
 
 val releaseStoreFile = file("keystore.jks")
@@ -81,11 +81,9 @@ android {
     }
 
     defaultConfig {
-        // Ours, not upstream's `com.follow.clash`: the app ships under its own
-        // name, so it must not answer to upstream's id either. The namespace
-        // above stays upstream's -- the Kotlin packages and the plugins' method
-        // channels live there, and only the installed id is ours.
-        applicationId = if (useRustCore) "com.threely.skyward.rust" else "com.threely.skyward"
+        // Keep upstream's namespace for Kotlin and plugin channels, but give
+        // Lite a unique installed ID so it cannot replace either Rust or Go.
+        applicationId = if (useRustCore) "com.threely.skyward.rust.lite" else "com.threely.skyward"
         minSdk = flutter.minSdkVersion
         targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = flutter.versionCode + (singleAbiBlock ?: 0) * 1000
