@@ -357,22 +357,32 @@ jobs:
           if [ -z "${TELEGRAM_BOT_TOKEN:-}" ] || [ -z "${TELEGRAM_CHAT_ID:-}" ]; then
             echo "::error::TG secrets missing"; exit 1
           fi
-          # The update log rides along with the APK; Telegram captions are capped
-          # at 1024 bytes, so keep it to the first lines that matter.
-          caption="Skyward $VERSION (Rust core, arm64)"
-          if [ -n "${CHANGELOG:-}" ]; then
-            caption=$(printf '%s\n%s' "$caption" "$CHANGELOG")
-          fi
-          caption=$(printf '%s' "$caption" | head -c 1000)
-          echo "--- caption ---"
-          printf '%s\n' "$caption"
-          echo "---------------"
-          curl -fsS -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendDocument" \
+          api="https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}"
+          {
+            echo "🚀 Skyward ${VERSION}（Rust 正式版）"
+            echo
+            echo "包名 com.threely.skyward.rust ｜ Android arm64-v8a 单架构"
+            echo "内核 Skyward Core (Rust) ｜ 签名与测试版相同，可直接覆盖安装"
+            if [ -n "${CHANGELOG:-}" ]; then
+              echo
+              echo "📝 本次更新"
+              printf '%s\n' "${CHANGELOG}" | awk 'NF' | head -10
+            fi
+            echo
+            echo "🔗 发布页 https://github.com/${GITHUB_REPOSITORY}/releases/tag/v${VERSION}"
+            echo "🔗 构建日志 ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          } > /tmp/rust_release_text.txt
+          # The file message carries only the APK; the formatted text goes in
+          # a separate message so Telegram renders links as rich previews.
+          curl -fsS -X POST "${api}/sendDocument" \
             -F "chat_id=${TELEGRAM_CHAT_ID}" \
-            -F "document=@dist/skyward-rust-core-arm64.apk" \
-            -F "caption=${caption}" | grep -q '"ok":true' \
+            -F "document=@dist/skyward-rust-core-arm64.apk" | grep -q '"ok":true' \
             || { echo "::error::TG upload failed"; exit 1; }
-          echo "APK pushed to Telegram"
+          curl -fsS -X POST "${api}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text@/tmp/rust_release_text.txt" \
+            || { echo "::error::TG text failed"; exit 1; }
+          echo "APK + notes pushed to Telegram (subscription channel)"
 
       - name: Push APK to Telegram (Bot private chat, test builds)
         if: inputs.channel == 'test'
@@ -386,17 +396,29 @@ jobs:
           if [ -z "${TELEGRAM_BOT_TOKEN:-}" ] || [ -z "${TELEGRAM_CHAT_ID:-}" ]; then
             echo "::error::TG secrets missing"; exit 1
           fi
-          caption="Skyward $VERSION (Rust core test prerelease, arm64) - Bot private chat only"
-          if [ -n "${CHANGELOG:-}" ]; then
-            caption=$(printf '%s\n%s' "$caption" "$CHANGELOG")
-          fi
-          caption=$(printf '%s' "$caption" | head -c 1000)
-          curl -fsS -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendDocument" \
+          api="https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}"
+          {
+            echo "🧪 Skyward ${VERSION}（Rust 测试预发布）"
+            echo
+            echo "包名 com.threely.skyward.rust ｜ Android arm64-v8a 单架构"
+            echo "仅推送 Bot 私聊，未发布到订阅频道"
+            if [ -n "${CHANGELOG:-}" ]; then
+              echo
+              echo "📝 本次更新"
+              printf '%s\n' "${CHANGELOG}" | awk 'NF' | head -10
+            fi
+            echo
+            echo "🔗 构建日志 ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          } > /tmp/rust_test_text.txt
+          curl -fsS -X POST "${api}/sendDocument" \
             -F "chat_id=${TELEGRAM_CHAT_ID}" \
-            -F "document=@dist/skyward-rust-core-arm64.apk" \
-            -F "caption=${caption}" | grep -q '"ok":true' \
+            -F "document=@dist/skyward-rust-core-arm64.apk" | grep -q '"ok":true' \
             || { echo "::error::TG upload failed"; exit 1; }
-          echo "test APK pushed to Bot private chat"
+          curl -fsS -X POST "${api}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text@/tmp/rust_test_text.txt" \
+            || { echo "::error::TG text failed"; exit 1; }
+          echo "test APK + notes pushed to Bot private chat"
 
       - name: Upload APK as artifact
         uses: actions/upload-artifact@v4
