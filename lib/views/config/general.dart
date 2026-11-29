@@ -114,9 +114,13 @@ class PortItem extends ConsumerWidget {
   @override
   Widget build(BuildContext context, ref) {
     final appLocalizations = context.appLocalizations;
-    final mixedPort = ref.watch(
-      patchClashConfigProvider.select((state) => state.mixedPort),
-    );
+    final patch = ref.watch(patchClashConfigProvider);
+    // Show the port the Core is really running with (from the subscription
+    // script), not just the patch layer's defaults.
+    final runtime = ref.watch(runtimeConfigProvider).value ?? const {};
+    final mixedPort = patch.mixedPort > 0
+        ? patch.mixedPort
+        : (runtime['mixed-port'] as num?)?.toInt() ?? patch.mixedPort;
     return ListItem(
       title: Text(appLocalizations.port),
       subtitle: Text('$mixedPort'),

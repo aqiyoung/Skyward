@@ -29,28 +29,39 @@ class _PortFormState extends ConsumerState<_PortForm> {
   late final TextEditingController _redirPortController;
   late final TextEditingController _tProxyPortController;
   late final List<_PortField> _fields;
+  bool _userEdited = false;
+
+  void _fillFromRuntime(Map<String, dynamic> runtime) {
+    final patch = ref.read(patchClashConfigProvider);
+    int effective(int patchValue, String key, int fallback) =>
+        patchValue > 0 ? patchValue : (runtime[key] as num?)?.toInt() ?? fallback;
+    _mixedPortController.text = effective(patch.mixedPort, 'mixed-port', defaultMixedPort).toString();
+    _portController.text = effective(patch.port, 'port', 0).toString();
+    _socksPortController.text = effective(patch.socksPort, 'socks-port', 0).toString();
+    _redirPortController.text = effective(patch.redirPort, 'redir-port', 0).toString();
+    _tProxyPortController.text = effective(patch.tproxyPort, 'tproxy-port', 0).toString();
+  }
 
   @override
   void initState() {
     super.initState();
-    final ports = ref.read(
-      patchClashConfigProvider.select((state) {
-        return (
-          mixed: state.mixedPort,
-          http: state.port,
-          socks: state.socksPort,
-          redir: state.redirPort,
-          tproxy: state.tproxyPort,
-        );
-      }),
-    );
-    _mixedPortController = TextEditingController(text: ports.mixed.toString());
-    _portController = TextEditingController(text: ports.http.toString());
-    _socksPortController = TextEditingController(text: ports.socks.toString());
-    _redirPortController = TextEditingController(text: ports.redir.toString());
-    _tProxyPortController = TextEditingController(
-      text: ports.tproxy.toString(),
-    );
+    final patch = ref.read(patchClashConfigProvider);
+    // The patch layer defaults most ports to 0 (meaning "no override"). Show
+    // the ports the Core is actually running with from the subscription
+    // script, so the form reflects reality rather than the empty patch.
+    final runtime = ref.read(runtimeConfigProvider).value ?? const {};
+    int effective(int patchValue, String key, int fallback) =>
+        patchValue > 0 ? patchValue : (runtime[key] as num?)?.toInt() ?? fallback;
+    final mixed = effective(patch.mixedPort, 'mixed-port', defaultMixedPort);
+    final http = effective(patch.port, 'port', 0);
+    final socks = effective(patch.socksPort, 'socks-port', 0);
+    final redir = effective(patch.redirPort, 'redir-port', 0);
+    final tproxy = effective(patch.tproxyPort, 'tproxy-port', 0);
+    _mixedPortController = TextEditingController(text: mixed.toString());
+    _portController = TextEditingController(text: http.toString());
+    _socksPortController = TextEditingController(text: socks.toString());
+    _redirPortController = TextEditingController(text: redir.toString());
+    _tProxyPortController = TextEditingController(text: tproxy.toString());
     _fields = [
       _PortField(
         controller: _mixedPortController,
@@ -74,6 +85,15 @@ class _PortFormState extends ConsumerState<_PortForm> {
         label: (appLocalizations) => appLocalizations.tproxyPort,
       ),
     ];
+    // If the runtime config is still loading, fill the fields once it arrives
+    // — unless the reader has already started editing.
+    if (!ref.read(runtimeConfigProvider).hasValue) {
+      ref.listenManual(runtimeConfigProvider, (_, next) {
+        if (!mounted || _userEdited) return;
+        final value = next.value;
+        if (value != null) setState(() => _fillFromRuntime(value));
+      });
+    }
   }
 
   Future<void> _handleReset() async {
@@ -85,6 +105,8 @@ class _PortFormState extends ConsumerState<_PortForm> {
     if (res != true) {
       return;
     }
+    // Clearing the overrides makes the page fall back to the Core's real
+    // ports again on next open.
     ref
         .read(patchClashConfigProvider.notifier)
         .update(
@@ -190,7 +212,10 @@ class _PortFormState extends ConsumerState<_PortForm> {
                   inputFormatters: TextInputLimits.digitsOnly(
                     TextInputLimits.port,
                   ),
-                  onChanged: (_) => setState(() {}),
+                  onChanged: (_) {
+                    _userEdited = true;
+                    setState(() {});
+                  },
                   onFieldSubmitted: (_) => _handleUpdate(),
                 ),
               ),

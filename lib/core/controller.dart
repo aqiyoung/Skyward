@@ -358,8 +358,20 @@ class CoreController {
     return _readConfig(await appPath.getProfilePath(id.toString()));
   }
 
+  /// The config the Core is currently running, after script evaluation and
+  /// patch merging. Reading with an empty path makes the Core answer with its
+  /// active config (with `socks-port`, `redir-port`, etc. from the subscription
+  /// script), which the raw profile file alone does not contain.
+  Future<Map<String, dynamic>> getRuntimeConfig() async {
+    return _normalizeConfig(await _interface.getConfig(''));
+  }
+
   Future<Map<String, dynamic>> _readConfig(String path) async {
-    final data = Map<String, dynamic>.from(await _interface.getConfig(path));
+    return _normalizeConfig(await _interface.getConfig(path));
+  }
+
+  Map<String, dynamic> _normalizeConfig(Map<String, dynamic> source) {
+    final data = Map<String, dynamic>.from(source);
     data['rules'] = data['rule'];
     data.remove('rule');
     return data;
