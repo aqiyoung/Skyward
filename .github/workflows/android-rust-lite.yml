@@ -204,9 +204,14 @@ jobs:
           sudo apt-get install --no-install-recommends -y fonts-noto-cjk
           fc-cache -f
 
-      - name: Test Lite interface and build flavor
+      - name: Test Lite interface, standard theme, and build flavor
         run: |
-          flutter test test/views/navigation_lite_test.dart test/lite/lite_flavor_test.dart test/lite/lite_settings_routes_test.dart test/setup_test.dart
+          flutter test \
+            test/views/navigation_lite_test.dart \
+            test/lite/lite_flavor_test.dart \
+            test/lite/lite_settings_routes_test.dart \
+            test/setup_test.dart \
+            test/views/theme_test.dart
           flutter test --dart-define=SKYWARD_LITE=true test/lite/lite_subpage_screenshots_test.dart
 
       - name: Upload Lite settings screenshots
