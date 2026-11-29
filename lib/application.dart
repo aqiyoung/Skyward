@@ -21,6 +21,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'widgets/icon.dart';
 
 import 'pages/pages.dart';
+import 'lite/lite_flavor.dart';
+import 'lite/lite_root.dart';
 
 Widget buildManagerStack({
   required bool isDesktop,
@@ -218,7 +220,10 @@ class ApplicationState extends ConsumerState<Application>
           home: KeyboardInsetHold(child: child!),
         );
       },
-      child: const HomePage(),
+      child: applicationRootForBuild(
+        standardRoot: const HomePage(),
+        liteRoot: const LiteRoot(),
+      ),
     );
   }
 

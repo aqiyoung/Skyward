@@ -198,8 +198,8 @@ jobs:
       - name: Get Flutter dependencies
         run: flutter pub get
 
-      - name: Test Android Lite navigation destinations
-        run: flutter test test/views/navigation_lite_test.dart
+      - name: Test Lite interface and build flavor
+        run: flutter test test/views/navigation_lite_test.dart test/lite/lite_flavor_test.dart test/setup_test.dart
 
       - name: Build signed arm64 APK
         env:
@@ -207,6 +207,7 @@ jobs:
           APP_VERSION_NAME: ${{ env.VERSION }}
           APP_CHANNEL_NAME: rust
           APP_BUILD_NUMBER: ${{ github.run_number }}
+          SKYWARD_LITE: 'true'
         run: |
           set -euo pipefail
           echo "flutter.sdk=$FLUTTER_ROOT" >> android/local.properties

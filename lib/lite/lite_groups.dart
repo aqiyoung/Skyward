@@ -1,0 +1,572 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:skyward/models/models.dart';
+import 'package:skyward/providers/providers.dart';
+import 'package:skyward/state.dart';
+
+import 'lite_style.dart';
+
+class LiteGroupsView extends ConsumerWidget {
+  const LiteGroupsView({super.key, required this.onNavigate});
+
+  final ValueChanged<int> onNavigate;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final palette = LitePalette.of(context);
+    final groups = ref.watch(currentGroupsStateProvider).value;
+    final rawGroups = ref.watch(groupsProvider);
+    final profile = ref.watch(currentProfileProvider);
+
+    return SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 18, 20, 122),
+        children: [
+          LitePageHeading(
+            eyebrow: 'ROUTING  /  CONTROL',
+            title: liteCopy(context, 'Strategy groups', '策略组'),
+            subtitle: liteCopy(
+              context,
+              'Choose a route per group. The existing core handles switching and connection resets.',
+              '每个策略组独立选路；切换与连接重置由现有代理核心处理。',
+            ),
+            trailing: IconButton.filledTonal(
+              tooltip: liteCopy(context, 'Refresh groups', '刷新策略组'),
+              onPressed: () {
+                unawaited(ref.read(proxiesActionProvider.notifier).updateGroups());
+              },
+              icon: const Icon(Icons.refresh_rounded),
+            ),
+          ),
+          if (groups.isEmpty)
+            LitePanel(
+              padding: const EdgeInsets.all(22),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(Icons.hub_outlined, size: 28, color: palette.muted),
+                  const SizedBox(height: 14),
+                  Text(
+                    liteCopy(context, 'No strategy groups yet', '还没有策略组'),
+                    style: TextStyle(
+                      color: palette.text,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const SizedBox(height: 7),
+                  Text(
+                    profile == null
+                        ? liteCopy(
+                            context,
+                            'Add a subscription profile to load its groups.',
+                            '先添加一个订阅配置，加载其中的策略组。',
+                          )
+                        : liteCopy(
+                            context,
+                            'Refresh groups after the profile has loaded.',
+                            '配置已选中；配置加载后可刷新策略组。',
+                          ),
+                    style: TextStyle(color: palette.muted, height: 1.4),
+                  ),
+                  const SizedBox(height: 16),
+                  FilledButton.icon(
+                    onPressed: () => onNavigate(2),
+                    icon: const Icon(Icons.cloud_sync_rounded),
+                    label: Text(liteCopy(context, 'Open subscriptions', '前往订阅')),
+                  ),
+                ],
+              ),
+            )
+          else ...[
+            Row(
+              children: [
+                _GroupCountBadge(
+                  count: groups.length,
+                  label: liteCopy(context, 'ACTIVE GROUPS', '个活动策略组'),
+                ),
+              ],
+            ),
+            const SizedBox(height: 13),
+            for (final group in groups) ...[
+              _StrategyGroupCard(
+                group: group,
+                selectedName: _selectedName(group, rawGroups, profile),
+                onTap: () => _openPicker(
+                  context,
+                  ref,
+                  group,
+                  _selectedName(group, rawGroups, profile),
+                ),
+              ),
+              const SizedBox(height: 11),
+            ],
+          ],
+        ],
+      ),
+    );
+  }
+
+  String _selectedName(Group group, List<Group> rawGroups, Profile? profile) {
+    final raw = rawGroups.firstWhere(
+      (item) => item.name == group.name,
+      orElse: () => group,
+    );
+    final runtimeSelection = raw.now;
+    if (runtimeSelection != null && runtimeSelection.isNotEmpty) {
+      return runtimeSelection;
+    }
+    return profile?.selectedMap[group.name] ?? '';
+  }
+
+  Future<void> _openPicker(
+    BuildContext context,
+    WidgetRef ref,
+    Group group,
+    String selectedName,
+  ) async {
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (sheetContext) => _ProxyPickerSheet(
+        group: group,
+        selectedName: selectedName,
+        onSelected: (proxyName) {
+          ref
+              .read(proxiesActionProvider.notifier)
+              .changeProxyDebounce(group.name, proxyName);
+          Navigator.of(sheetContext).pop();
+        },
+      ),
+    );
+  }
+}
+
+class _GroupCountBadge extends StatelessWidget {
+  const _GroupCountBadge({required this.count, required this.label});
+
+  final int count;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = LitePalette.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        color: palette.accentSoft,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            '$count',
+            style: TextStyle(
+              color: palette.text,
+              fontSize: 14,
+              fontWeight: FontWeight.w900,
+            ),
+          ),
+          const SizedBox(width: 7),
+          Text(
+            label,
+            style: TextStyle(
+              color: palette.muted,
+              fontSize: 10,
+              fontWeight: FontWeight.w800,
+              letterSpacing: .7,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _StrategyGroupCard extends ConsumerWidget {
+  const _StrategyGroupCard({
+    required this.group,
+    required this.selectedName,
+    required this.onTap,
+  });
+
+  final Group group;
+  final String selectedName;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final palette = LitePalette.of(context);
+    final delay = ref.watch(
+      delayProvider(proxyName: group.name, testUrl: group.testUrl),
+    );
+    final phase = ref.watch(
+      delayTestPhaseProvider(proxyName: group.name, testUrl: group.testUrl),
+    );
+    final testing = ref.watch(
+      delayTestingGroupsProvider.select((state) => state.contains(group.name)),
+    );
+    final delayColor = delay == null
+        ? palette.muted
+        : delay < 250
+        ? palette.good
+        : delay < 650
+        ? palette.warning
+        : Theme.of(context).colorScheme.error;
+    return LitePanel(
+      padding: const EdgeInsets.fromLTRB(16, 15, 14, 14),
+      child: Column(
+        children: [
+          InkWell(
+            borderRadius: BorderRadius.circular(16),
+            onTap: onTap,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      width: 36,
+                      height: 36,
+                      decoration: BoxDecoration(
+                        color: palette.accentSoft,
+                        borderRadius: BorderRadius.circular(13),
+                      ),
+                      child: Icon(
+                        Icons.alt_route_rounded,
+                        color: palette.text,
+                        size: 19,
+                      ),
+                    ),
+                    const SizedBox(width: 11),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            group.name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: palette.text,
+                              fontWeight: FontWeight.w800,
+                              fontSize: 14,
+                            ),
+                          ),
+                          const SizedBox(height: 3),
+                          Text(
+                            '${group.all.length} ${liteCopy(context, 'routes', '条线路')}',
+                            style: TextStyle(color: palette.muted, fontSize: 11),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Icon(
+                      Icons.keyboard_arrow_down_rounded,
+                      color: palette.muted,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 13),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 10,
+                  ),
+                  decoration: BoxDecoration(
+                    color: palette.surfaceRaised,
+                    borderRadius: BorderRadius.circular(15),
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.near_me_rounded,
+                        size: 16,
+                        color: palette.accent,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          selectedName.isEmpty
+                              ? liteCopy(
+                                  context,
+                                  'Tap to choose a route',
+                                  '点击选择线路',
+                                )
+                              : selectedName,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: palette.text,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
+                      Text(
+                        liteCopy(context, 'CHANGE', '更改'),
+                        style: TextStyle(
+                          color: palette.muted,
+                          fontSize: 9,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: .8,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              LiteStatusPill(
+                label: testing
+                    ? liteCopy(context, 'TESTING', '测速中')
+                    : phase != null
+                    ? liteCopy(context, 'CHECKING', '检测中')
+                    : delay == null
+                    ? liteCopy(context, 'NOT TESTED', '未测速')
+                    : '$delay ms',
+                color: testing || phase != null ? palette.warning : delayColor,
+                icon: Icons.speed_rounded,
+              ),
+              const Spacer(),
+              TextButton.icon(
+                onPressed: testing
+                    ? null
+                    : () => unawaited(
+                        ref
+                            .read(proxiesActionProvider.notifier)
+                            .delayTestPageGroup(group.name, matchSearch: false),
+                      ),
+                icon: Icon(
+                  testing ? Icons.hourglass_top_rounded : Icons.speed_rounded,
+                  size: 16,
+                ),
+                label: Text(
+                  liteCopy(
+                    context,
+                    testing ? 'Testing…' : 'Test routes',
+                    testing ? '测速中…' : '测试线路',
+                  ),
+                ),
+                style: TextButton.styleFrom(
+                  foregroundColor: palette.text,
+                  visualDensity: VisualDensity.compact,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ProxyPickerSheet extends ConsumerWidget {
+  const _ProxyPickerSheet({
+    required this.group,
+    required this.selectedName,
+    required this.onSelected,
+  });
+
+  final Group group;
+  final String selectedName;
+  final ValueChanged<String> onSelected;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final palette = LitePalette.of(context);
+    return SafeArea(
+      top: false,
+      child: FractionallySizedBox(
+        heightFactor: .82,
+        child: Container(
+          decoration: BoxDecoration(
+            color: palette.page,
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+            border: Border.all(color: palette.border),
+          ),
+          child: Column(
+            children: [
+              const SizedBox(height: 9),
+              Container(
+                width: 38,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: palette.muted.withOpacity(.45),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 18, 16, 13),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            group.name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: palette.text,
+                              fontSize: 18,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            '${group.all.length} ${liteCopy(context, 'available routes', '条可用线路')}',
+                            style: TextStyle(color: palette.muted, fontSize: 12),
+                          ),
+                        ],
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: () => Navigator.of(context).pop(),
+                      icon: Icon(Icons.close_rounded, color: palette.muted),
+                    ),
+                  ],
+                ),
+              ),
+              Divider(height: 1, color: palette.border),
+              Expanded(
+                child: group.all.isEmpty
+                    ? Center(
+                        child: Text(
+                          liteCopy(context, 'No routes in this group.', '此策略组暂无线路。'),
+                          style: TextStyle(color: palette.muted),
+                        ),
+                      )
+                    : ListView.separated(
+                        padding: const EdgeInsets.fromLTRB(16, 10, 16, 24),
+                        itemCount: group.all.length,
+                        separatorBuilder: (_, _) => const SizedBox(height: 7),
+                        itemBuilder: (context, index) {
+                          final proxy = group.all[index];
+                          final selected = proxy.name == selectedName;
+                          return _ProxyRouteTile(
+                            proxy: proxy,
+                            selected: selected,
+                            testUrl: group.testUrl,
+                            onTap: () => onSelected(proxy.name),
+                          );
+                        },
+                      ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ProxyRouteTile extends ConsumerWidget {
+  const _ProxyRouteTile({
+    required this.proxy,
+    required this.selected,
+    required this.testUrl,
+    required this.onTap,
+  });
+
+  final Proxy proxy;
+  final bool selected;
+  final String? testUrl;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final palette = LitePalette.of(context);
+    final delay = ref.watch(
+      delayProvider(proxyName: proxy.name, testUrl: testUrl),
+    );
+    final phase = ref.watch(
+      delayTestPhaseProvider(proxyName: proxy.name, testUrl: testUrl),
+    );
+    final delayColor = delay == null
+        ? palette.muted
+        : delay < 250
+        ? palette.good
+        : delay < 650
+        ? palette.warning
+        : Theme.of(context).colorScheme.error;
+
+    return Material(
+      color: selected ? palette.accentSoft : palette.surface,
+      borderRadius: BorderRadius.circular(17),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(17),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          child: Row(
+            children: [
+              Icon(
+                selected
+                    ? Icons.radio_button_checked_rounded
+                    : Icons.radio_button_off_rounded,
+                color: selected ? palette.accentInk : palette.muted,
+                size: 20,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      proxy.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: palette.text,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      proxy.type.toUpperCase(),
+                      style: TextStyle(
+                        color: palette.muted,
+                        fontSize: 9,
+                        letterSpacing: .8,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              if (phase != null)
+                SizedBox(
+                  width: 14,
+                  height: 14,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: palette.warning,
+                  ),
+                )
+              else
+                Text(
+                  delay == null ? '—' : '$delay ms',
+                  style: TextStyle(
+                    color: delayColor,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

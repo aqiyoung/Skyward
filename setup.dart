@@ -141,6 +141,7 @@ Map<String, String> createBuildEnvironment(
   String? appVersion,
   String? channel,
   String? buildNumber,
+  bool liteBuild = false,
 }) {
   return {
     'APP_ENV': env,
@@ -152,6 +153,7 @@ Map<String, String> createBuildEnvironment(
     // Android actually orders installs by.
     if (buildNumber != null && buildNumber.isNotEmpty)
       'APP_BUILD_NUMBER': buildNumber,
+    if (liteBuild) 'SKYWARD_LITE': 'true',
   };
 }
 
@@ -198,6 +200,7 @@ Future<int> _package(
         appVersion: Platform.environment['APP_VERSION_NAME'],
         channel: Platform.environment['APP_CHANNEL_NAME'],
         buildNumber: Platform.environment['APP_BUILD_NUMBER'],
+        liteBuild: Platform.environment['SKYWARD_LITE'] == 'true',
       ),
     ),
   );

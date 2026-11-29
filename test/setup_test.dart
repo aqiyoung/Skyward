@@ -25,6 +25,20 @@ void main() {
       expect(setup.createBuildEnvironment('dev'), {'APP_ENV': 'dev'});
     });
 
+    test('default build environment does not include Lite define', () {
+      expect(
+        setup.createBuildEnvironment('dev').containsKey('SKYWARD_LITE'),
+        isFalse,
+      );
+    });
+
+    test('Lite build environment includes Lite define', () {
+      expect(setup.createBuildEnvironment('dev', liteBuild: true), {
+        'APP_ENV': 'dev',
+        'SKYWARD_LITE': 'true',
+      });
+    });
+
     test('carries our four-component version into the build', () {
       expect(setup.createBuildEnvironment('dev', appVersion: '0.9.1.15'), {
         'APP_ENV': 'dev',
