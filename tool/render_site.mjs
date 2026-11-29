@@ -29,7 +29,7 @@ function structuredData(t, page) {
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'Android, Windows, macOS, Linux',
     description: t.heroLede,
-    license: 'https://github.com/aqiyoung/Skyward/blob/main/LICENSE',
+    license: 'https://github.com/threely-lab/Skyward/blob/main/LICENSE',
     isAccessibleForFree: true,
   };
 }
