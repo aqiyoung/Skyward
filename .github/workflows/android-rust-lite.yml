@@ -1,0 +1,226 @@
+name: android-rust-lite
+
+# Build a signed, installable arm64 APK from the dedicated rust-core-lite branch.
+# The Rust core source remains pinned by commit so the artifact is reproducible.
+
+on:
+  push:
+    branches:
+      - rust-core-lite
+  workflow_dispatch:
+    inputs:
+      core_ref:
+        description: "Full skyward-core commit SHA to build"
+        required: false
+        default: "3ec7a09e1721a4965265ef1a06f0db34293f56a7"
+      version:
+        description: "Base version shown in the app"
+        required: false
+        default: "1.0.0.99-rust-lite"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-rust-lite-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: "3.47.6"
+  NDK_VERSION: r28c
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/rust-core-lite'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout rust-core-lite
+        uses: actions/checkout@v4
+        with:
+          ref: rust-core-lite
+          submodules: recursive
+
+      - name: Checkout pinned Rust core source
+        uses: actions/checkout@v4
+        with:
+          repository: aqiyoung/skyward-core
+          ref: ${{ inputs.core_ref || '3ec7a09e1721a4965265ef1a06f0db34293f56a7' }}
+          path: skyward-core
+
+      - name: Install Rust Android target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+
+      - name: Cache Rust core build
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: skyward-core -> skyward-core/target
+
+      - name: Resolve version
+        env:
+          RAW_VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          base="${RAW_VERSION:-1.0.0.99-rust-lite}"
+          base="${base%-rust-lite}"
+          resolved="${base}-rust-lite-test.${{ github.run_number }}"
+          echo "VERSION=$resolved" >> "$GITHUB_ENV"
+          echo "version=$resolved"
+
+      - name: Install fixed test keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_RUST_TEST }}
+          STORE_PASS: ${{ secrets.KEYSTORE_RUST_PASS }}
+          KEY_ALIAS: ${{ secrets.KEYSTORE_RUST_ALIAS }}
+        run: |
+          set -euo pipefail
+          if [ -z "${KEYSTORE_B64:-}" ] || [ -z "${STORE_PASS:-}" ]; then
+            echo "::error::fixed test keystore secrets missing"; exit 1
+          fi
+          echo "$KEYSTORE_B64" | base64 -d > android/app/keystore.jks
+          {
+            echo "storePassword=$STORE_PASS"
+            echo "keyAlias=${KEY_ALIAS:-rustcore}"
+            echo "keyPassword=$STORE_PASS"
+          } >> android/local.properties
+
+      - name: Enable Rust core in Gradle
+        run: echo 'rustCore=true' >> android/gradle.properties
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Setup NDK
+        id: ndk
+        uses: nttld/setup-ndk@v1
+        with:
+          ndk-version: ${{ env.NDK_VERSION }}
+          add-to-path: true
+          link-to-sdk: true
+
+      - name: Build Rust core from pinned source
+        env:
+          ANDROID_NDK_HOME: ${{ steps.ndk.outputs.ndk-path }}
+          CORE_REF: ${{ inputs.core_ref || '3ec7a09e1721a4965265ef1a06f0db34293f56a7' }}
+        run: |
+          set -euo pipefail
+          NDK="$ANDROID_NDK_HOME"
+          LLVM="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$LLVM/aarch64-linux-android26-clang"
+          export CARGO_TARGET_AARCH64_LINUX_ANDROID_AR="$LLVM/llvm-ar"
+          export CC_aarch64_linux_android="$LLVM/aarch64-linux-android26-clang"
+          export AR_aarch64_linux_android="$LLVM/llvm-ar"
+          actual_ref=$(git -C skyward-core rev-parse HEAD)
+          test "$actual_ref" = "$CORE_REF"
+          cargo build --locked --release --manifest-path skyward-core/Cargo.toml \
+            --target aarch64-linux-android
+          so=skyward-core/target/aarch64-linux-android/release/libskyward_core.so
+          test -f "$so"
+          "$LLVM/llvm-nm" -D --defined-only "$so" \
+            | grep -q Java_com_follow_clash_core_mobile_Mobile_invokeMethod
+          mkdir -p android/core/src/main/jniLibs/arm64-v8a
+          cp "$so" android/core/src/main/jniLibs/arm64-v8a/
+          echo "Built skyward-core $actual_ref"
+
+      - name: Get Flutter dependencies
+        run: flutter pub get
+
+      - name: Test Android Lite navigation destinations
+        run: flutter test test/views/navigation_lite_test.dart
+
+      - name: Build signed arm64 APK
+        env:
+          ANDROID_NDK_HOME: ${{ steps.ndk.outputs.ndk-path }}
+          APP_VERSION_NAME: ${{ env.VERSION }}
+          APP_CHANNEL_NAME: rust
+          APP_BUILD_NUMBER: ${{ github.run_number }}
+        run: |
+          set -euo pipefail
+          echo "flutter.sdk=$FLUTTER_ROOT" >> android/local.properties
+          echo "sdk.dir=$ANDROID_HOME" >> android/local.properties
+          wrapper="$FLUTTER_ROOT/bin/cache/artifacts/gradle_wrapper"
+          test -d "$wrapper" || flutter precache
+          cp -R "$wrapper/." android/
+          chmod +x android/gradlew
+          dart setup.dart android --env stable --arch arm64 -v
+
+      - name: Verify APK, signature, ABI, and size
+        env:
+          EXPECTED_CERT: 618247c29a1519d757287f7f3c10fb288afa2d369bfe36bc3b4d4d6b2ec6820a
+        run: |
+          set -euo pipefail
+          mapfile -t apks < <(find build/app/outputs -type f -name '*.apk' -print)
+          if [ "${#apks[@]}" -ne 1 ]; then
+            echo "::error::expected exactly one APK, found ${#apks[@]}"; exit 1
+          fi
+          apk="${apks[0]}"
+          mkdir -p dist
+          artifact=dist/skyward-rust-lite-arm64.apk
+          cp "$apk" "$artifact"
+
+          build_tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d \
+            | sort -V | tail -1)
+          test -x "$build_tools/apksigner"
+          "$build_tools/apksigner" verify --verbose "$artifact"
+          cert=$("$build_tools/apksigner" verify --print-certs "$artifact" \
+            | grep -i 'SHA-256' | head -1 | sed 's/.*: //' \
+            | tr -d ' :' | tr 'A-Z' 'a-z')
+          echo "signer certificate SHA-256: $cert"
+          if [ "$cert" != "$EXPECTED_CERT" ]; then
+            echo "::error::unexpected signer certificate"; exit 1
+          fi
+
+          app_id=$("$build_tools/aapt" dump badging "$artifact" \
+            | sed -n "s/^package: name='\([^']*\)'.*/\1/p" | head -1)
+          test "$app_id" = 'com.threely.skyward.rust'
+          mapfile -t abis < <(unzip -Z1 "$artifact" \
+            | awk -F/ '$1 == "lib" && NF == 3 && $3 ~ /\.so$/ {print $2}' \
+            | sort -u)
+          if [ "${#abis[@]}" -ne 1 ] || [ "${abis[0]}" != 'arm64-v8a' ]; then
+            echo "::error::APK must contain arm64-v8a native libraries only: ${abis[*]}"; exit 1
+          fi
+          unzip -Z1 "$artifact" | grep -q '^lib/arm64-v8a/libskyward_core.so$'
+
+          size_bytes=$(stat -c%s "$artifact")
+          size_mib=$(python3 -c 'import sys; print(f"{int(sys.argv[1]) / 1024 / 1024:.2f}")' "$size_bytes")
+          target_bytes=$((40 * 1024 * 1024))
+          if [ "$size_bytes" -gt "$target_bytes" ]; then
+            delta_bytes=$((size_bytes - target_bytes))
+            relation="${delta_bytes} bytes over 40 MiB"
+          else
+            delta_bytes=$((target_bytes - size_bytes))
+            relation="${delta_bytes} bytes under 40 MiB"
+          fi
+          sha=$(sha256sum "$artifact" | cut -d' ' -f1)
+          {
+            echo '## Android Rust Lite APK'
+            echo "- Artifact: \`skyward-rust-lite-arm64.apk\`"
+            echo "- Version: \`$VERSION\`"
+            echo "- Application ID: \`$app_id\`"
+            echo "- ABI: \`${abis[0]}\`"
+            echo "- Size: ${size_bytes} bytes (${size_mib} MiB), ${relation}"
+            echo "- SHA-256: \`$sha\`"
+            echo '- Signature: verified with the fixed Rust test certificate'
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "APK size: $size_bytes bytes ($size_mib MiB), $relation"
+          echo "APK SHA-256: $sha"
+
+      - name: Upload installable APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: skyward-rust-lite-arm64
+          path: dist/skyward-rust-lite-arm64.apk
+          if-no-files-found: error
+          retention-days: 14
