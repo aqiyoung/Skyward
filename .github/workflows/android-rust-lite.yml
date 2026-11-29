@@ -102,7 +102,7 @@ jobs:
           echo "$KEYSTORE_B64" | base64 -d > /tmp/keystore.p12
           keytool -importkeystore \
             -srckeystore /tmp/keystore.p12 -srcstoretype PKCS12 \
-            -srcstorepass "$STORE_PW" -srckeypass "$KEY_PW" \
+            -srcstorepass "$STORE_PW" \
             -destkeystore android/app/keystore.jks -deststoretype JKS \
             -deststorepass "$STORE_PW" -destkeypass "$KEY_PW" -noprompt >/dev/null
           entry_type=$(keytool -list -v -keystore android/app/keystore.jks \
