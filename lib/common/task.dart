@@ -237,17 +237,25 @@ Future<RealProfile> _makeRealProfileTask(MakeRealProfileState data) async {
   rawConfig['unified-delay'] = realPatchConfig.unifiedDelay;
   rawConfig['ipv6'] = realPatchConfig.ipv6;
   rawConfig['log-level'] = realPatchConfig.logLevel.name;
-  rawConfig['port'] = 0;
-  rawConfig['socks-port'] = 0;
   rawConfig['keep-alive-interval'] = realPatchConfig.keepAliveInterval;
   rawConfig['keep-alive-idle'] = realPatchConfig.keepAliveIdle;
   rawConfig['disable-keep-alive'] = realPatchConfig.disableKeepAlive;
   rawConfig['routing-mark'] = realPatchConfig.routingMark;
   rawConfig['mixed-port'] = realPatchConfig.mixedPort;
-  rawConfig['port'] = realPatchConfig.port;
-  rawConfig['socks-port'] = realPatchConfig.socksPort;
-  rawConfig['redir-port'] = realPatchConfig.redirPort;
-  rawConfig['tproxy-port'] = realPatchConfig.tproxyPort;
+  // A patch port of 0 means "no override": keep whatever the subscription or
+  // its script configured (e.g. socks-port 7891, redir-port 7892). Previously
+  // these were unconditionally overwritten with 0, wiping the script's ports
+  // and leaving every port page showing 0.
+  if (realPatchConfig.port > 0) rawConfig['port'] = realPatchConfig.port;
+  if (realPatchConfig.socksPort > 0) {
+    rawConfig['socks-port'] = realPatchConfig.socksPort;
+  }
+  if (realPatchConfig.redirPort > 0) {
+    rawConfig['redir-port'] = realPatchConfig.redirPort;
+  }
+  if (realPatchConfig.tproxyPort > 0) {
+    rawConfig['tproxy-port'] = realPatchConfig.tproxyPort;
+  }
   rawConfig['find-process-mode'] = realPatchConfig.findProcessMode.name;
   rawConfig['allow-lan'] = realPatchConfig.allowLan;
   // The app owns local inbound authentication; a profile-provided
