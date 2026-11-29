@@ -39,6 +39,10 @@ class _TrafficStatisticsViewState extends ConsumerState<TrafficStatisticsView> {
   TrafficPeriod _period = TrafficPeriod.day;
   TrafficRankKind _kind = TrafficRankKind.domain;
 
+  /// The last loaded statistics, kept across period/ranking switches so the
+  /// scroll extent does not collapse to a spinner while a new query loads.
+  TrafficStatistics? _lastData;
+
   void _refresh() {
     ref.invalidate(trafficStatisticsProvider);
   }
@@ -81,21 +85,41 @@ class _TrafficStatisticsViewState extends ConsumerState<TrafficStatisticsView> {
             const SizedBox(height: 12),
             _DateStrip(period: _period, range: range),
             const SizedBox(height: 12),
-            stats.when(
-              data: (data) => Column(
+            // Keep the last loaded data while a period or ranking switch
+            // reloads. Replacing the whole body with a short spinner collapses
+            // the scroll extent and yanks the reader back to the top.
+            () {
+              final data = stats.value;
+              if (data != null) {
+                _lastData = data;
+              }
+              final shown = data ?? _lastData;
+              if (shown == null) {
+                if (stats.hasError) {
+                  return Padding(
+                    padding: const EdgeInsets.all(48),
+                    child: Center(child: Text('${stats.error}')),
+                  );
+                }
+                return const Padding(
+                  padding: EdgeInsets.all(48),
+                  child: Center(child: CommonCircleLoading.page()),
+                );
+              }
+              return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _OverviewCard(data: data),
+                  _OverviewCard(data: shown),
                   const SizedBox(height: 12),
                   _TrendCard(
-                    data: data,
+                    data: shown,
                     downloadColor: cs.primary,
                     uploadColor: cs.tertiary,
                   ),
                   const SizedBox(height: 16),
                   _SectionLabel(context.appLocalizations.ruleHits),
                   const SizedBox(height: 8),
-                  _RuleHits(hits: data.ruleHits),
+                  _RuleHits(hits: shown.ruleHits),
                   const SizedBox(height: 16),
                   _SectionLabel(context.appLocalizations.trafficRanking),
                   const SizedBox(height: 8),
@@ -114,21 +138,13 @@ class _TrafficStatisticsViewState extends ConsumerState<TrafficStatisticsView> {
                   ),
                   const SizedBox(height: 8),
                   _Ranking(
-                    items: data.ranking,
+                    items: shown.ranking,
                     kind: _kind,
                     groupIcons: groupIcons,
                   ),
                 ],
-              ),
-              loading: () => const Padding(
-                padding: EdgeInsets.all(48),
-                child: Center(child: CommonCircleLoading.page()),
-              ),
-              error: (error, _) => Padding(
-                padding: const EdgeInsets.all(48),
-                child: Center(child: Text('$error')),
-              ),
-            ),
+              );
+            }(),
           ],
         ),
       ),

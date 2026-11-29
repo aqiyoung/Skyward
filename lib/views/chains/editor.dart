@@ -1002,7 +1002,10 @@ class _HopPickerState extends ConsumerState<_HopPicker> {
                 ),
                 for (final code in countryCodes)
                   _CountryChip(
-                    label: '${code.countryFlagEmoji} · ${counts[code]}',
+                    label:
+                        '${code.countryFlagEmoji} '
+                        '${geoCountryOf(code)?.label(chinese: context._zh) ?? code} '
+                        '· ${counts[code]}',
                     selected: _country == code,
                     onTap: () => setState(() => _country = code),
                   ),
