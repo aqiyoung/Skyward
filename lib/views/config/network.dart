@@ -411,6 +411,7 @@ class _NumberItem extends ConsumerWidget {
       subtitle: Text(
         isSeconds ? appLocalizations.secondsCount(value) : '$value',
       ),
+      arrow: true,
       dialogTitle: label,
       value: '$value',
       resetValue: '${select(defaultClashConfig)}',
