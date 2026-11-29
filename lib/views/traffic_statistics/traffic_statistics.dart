@@ -81,8 +81,24 @@ class _TrafficStatisticsViewState extends ConsumerState<TrafficStatisticsView> {
             const SizedBox(height: 12),
             _DateStrip(period: _period, range: range),
             const SizedBox(height: 12),
-            stats.when(
-              data: (data) => Column(
+            // Keep the last loaded data while a period or ranking switch
+            // reloads. Replacing the whole body with a short spinner collapses
+            // the scroll extent and yanks the reader back to the top.
+            () {
+              final data = stats.value;
+              if (data == null) {
+                if (stats.hasError) {
+                  return Padding(
+                    padding: const EdgeInsets.all(48),
+                    child: Center(child: Text('${stats.error}')),
+                  );
+                }
+                return const Padding(
+                  padding: EdgeInsets.all(48),
+                  child: Center(child: CommonCircleLoading.page()),
+                );
+              }
+              return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   _OverviewCard(data: data),
@@ -119,16 +135,8 @@ class _TrafficStatisticsViewState extends ConsumerState<TrafficStatisticsView> {
                     groupIcons: groupIcons,
                   ),
                 ],
-              ),
-              loading: () => const Padding(
-                padding: EdgeInsets.all(48),
-                child: Center(child: CommonCircleLoading.page()),
-              ),
-              error: (error, _) => Padding(
-                padding: const EdgeInsets.all(48),
-                child: Center(child: Text('$error')),
-              ),
-            ),
+              );
+            }(),
           ],
         ),
       ),
