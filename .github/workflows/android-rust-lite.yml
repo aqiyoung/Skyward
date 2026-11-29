@@ -161,11 +161,12 @@ jobs:
           EXPECTED_CERT: 618247c29a1519d757287f7f3c10fb288afa2d369bfe36bc3b4d4d6b2ec6820a
         run: |
           set -euo pipefail
-          mapfile -t apks < <(find build/app/outputs -type f -name '*.apk' -print)
-          if [ "${#apks[@]}" -ne 1 ]; then
-            echo "::error::expected exactly one APK, found ${#apks[@]}"; exit 1
+          echo "APK outputs:"
+          find build/app/outputs -type f -name '*.apk' -print
+          apk=build/app/outputs/flutter-apk/app-release.apk
+          if [ ! -s "$apk" ]; then
+            echo "::error::Flutter release APK not found: $apk"; exit 1
           fi
-          apk="${apks[0]}"
           mkdir -p dist
           artifact=dist/skyward-rust-lite-arm64.apk
           cp "$apk" "$artifact"
