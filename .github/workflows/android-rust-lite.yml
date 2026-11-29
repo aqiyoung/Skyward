@@ -69,22 +69,58 @@ jobs:
           echo "VERSION=$resolved" >> "$GITHUB_ENV"
           echo "version=$resolved"
 
-      - name: Install fixed test keystore
+      - name: Install official release keystore
         env:
-          KEYSTORE_B64: ${{ secrets.KEYSTORE_RUST_TEST }}
-          STORE_PASS: ${{ secrets.KEYSTORE_RUST_PASS }}
-          KEY_ALIAS: ${{ secrets.KEYSTORE_RUST_ALIAS }}
+          KEYSTORE_B64: ${{ secrets.KEYSTORE }}
+          STORE_PW: ${{ secrets.STORE_PASSWORD }}
+          KEY_PW: ${{ secrets.KEY_PASSWORD }}
+          KEYSTORE_PW: ${{ secrets.KEYSTORE_PASS }}
+          ALIAS: ${{ secrets.KEY_ALIAS }}
         run: |
           set -euo pipefail
-          if [ -z "${KEYSTORE_B64:-}" ] || [ -z "${STORE_PASS:-}" ]; then
-            echo "::error::fixed test keystore secrets missing"; exit 1
+          pw="${STORE_PW:-${KEY_PW:-${KEYSTORE_PW:-}}}"
+          alias="${ALIAS:-flclash}"
+          if [ -z "${KEYSTORE_B64:-}" ]; then
+            echo "::error::KEYSTORE secret is missing; refusing to build a debug- or test-signed APK"
+            exit 1
           fi
-          echo "$KEYSTORE_B64" | base64 -d > android/app/keystore.jks
+          if [ -z "$pw" ]; then
+            echo "::error::STORE_PASSWORD (or the existing KEY_PASSWORD/KEYSTORE_PASS fallback) is missing"
+            exit 1
+          fi
+          echo "$KEYSTORE_B64" | base64 -d > /tmp/keystore.p12
+          keytool -importkeystore \
+            -srckeystore /tmp/keystore.p12 -srcstoretype PKCS12 -srcstorepass "$pw" \
+            -destkeystore android/app/keystore.jks -deststoretype JKS \
+            -deststorepass "$pw" -destkeypass "$pw" -noprompt >/dev/null
+          entry_type=$(keytool -list -v -keystore android/app/keystore.jks \
+            -storepass "$pw" -alias "$alias" \
+            | sed -n 's/^[[:space:]]*Entry type: //p' | head -1)
+          if [ "$entry_type" != 'PrivateKeyEntry' ]; then
+            echo "::error::KEYSTORE alias '$alias' is not a private signing key"
+            exit 1
+          fi
+          cert_info=$(keytool -exportcert -keystore android/app/keystore.jks \
+            -storepass "$pw" -alias "$alias" \
+            | openssl x509 -inform DER -noout -fingerprint -sha256 -subject)
+          cert=$(printf '%s\n' "$cert_info" | sed -n 's/^sha256 Fingerprint=//p' \
+            | tr -d ' :' | tr 'A-Z' 'a-z')
+          subject=$(printf '%s\n' "$cert_info" | sed -n 's/^subject=//p')
+          if [ -z "$cert" ] || printf '%s' "$subject" | grep -Eiq '(debug|test)'; then
+            echo "::error::configured signer is a debug/test certificate; refusing to build"
+            exit 1
+          fi
+          if [ "$cert" = '618247c29a1519d757287f7f3c10fb288afa2d369bfe36bc3b4d4d6b2ec6820a' ]; then
+            echo "::error::configured signer matches the known Rust test certificate; refusing to build"
+            exit 1
+          fi
           {
-            echo "storePassword=$STORE_PASS"
-            echo "keyAlias=${KEY_ALIAS:-rustcore}"
-            echo "keyPassword=$STORE_PASS"
+            echo "storePassword=$pw"
+            echo "keyAlias=$alias"
+            echo "keyPassword=$pw"
           } >> android/local.properties
+          echo "EXPECTED_CERT=$cert" >> "$GITHUB_ENV"
+          echo "Release keystore certificate SHA-256: $cert"
 
       - name: Enable Rust core in Gradle
         run: echo 'rustCore=true' >> android/gradle.properties
@@ -157,8 +193,6 @@ jobs:
           dart setup.dart android --env stable --arch arm64 -v
 
       - name: Verify APK, signature, ABI, and size
-        env:
-          EXPECTED_CERT: 618247c29a1519d757287f7f3c10fb288afa2d369bfe36bc3b4d4d6b2ec6820a
         run: |
           set -euo pipefail
           echo "APK outputs:"
@@ -179,8 +213,9 @@ jobs:
             | grep -i 'SHA-256' | head -1 | sed 's/.*: //' \
             | tr -d ' :' | tr 'A-Z' 'a-z')
           echo "signer certificate SHA-256: $cert"
-          if [ "$cert" != "$EXPECTED_CERT" ]; then
-            echo "::error::unexpected signer certificate"; exit 1
+          expected_cert=$(printf '%s' "${EXPECTED_CERT:-}" | tr -d ' :' | tr 'A-Z' 'a-z')
+          if [ -z "$expected_cert" ] || [ "$cert" != "$expected_cert" ]; then
+            echo "::error::APK signer does not match the official release keystore certificate"; exit 1
           fi
 
           app_id=$("$build_tools/aapt" dump badging "$artifact" \
@@ -213,7 +248,7 @@ jobs:
             echo "- ABI: \`${abis[0]}\`"
             echo "- Size: ${size_bytes} bytes (${size_mib} MiB), ${relation}"
             echo "- SHA-256: \`$sha\`"
-            echo '- Signature: verified with the fixed Rust test certificate'
+            echo '- Signature: verified against the official release keystore certificate'
           } >> "$GITHUB_STEP_SUMMARY"
           echo "APK size: $size_bytes bytes ($size_mib MiB), $relation"
           echo "APK SHA-256: $sha"
@@ -225,3 +260,46 @@ jobs:
           path: dist/skyward-rust-lite-arm64.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Send APK to verified private Telegram chat
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_PREVIEW_CHAT_ID: ${{ secrets.TELEGRAM_PREVIEW_CHAT_ID }}
+        run: |
+          set -euo pipefail
+          if [ -z "${TELEGRAM_BOT_TOKEN:-}" ]; then
+            echo "::error::TELEGRAM_BOT_TOKEN secret is missing; private delivery was not attempted"
+            exit 1
+          fi
+          if [ -z "${TELEGRAM_PREVIEW_CHAT_ID:-}" ]; then
+            echo "::error::TELEGRAM_PREVIEW_CHAT_ID secret is missing; refusing to fall back to any other chat"
+            exit 1
+          fi
+          apk=dist/skyward-rust-lite-arm64.apk
+          size_bytes=$(stat -c%s "$apk")
+          if [ "$size_bytes" -ge 50000000 ]; then
+            echo "::error::APK exceeds the Telegram Bot API 50 MB upload limit; not sent"
+            exit 1
+          fi
+          chat_response=$(curl --fail-with-body --silent --show-error \
+            --data-urlencode "chat_id=$TELEGRAM_PREVIEW_CHAT_ID" \
+            "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getChat")
+          if ! jq -e '.ok == true and .result.type == "private"' \
+            >/dev/null <<<"$chat_response"; then
+            echo "::error::TELEGRAM_PREVIEW_CHAT_ID must resolve to a private Telegram chat"
+            exit 1
+          fi
+          target_id=$(jq -r '.result.id | tostring' <<<"$chat_response")
+          send_response=$(curl --fail-with-body --silent --show-error \
+            --form "chat_id=$TELEGRAM_PREVIEW_CHAT_ID" \
+            --form "caption=Skyward Rust Lite ${VERSION} | arm64-v8a | ${size_bytes} bytes" \
+            --form "document=@${apk};type=application/vnd.android.package-archive" \
+            "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendDocument")
+          if ! jq -e --arg id "$target_id" \
+            '.ok == true and .result.chat.type == "private" and (.result.chat.id | tostring) == $id' \
+            >/dev/null <<<"$send_response"; then
+            echo "::error::Telegram did not confirm delivery to the configured private chat"
+            exit 1
+          fi
+          message_id=$(jq -r '.result.message_id' <<<"$send_response")
+          echo "Verified APK delivered to configured private Telegram chat (message id $message_id)"
