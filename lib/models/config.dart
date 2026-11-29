@@ -87,6 +87,9 @@ const defaultNetworkProps = NetworkProps();
 const defaultProxiesStyleProps = ProxiesStyleProps();
 const defaultWindowProps = WindowProps();
 const defaultAccessControlProps = AccessControlProps();
+const _defaultLiquidGlassMode = bool.fromEnvironment('SKYWARD_LITE')
+    ? LiquidGlassMode.standard
+    : LiquidGlassMode.none;
 const defaultThemeProps = ThemeProps(primaryColor: defaultPrimaryColor);
 
 HotKeyAction _defaultHotKeyAction(HotAction action, PhysicalKeyboardKey key) {
@@ -662,7 +665,7 @@ abstract class ThemeProps with _$ThemeProps {
     ColorStyle colorStyle,
     @Default(false) bool pureBlack,
     @Default(false) bool sidebarBlur,
-    @Default(LiquidGlassMode.none)
+    @Default(_defaultLiquidGlassMode)
     @JsonKey(readValue: _readLiquidGlass)
     LiquidGlassMode liquidGlass,
     @Default(1.0) double dockScale,

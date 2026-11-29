@@ -403,7 +403,7 @@ _ThemeProps _$ThemePropsFromJson(Map<String, dynamic> json) => _ThemeProps(
         _$LiquidGlassModeEnumMap,
         _readLiquidGlass(json, 'liquidGlass'),
       ) ??
-      LiquidGlassMode.none,
+      _defaultLiquidGlassMode,
   dockScale: (json['dockScale'] as num?)?.toDouble() ?? 1.0,
   dockHideLabelOnScroll: json['dockHideLabelOnScroll'] as bool? ?? true,
   textScale: json['textScale'] == null

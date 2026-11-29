@@ -46,6 +46,25 @@ Future<ByteData> _fontData(String name) async {
   return ByteData.sublistView(bytes);
 }
 
+Future<ByteData> _cjkFontData() async {
+  const candidates = [
+    '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc',
+    '/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc',
+  ];
+  File? font;
+  for (final path in candidates) {
+    final candidate = File(path);
+    if (candidate.existsSync()) {
+      font = candidate;
+      break;
+    }
+  }
+  if (font == null) {
+    throw StateError('Install fonts-noto-cjk to render zh_CN screenshots');
+  }
+  return ByteData.sublistView(await font.readAsBytes());
+}
+
 Future<void> _loadScreenshotFonts() async {
   final roboto = FontLoader('Roboto')
     ..addFont(_fontData('Roboto-Regular.ttf'))
@@ -54,6 +73,8 @@ Future<void> _loadScreenshotFonts() async {
   final icons = FontLoader('MaterialIcons')
     ..addFont(_fontData('MaterialIcons-Regular.otf'));
   await icons.load();
+  final cjk = FontLoader('LiteScreenshotCjk')..addFont(_cjkFontData());
+  await cjk.load();
 }
 
 Future<void> _capture(
@@ -82,8 +103,11 @@ Future<void> _capture(
     ..devicePixelRatio = 1;
   await tester.pumpWidget(
     TestApp(
-      locale: const Locale('en'),
-      theme: ThemeData(fontFamily: 'Roboto'),
+      locale: const Locale('zh', 'CN'),
+      theme: ThemeData(
+        fontFamily: 'Roboto',
+        fontFamilyFallback: const ['LiteScreenshotCjk'],
+      ),
       wrapInProviderScope: true,
       homeBuilder: (child) => Scaffold(
         backgroundColor: Colors.transparent,
@@ -147,7 +171,7 @@ void main() {
       tester,
       'settings',
       const LiteRoot(),
-      prepare: (tester) async => tester.tap(find.text('Settings').last),
+      prepare: (tester) async => tester.tap(find.text('设置').last),
     );
   });
 
@@ -156,7 +180,14 @@ void main() {
   });
 
   testWidgets('captures Lite preferences', (tester) async {
-    await _capture(tester, 'preferences', const LitePreferencesView());
+    await _capture(
+      tester,
+      'preferences',
+      const LitePreferencesView(),
+      prepare: (tester) async {
+        expect(find.text('标准'), findsOneWidget);
+      },
+    );
   });
 
   testWidgets('captures Lite diagnostics', (tester) async {
