@@ -1,7 +1,7 @@
 globalThis.SkywardSite = (() => {
   'use strict';
 
-  const REPO = 'https://github.com/aqiyoung/Skyward';
+  const REPO = 'https://github.com/threely-lab/Skyward';
   const FIRST_PAGE = 6;
   const MAX_STAGGER = 16;
   const TYPE_BY_TITLE = {

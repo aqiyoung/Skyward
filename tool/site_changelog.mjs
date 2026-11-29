@@ -11,7 +11,7 @@
 //   ## <tag> (<yyyy-mm-dd>)
 //   - <entry>
 
-const repo = process.env.SITE_REPOSITORY || 'aqiyoung/Skyward';
+const repo = process.env.SITE_REPOSITORY || 'threely-lab/Skyward';
 const limit = Number(process.env.SITE_CHANGELOG_LIMIT || 30);
 void repo;
 
