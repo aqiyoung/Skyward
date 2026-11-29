@@ -164,7 +164,9 @@ class _GlobalSearchViewState extends ConsumerState<GlobalSearchView> {
         searchHint: appLocalizations.searchHint,
         onSearch: (value) => setState(() => _query = SearchQuery(value)),
         body: ListView(
-          padding: EdgeInsets.only(bottom: 20 + context.bottomInset),
+          padding: const EdgeInsets.symmetric(
+            horizontal: 16,
+          ).copyWith(bottom: 20 + context.bottomInset),
           children: [
             if (results.isEmpty)
               Padding(
