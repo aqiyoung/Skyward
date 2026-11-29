@@ -71,37 +71,49 @@ jobs:
 
       - name: Install official release keystore
         env:
-          KEYSTORE_B64: ${{ secrets.KEYSTORE }}
-          STORE_PW: ${{ secrets.STORE_PASSWORD }}
-          KEY_PW: ${{ secrets.KEY_PASSWORD }}
-          KEYSTORE_PW: ${{ secrets.KEYSTORE_PASS }}
-          ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_RUST_RELEASE_B64 }}
+          STORE_PW: ${{ secrets.KEYSTORE_RUST_RELEASE_STORE_PASSWORD }}
+          KEY_PW: ${{ secrets.KEYSTORE_RUST_RELEASE_KEY_PASSWORD }}
+          ALIAS: ${{ secrets.KEYSTORE_RUST_RELEASE_ALIAS }}
+          PINNED_CERT: ${{ vars.RUST_RELEASE_CERT_SHA256 }}
         run: |
           set -euo pipefail
-          pw="${STORE_PW:-${KEY_PW:-${KEYSTORE_PW:-}}}"
-          alias="${ALIAS:-flclash}"
           if [ -z "${KEYSTORE_B64:-}" ]; then
-            echo "::error::KEYSTORE secret is missing; refusing to build a debug- or test-signed APK"
+            echo "::error::KEYSTORE_RUST_RELEASE_B64 secret is missing; refusing to build"
             exit 1
           fi
-          if [ -z "$pw" ]; then
-            echo "::error::STORE_PASSWORD (or the existing KEY_PASSWORD/KEYSTORE_PASS fallback) is missing"
+          if [ -z "${STORE_PW:-}" ]; then
+            echo "::error::KEYSTORE_RUST_RELEASE_STORE_PASSWORD secret is missing"
+            exit 1
+          fi
+          if [ -z "${KEY_PW:-}" ]; then
+            echo "::error::KEYSTORE_RUST_RELEASE_KEY_PASSWORD secret is missing"
+            exit 1
+          fi
+          if [ -z "${ALIAS:-}" ]; then
+            echo "::error::KEYSTORE_RUST_RELEASE_ALIAS secret is missing"
+            exit 1
+          fi
+          expected_cert=$(printf '%s' "${PINNED_CERT:-}" | tr -d ' :' | tr 'A-Z' 'a-z')
+          if ! printf '%s' "$expected_cert" | grep -Eq '^[0-9a-f]{64}$'; then
+            echo "::error::GitHub Actions variable RUST_RELEASE_CERT_SHA256 is missing or invalid"
             exit 1
           fi
           echo "$KEYSTORE_B64" | base64 -d > /tmp/keystore.p12
           keytool -importkeystore \
-            -srckeystore /tmp/keystore.p12 -srcstoretype PKCS12 -srcstorepass "$pw" \
+            -srckeystore /tmp/keystore.p12 -srcstoretype PKCS12 \
+            -srcstorepass "$STORE_PW" -srckeypass "$KEY_PW" \
             -destkeystore android/app/keystore.jks -deststoretype JKS \
-            -deststorepass "$pw" -destkeypass "$pw" -noprompt >/dev/null
+            -deststorepass "$STORE_PW" -destkeypass "$KEY_PW" -noprompt >/dev/null
           entry_type=$(keytool -list -v -keystore android/app/keystore.jks \
-            -storepass "$pw" -alias "$alias" \
+            -storepass "$STORE_PW" -alias "$ALIAS" \
             | sed -n 's/^[[:space:]]*Entry type: //p' | head -1)
           if [ "$entry_type" != 'PrivateKeyEntry' ]; then
-            echo "::error::KEYSTORE alias '$alias' is not a private signing key"
+            echo "::error::KEYSTORE_RUST_RELEASE_ALIAS is not a private signing key"
             exit 1
           fi
           cert_info=$(keytool -exportcert -keystore android/app/keystore.jks \
-            -storepass "$pw" -alias "$alias" \
+            -storepass "$STORE_PW" -alias "$ALIAS" \
             | openssl x509 -inform DER -noout -fingerprint -sha256 -subject)
           cert=$(printf '%s\n' "$cert_info" | sed -n 's/^sha256 Fingerprint=//p' \
             | tr -d ' :' | tr 'A-Z' 'a-z')
@@ -114,12 +126,16 @@ jobs:
             echo "::error::configured signer matches the known Rust test certificate; refusing to build"
             exit 1
           fi
+          if [ "$cert" != "$expected_cert" ]; then
+            echo "::error::configured signer does not match RUST_RELEASE_CERT_SHA256"
+            exit 1
+          fi
           {
-            echo "storePassword=$pw"
-            echo "keyAlias=$alias"
-            echo "keyPassword=$pw"
+            echo "storePassword=$STORE_PW"
+            echo "keyAlias=$ALIAS"
+            echo "keyPassword=$KEY_PW"
           } >> android/local.properties
-          echo "EXPECTED_CERT=$cert" >> "$GITHUB_ENV"
+          echo "EXPECTED_CERT=$expected_cert" >> "$GITHUB_ENV"
           echo "Release keystore certificate SHA-256: $cert"
 
       - name: Enable Rust core in Gradle
