@@ -95,7 +95,7 @@ jobs:
             exit 1
           fi
           expected_cert=$(printf '%s' "${PINNED_CERT:-}" | tr -d ' :' | tr 'A-Z' 'a-z')
-          if ! printf '%s' "$expected_cert" | grep -Eq '^[0-9a-f]{64}$'; then
+          if [[ ! "$expected_cert" =~ ^[0-9a-f]{64}$ ]]; then
             echo "::error::GitHub Actions variable RUST_RELEASE_CERT_SHA256 is missing or invalid"
             exit 1
           fi
@@ -104,10 +104,10 @@ jobs:
             -srckeystore /tmp/keystore.p12 -srcstoretype PKCS12 \
             -srcstorepass "$STORE_PW" \
             -destkeystore android/app/keystore.jks -deststoretype JKS \
-            -deststorepass "$STORE_PW" -destkeypass "$KEY_PW" -noprompt >/dev/null
-          entry_type=$(keytool -list -v -keystore android/app/keystore.jks \
-            -storepass "$STORE_PW" -alias "$ALIAS" \
-            | sed -n 's/^[[:space:]]*Entry type: //p' | head -1)
+            -deststorepass "$STORE_PW" -destkeypass "$KEY_PW" -noprompt
+          entry_info=$(keytool -list -v -keystore android/app/keystore.jks \
+            -storepass "$STORE_PW" -alias "$ALIAS")
+          entry_type=$(sed -n 's/^[[:space:]]*Entry type: //p' <<<"$entry_info")
           if [ "$entry_type" != 'PrivateKeyEntry' ]; then
             echo "::error::KEYSTORE_RUST_RELEASE_ALIAS is not a private signing key"
             exit 1
@@ -118,10 +118,16 @@ jobs:
           cert=$(printf '%s\n' "$cert_info" | sed -n 's/^sha256 Fingerprint=//p' \
             | tr -d ' :' | tr 'A-Z' 'a-z')
           subject=$(printf '%s\n' "$cert_info" | sed -n 's/^subject=//p')
-          if [ -z "$cert" ] || printf '%s' "$subject" | grep -Eiq '(debug|test)'; then
-            echo "::error::configured signer is a debug/test certificate; refusing to build"
+          if [ -z "$cert" ]; then
+            echo "::error::unable to read the configured signing certificate fingerprint"
             exit 1
           fi
+          case "${subject,,}" in
+            *debug*|*test*)
+              echo "::error::configured signer is a debug/test certificate; refusing to build"
+              exit 1
+              ;;
+          esac
           if [ "$cert" = '618247c29a1519d757287f7f3c10fb288afa2d369bfe36bc3b4d4d6b2ec6820a' ]; then
             echo "::error::configured signer matches the known Rust test certificate; refusing to build"
             exit 1
@@ -180,8 +186,11 @@ jobs:
             --target aarch64-linux-android
           so=skyward-core/target/aarch64-linux-android/release/libskyward_core.so
           test -f "$so"
-          "$LLVM/llvm-nm" -D --defined-only "$so" \
-            | grep -q Java_com_follow_clash_core_mobile_Mobile_invokeMethod
+          symbols=$("$LLVM/llvm-nm" -D --defined-only "$so")
+          if ! grep -Fq 'Java_com_follow_clash_core_mobile_Mobile_invokeMethod' <<<"$symbols"; then
+            echo "::error::Rust core is missing the expected JNI entry point"
+            exit 1
+          fi
           mkdir -p android/core/src/main/jniLibs/arm64-v8a
           cp "$so" android/core/src/main/jniLibs/arm64-v8a/
           echo "Built skyward-core $actual_ref"
@@ -225,25 +234,29 @@ jobs:
             | sort -V | tail -1)
           test -x "$build_tools/apksigner"
           "$build_tools/apksigner" verify --verbose "$artifact"
-          cert=$("$build_tools/apksigner" verify --print-certs "$artifact" \
-            | grep -i 'SHA-256' | head -1 | sed 's/.*: //' \
-            | tr -d ' :' | tr 'A-Z' 'a-z')
+          signer_info=$("$build_tools/apksigner" verify --print-certs "$artifact")
+          cert_line=$(awk -F': ' '/SHA-256/ {print $NF; exit}' <<<"$signer_info")
+          cert=$(printf '%s' "$cert_line" | tr -d ' :' | tr 'A-Z' 'a-z')
           echo "signer certificate SHA-256: $cert"
           expected_cert=$(printf '%s' "${EXPECTED_CERT:-}" | tr -d ' :' | tr 'A-Z' 'a-z')
           if [ -z "$expected_cert" ] || [ "$cert" != "$expected_cert" ]; then
             echo "::error::APK signer does not match the official release keystore certificate"; exit 1
           fi
 
-          app_id=$("$build_tools/aapt" dump badging "$artifact" \
-            | sed -n "s/^package: name='\([^']*\)'.*/\1/p" | head -1)
+          badging=$("$build_tools/aapt" dump badging "$artifact")
+          app_id=$(sed -n "s/^package: name='\\([^']*\\)'.*/\\1/p" <<<"$badging")
           test "$app_id" = 'com.threely.skyward.rust'
-          mapfile -t abis < <(unzip -Z1 "$artifact" \
+          zip_listing=$(unzip -Z1 "$artifact")
+          mapfile -t abis < <(printf '%s\n' "$zip_listing" \
             | awk -F/ '$1 == "lib" && NF == 3 && $3 ~ /\.so$/ {print $2}' \
             | sort -u)
           if [ "${#abis[@]}" -ne 1 ] || [ "${abis[0]}" != 'arm64-v8a' ]; then
             echo "::error::APK must contain arm64-v8a native libraries only: ${abis[*]}"; exit 1
           fi
-          unzip -Z1 "$artifact" | grep -q '^lib/arm64-v8a/libskyward_core.so$'
+          if ! grep -q '^lib/arm64-v8a/libskyward_core.so$' <<<"$zip_listing"; then
+            echo "::error::APK is missing the arm64-v8a Rust core library"
+            exit 1
+          fi
 
           size_bytes=$(stat -c%s "$artifact")
           size_mib=$(python3 -c 'import sys; print(f"{int(sys.argv[1]) / 1024 / 1024:.2f}")' "$size_bytes")
