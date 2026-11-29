@@ -4,7 +4,7 @@ script_template: inno_setup.iss
 app_id: 2DA60D9A-1F82-4E9D-AE25-D9FF599B50B2
 app_name: Skyward
 publisher: aqiyoung
-publisher_url: https://github.com/aqiyoung/Skyward
+publisher_url: https://github.com/threely-lab/Skyward
 display_name: Skyward
 executable_name: Skyward.exe
 output_base_file_name: Skyward.exe

@@ -200,7 +200,7 @@ CI gate：`GOOS` 矩阵 vet + 每个平台的最小集成测试（用 loopback �
   4. 上游 go stack 有 ≥ 1 个稳定 tag（当前只有 dev 分支）。
 - **上游纪律**：每次内核升级重跑 P4 基线；基线劣化 > 10% 即阻断升级（写进 `kernel-check.yaml`）。
 
-### P5 Apple 客户端（独立仓库，建议 `aqiyoung/skyward-apple`）
+### P5 Apple 客户端（独立仓库，建议 `threely-lab/skyward-apple`）
 
 需要三件事，与 Clash 的三仓库一一对应：
 
@@ -287,7 +287,7 @@ tool/bench/tunnel_bench.sh                      (基线脚本, P0)
 .agents/go-stack-plan.md                        (本文件)
 ```
 
-**独立仓库 `aqiyoung/skyward-apple`（P5）**
+**独立仓库 `threely-lab/skyward-apple`（P5）**
 ```
 apple/App/                    (Flutter UI)
 apple/Extension/              (NEPacketTunnelProvider + PacketFlowBridge)
