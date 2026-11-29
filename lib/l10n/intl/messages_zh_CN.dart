@@ -1303,7 +1303,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "previousPeriod": MessageLookupByLibrary.simpleMessage("上一段"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("隐私政策"),
     "privacyPolicyContactContent": MessageLookupByLibrary.simpleMessage(
-      "如果你对本隐私政策有疑问，请在 https://github.com/aqiyoung/Skyward 提交 issue。",
+      "如果你对本隐私政策有疑问，请在 https://github.com/threely-lab/Skyward 提交 issue。",
     ),
     "privacyPolicyContactTitle": MessageLookupByLibrary.simpleMessage("联系方式"),
     "privacyPolicyDataCollectionContent": MessageLookupByLibrary.simpleMessage(
