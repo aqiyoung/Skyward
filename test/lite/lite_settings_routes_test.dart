@@ -1,6 +1,9 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:skyward/database/database.dart';
 import 'package:skyward/lite/lite_access.dart';
+import 'package:skyward/lite/lite_ad_filter.dart';
 import 'package:skyward/lite/lite_network_settings.dart';
 import 'package:skyward/lite/lite_preferences.dart';
 import 'package:skyward/lite/lite_settings.dart';
@@ -8,6 +11,20 @@ import 'package:skyward/lite/lite_settings.dart';
 import '../helpers/test_app.dart';
 
 void main() {
+  late Database originalDatabase;
+  late Database testDatabase;
+
+  setUp(() {
+    originalDatabase = database;
+    testDatabase = Database(NativeDatabase.memory());
+    database = testDatabase;
+  });
+
+  tearDown(() async {
+    await testDatabase.close();
+    database = originalDatabase;
+  });
+
   testWidgets('Lite settings keep proxy essentials and omit diagnostics/logs', (
     tester,
   ) async {
@@ -26,10 +43,20 @@ void main() {
 
     expect(find.text('Network settings'), findsOneWidget);
     expect(find.text('Ad filtering'), findsOneWidget);
+    expect(find.byType(Switch), findsNothing);
     expect(find.text('Preferences'), findsOneWidget);
     expect(find.text('Diagnostics & logs'), findsNothing);
     expect(find.text('Diagnostics'), findsNothing);
     expect(find.text('Connection logs'), findsNothing);
+
+    await tester.tap(find.text('Ad filtering'));
+    await tester.pumpAndSettle();
+    expect(find.byType(LiteAdFilteringView), findsOneWidget);
+    expect(find.text('Blocked connections'), findsOneWidget);
+    expect(find.text('0'), findsOneWidget);
+    expect(find.byType(Switch), findsOneWidget);
+    await tester.tap(find.byTooltip('Back').first);
+    await tester.pumpAndSettle();
 
     await tester.tap(find.text('Network settings'));
     await tester.pumpAndSettle();

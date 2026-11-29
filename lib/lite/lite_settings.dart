@@ -1,15 +1,14 @@
 import 'dart:async';
 
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:skyward/lite/lite_ad_filter.dart';
 import 'package:skyward/lite/lite_network_settings.dart';
 import 'package:skyward/lite/lite_preferences.dart';
-import 'package:skyward/providers/providers.dart';
 import 'package:skyward/ui/navigator.dart';
 
 import 'lite_style.dart';
 
-class LiteSettingsView extends ConsumerWidget {
+class LiteSettingsView extends StatelessWidget {
   const LiteSettingsView({super.key});
 
   void _openNetwork(BuildContext context) {
@@ -18,16 +17,17 @@ class LiteSettingsView extends ConsumerWidget {
     );
   }
 
+  void _openAdFiltering(BuildContext context) {
+    unawaited(BaseNavigator.push<void>(context, const LiteAdFilteringView()));
+  }
+
   void _openPreferences(BuildContext context) {
     unawaited(BaseNavigator.push<void>(context, const LitePreferencesView()));
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final palette = LitePalette.of(context);
-    final adBlock = ref.watch(
-      appSettingProvider.select((state) => state.adBlock),
-    );
 
     return SafeArea(
       child: ListView(
@@ -62,23 +62,10 @@ class LiteSettingsView extends ConsumerWidget {
                   title: liteCopy(context, 'Ad filtering', '广告过滤'),
                   subtitle: liteCopy(
                     context,
-                    'Optional; turn it on or off any time',
-                    '可选功能，可随时开启或关闭',
+                    'Optional; view activity and control the filter',
+                    '可查看拦截数量，也可随时开启或关闭',
                   ),
-                  trailing: Switch.adaptive(
-                    value: adBlock,
-                    activeColor: palette.accent,
-                    onChanged: (value) {
-                      ref
-                          .read(appSettingProvider.notifier)
-                          .update((state) => state.copyWith(adBlock: value));
-                      unawaited(
-                        ref
-                            .read(setupActionProvider.notifier)
-                            .applyProfile(force: true),
-                      );
-                    },
-                  ),
+                  onTap: () => _openAdFiltering(context),
                 ),
               ],
             ),

@@ -207,6 +207,8 @@ jobs:
       - name: Test Lite interface, standard theme, and build flavor
         run: |
           flutter test \
+            test/database/traffic_records_test.dart \
+            test/features/ad_block_test.dart \
             test/views/navigation_lite_test.dart \
             test/lite/lite_flavor_test.dart \
             test/lite/lite_settings_routes_test.dart \

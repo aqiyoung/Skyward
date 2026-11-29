@@ -18,6 +18,13 @@ void main() {
       }
     });
 
+    test('traffic payloads mirror the built-in rule payloads', () {
+      expect(
+        adBlockRulePayloads,
+        [for (final raw in adBlockRules) raw.split(',')[1].toLowerCase()],
+      );
+    });
+
     test('no rule is listed twice', () {
       expect(adBlockRules.toSet(), hasLength(adBlockRules.length));
     });

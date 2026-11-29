@@ -125,6 +125,11 @@ const adBlockRules = <String>[
   'DOMAIN-SUFFIX,luckyorange.com,REJECT',
 ];
 
+/// Payloads used to match the built-in ad and tracker rules in traffic history.
+final adBlockRulePayloads = List<String>.unmodifiable(
+  adBlockRules.map((rule) => rule.split(',')[1].toLowerCase()),
+);
+
 /// [adBlockRules] as parsed rules, for the config builder and the settings
 /// page alike.
 List<Rule> get adBlockRuleList => adBlockRules.map(Rule.parse).toList();

@@ -19,6 +19,7 @@ void main() {
     required DateTime ended,
     String host = 'example.com',
     String rule = 'Match',
+    String rulePayload = '',
     String node = 'Proxy',
     int upload = 100,
     int download = 200,
@@ -28,7 +29,7 @@ void main() {
     endedAt: ended,
     host: host,
     rule: rule,
-    rulePayload: '',
+    rulePayload: rulePayload,
     node: node,
     network: 'tcp',
     upload: upload,
@@ -119,6 +120,57 @@ void main() {
         await dao.between(DateTime(2026, 1), DateTime(2027, 1)),
         hasLength(1),
       );
+    },
+  );
+
+  test(
+    'countByRulePayloads counts matching records in the requested range',
+    () async {
+      final dao = database.trafficRecordsDao;
+      final start = DateTime(2026, 11, 19, 8);
+      final end = start.add(const Duration(hours: 1));
+      await dao.upsert(
+        record(
+          id: 'ad-domain',
+          started: start,
+          ended: start,
+          rulePayload: 'doubleclick.net',
+        ),
+      );
+      await dao.upsert(
+        record(
+          id: 'tracker-domain',
+          started: start.subtract(const Duration(minutes: 1)),
+          ended: start.add(const Duration(minutes: 1)),
+          rulePayload: 'hotjar.com',
+        ),
+      );
+      await dao.upsert(
+        record(
+          id: 'other-domain',
+          started: start,
+          ended: start,
+          rulePayload: 'example.com',
+        ),
+      );
+      await dao.upsert(
+        record(
+          id: 'outside-range',
+          started: start.subtract(const Duration(days: 2)),
+          ended: start.subtract(const Duration(days: 2)),
+          rulePayload: 'doubleclick.net',
+        ),
+      );
+
+      expect(
+        await dao.countByRulePayloads(
+          ['doubleclick.net', 'hotjar.com'],
+          start,
+          end,
+        ),
+        2,
+      );
+      expect(await dao.countByRulePayloads(const [], start, end), 0);
     },
   );
 

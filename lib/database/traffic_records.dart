@@ -68,6 +68,24 @@ class TrafficRecordsDao extends DatabaseAccessor<Database>
           ))
           .get();
 
+  Future<int> countByRulePayloads(
+    List<String> payloads,
+    DateTime start,
+    DateTime end,
+  ) async {
+    if (payloads.isEmpty) return 0;
+    final count = trafficRecords.connectionId.count();
+    final result = await (selectOnly(trafficRecords)
+          ..addColumns([count])
+          ..where(
+            trafficRecords.startedAt.isSmallerOrEqualValue(end) &
+                trafficRecords.endedAt.isBiggerOrEqualValue(start) &
+                trafficRecords.rulePayload.isIn(payloads),
+          ))
+        .getSingle();
+    return result.read(count) ?? 0;
+  }
+
   Future<int> pruneBefore(DateTime cutoff) {
     return (delete(
       trafficRecords,

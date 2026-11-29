@@ -196,7 +196,10 @@ void main() {
       tester,
       'settings',
       const LiteRoot(),
-      prepare: (tester) async => tester.tap(find.text('设置').last),
+      prepare: (tester) async {
+        expect(find.text('广告过滤'), findsNothing);
+        await tester.tap(find.text('设置').last);
+      },
     );
   });
 

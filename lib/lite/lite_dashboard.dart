@@ -47,9 +47,6 @@ class LiteDashboardView extends ConsumerWidget {
     final profile = ref.watch(currentProfileProvider);
     final groups = ref.watch(currentGroupsStateProvider).value;
     final rawGroups = ref.watch(groupsProvider);
-    final adBlock = ref.watch(
-      appSettingProvider.select((state) => state.adBlock),
-    );
 
     final group = groups.isEmpty ? null : groups.first;
     final selectedName = group == null
@@ -129,20 +126,6 @@ class LiteDashboardView extends ConsumerWidget {
             runTime: runTime,
             onManageGroups: () => onNavigate(1),
             onOpenSubscriptions: () => unawaited(onOpenSubscriptions()),
-          ),
-          const SizedBox(height: 14),
-          _AdFilterPanel(
-            enabled: adBlock,
-            onChanged: (value) {
-              ref
-                  .read(appSettingProvider.notifier)
-                  .update((state) => state.copyWith(adBlock: value));
-              unawaited(
-                ref
-                    .read(setupActionProvider.notifier)
-                    .applyProfile(force: true),
-              );
-            },
           ),
         ],
       ),
@@ -646,68 +629,6 @@ class _SmallStat extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-class _AdFilterPanel extends StatelessWidget {
-  const _AdFilterPanel({required this.enabled, required this.onChanged});
-
-  final bool enabled;
-  final ValueChanged<bool> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = LitePalette.of(context);
-    return _GlassPanel(
-      padding: const EdgeInsets.fromLTRB(17, 14, 13, 14),
-      child: Row(
-        children: [
-          Container(
-            width: 42,
-            height: 42,
-            decoration: BoxDecoration(
-              color: palette.surface.withOpacity(.68),
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Icon(Icons.shield_outlined, color: palette.text, size: 22),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  '广告过滤',
-                  style: TextStyle(
-                    color: palette.text,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-                SizedBox(height: 4),
-                Text(
-                  '拦截常见广告与跟踪请求',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(color: palette.muted, fontSize: 11),
-                ),
-                SizedBox(height: 3),
-                Text(
-                  'DNS 过滤 · 可随时关闭',
-                  style: TextStyle(color: palette.muted, fontSize: 10),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(width: 6),
-          Switch.adaptive(
-            value: enabled,
-            activeColor: palette.accent,
-            onChanged: onChanged,
-          ),
-        ],
-      ),
     );
   }
 }
