@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:skyward/enum/enum.dart';
 import 'package:skyward/models/models.dart';
 import 'package:skyward/providers/providers.dart';
 import 'package:skyward/state.dart';
@@ -9,9 +10,9 @@ import 'package:skyward/state.dart';
 import 'lite_style.dart';
 
 class LiteGroupsView extends ConsumerWidget {
-  const LiteGroupsView({super.key, required this.onNavigate});
+  const LiteGroupsView({super.key, required this.onOpenSubscriptions});
 
-  final ValueChanged<int> onNavigate;
+  final Future<void> Function() onOpenSubscriptions;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -26,7 +27,7 @@ class LiteGroupsView extends ConsumerWidget {
         children: [
           LitePageHeading(
             eyebrow: 'ROUTING  /  CONTROL',
-            title: liteCopy(context, 'Strategy groups', '策略组'),
+            title: liteCopy(context, 'Nodes & strategy groups', '节点与策略组'),
             subtitle: liteCopy(
               context,
               'Choose a route per group. The existing core handles switching and connection resets.',
@@ -35,7 +36,9 @@ class LiteGroupsView extends ConsumerWidget {
             trailing: IconButton.filledTonal(
               tooltip: liteCopy(context, 'Refresh groups', '刷新策略组'),
               onPressed: () {
-                unawaited(ref.read(proxiesActionProvider.notifier).updateGroups());
+                unawaited(
+                  ref.read(proxiesActionProvider.notifier).updateGroups(),
+                );
               },
               icon: const Icon(Icons.refresh_rounded),
             ),
@@ -73,9 +76,11 @@ class LiteGroupsView extends ConsumerWidget {
                   ),
                   const SizedBox(height: 16),
                   FilledButton.icon(
-                    onPressed: () => onNavigate(2),
+                    onPressed: () => unawaited(onOpenSubscriptions()),
                     icon: const Icon(Icons.cloud_sync_rounded),
-                    label: Text(liteCopy(context, 'Open subscriptions', '前往订阅')),
+                    label: Text(
+                      liteCopy(context, 'Open subscriptions', '前往订阅'),
+                    ),
                   ),
                 ],
               ),
@@ -94,12 +99,14 @@ class LiteGroupsView extends ConsumerWidget {
               _StrategyGroupCard(
                 group: group,
                 selectedName: _selectedName(group, rawGroups, profile),
-                onTap: () => _openPicker(
-                  context,
-                  ref,
-                  group,
-                  _selectedName(group, rawGroups, profile),
-                ),
+                onTap: group.type == GroupType.Selector
+                    ? () => _openPicker(
+                        context,
+                        ref,
+                        group,
+                        _selectedName(group, rawGroups, profile),
+                      )
+                    : null,
               ),
               const SizedBox(height: 11),
             ],
@@ -114,11 +121,8 @@ class LiteGroupsView extends ConsumerWidget {
       (item) => item.name == group.name,
       orElse: () => group,
     );
-    final runtimeSelection = raw.now;
-    if (runtimeSelection != null && runtimeSelection.isNotEmpty) {
-      return runtimeSelection;
-    }
-    return profile?.selectedMap[group.name] ?? '';
+    final savedSelection = profile?.selectedMap[group.name] ?? '';
+    return raw.getCurrentSelectedName(savedSelection);
   }
 
   Future<void> _openPicker(
@@ -196,7 +200,7 @@ class _StrategyGroupCard extends ConsumerWidget {
 
   final Group group;
   final String selectedName;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -210,6 +214,7 @@ class _StrategyGroupCard extends ConsumerWidget {
     final testing = ref.watch(
       delayTestingGroupsProvider.select((state) => state.contains(group.name)),
     );
+    final manual = group.type == GroupType.Selector;
     final delayColor = delay == null
         ? palette.muted
         : delay < 250
@@ -260,15 +265,24 @@ class _StrategyGroupCard extends ConsumerWidget {
                           const SizedBox(height: 3),
                           Text(
                             '${group.all.length} ${liteCopy(context, 'routes', '条线路')}',
-                            style: TextStyle(color: palette.muted, fontSize: 11),
+                            style: TextStyle(
+                              color: palette.muted,
+                              fontSize: 11,
+                            ),
                           ),
                         ],
                       ),
                     ),
-                    Icon(
-                      Icons.keyboard_arrow_down_rounded,
-                      color: palette.muted,
-                    ),
+                    if (manual)
+                      Icon(
+                        Icons.keyboard_arrow_down_rounded,
+                        color: palette.muted,
+                      )
+                    else
+                      LiteStatusPill(
+                        label: liteCopy(context, 'CORE', '核心'),
+                        color: palette.muted,
+                      ),
                   ],
                 ),
                 const SizedBox(height: 13),
@@ -294,8 +308,10 @@ class _StrategyGroupCard extends ConsumerWidget {
                           selectedName.isEmpty
                               ? liteCopy(
                                   context,
-                                  'Tap to choose a route',
-                                  '点击选择线路',
+                                  manual
+                                      ? 'No route selected'
+                                      : 'Waiting for core',
+                                  manual ? '尚未选择线路' : '等待核心选择',
                                 )
                               : selectedName,
                           maxLines: 1,
@@ -307,21 +323,52 @@ class _StrategyGroupCard extends ConsumerWidget {
                           ),
                         ),
                       ),
-                      Text(
-                        liteCopy(context, 'CHANGE', '更改'),
-                        style: TextStyle(
-                          color: palette.muted,
-                          fontSize: 9,
-                          fontWeight: FontWeight.w900,
-                          letterSpacing: .8,
+                      if (manual)
+                        Text(
+                          liteCopy(context, 'CHANGE', '更改'),
+                          style: TextStyle(
+                            color: palette.muted,
+                            fontSize: 9,
+                            fontWeight: FontWeight.w900,
+                            letterSpacing: .8,
+                          ),
                         ),
-                      ),
                     ],
                   ),
                 ),
               ],
             ),
           ),
+          if (group.all.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            for (final proxy in group.all.take(3)) ...[
+              _ProxyRouteTile(
+                proxy: proxy,
+                selected: proxy.name == selectedName,
+                testUrl: group.testUrl,
+                onTap: manual
+                    ? () => ref
+                          .read(proxiesActionProvider.notifier)
+                          .changeProxyDebounce(group.name, proxy.name)
+                    : null,
+              ),
+              const SizedBox(height: 6),
+            ],
+            if (group.all.length > 3)
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: TextButton(
+                  onPressed: manual ? onTap : null,
+                  child: Text(
+                    liteCopy(
+                      context,
+                      'View all ${group.all.length} routes',
+                      '查看全部 ${group.all.length} 条线路',
+                    ),
+                  ),
+                ),
+              ),
+          ],
           const SizedBox(height: 10),
           Row(
             children: [
@@ -425,7 +472,10 @@ class _ProxyPickerSheet extends ConsumerWidget {
                           const SizedBox(height: 4),
                           Text(
                             '${group.all.length} ${liteCopy(context, 'available routes', '条可用线路')}',
-                            style: TextStyle(color: palette.muted, fontSize: 12),
+                            style: TextStyle(
+                              color: palette.muted,
+                              fontSize: 12,
+                            ),
                           ),
                         ],
                       ),
@@ -442,7 +492,11 @@ class _ProxyPickerSheet extends ConsumerWidget {
                 child: group.all.isEmpty
                     ? Center(
                         child: Text(
-                          liteCopy(context, 'No routes in this group.', '此策略组暂无线路。'),
+                          liteCopy(
+                            context,
+                            'No routes in this group.',
+                            '此策略组暂无线路。',
+                          ),
                           style: TextStyle(color: palette.muted),
                         ),
                       )
@@ -481,7 +535,7 @@ class _ProxyRouteTile extends ConsumerWidget {
   final Proxy proxy;
   final bool selected;
   final String? testUrl;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

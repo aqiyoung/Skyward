@@ -2,14 +2,13 @@ import 'dart:ui' show ImageFilter;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:skyward/enum/enum.dart';
 import 'package:skyward/lite/lite_dashboard.dart';
+import 'package:skyward/lite/lite_groups.dart';
+import 'package:skyward/lite/lite_settings.dart';
+import 'package:skyward/lite/lite_subscriptions.dart';
 import 'package:skyward/providers/providers.dart';
 import 'package:skyward/state.dart';
 import 'package:skyward/ui/navigator.dart';
-import 'package:skyward/views/profiles/profiles.dart';
-import 'package:skyward/views/proxies/proxies.dart';
-import 'package:skyward/views/tools.dart';
 
 class LiteRoot extends ConsumerStatefulWidget {
   const LiteRoot({super.key});
@@ -40,7 +39,7 @@ class _LiteRootState extends ConsumerState<LiteRoot> {
   }
 
   Future<void> _openSubscriptions() async {
-    await BaseNavigator.push<void>(context, const ProfilesView());
+    await BaseNavigator.push<void>(context, const LiteSubscriptionsView());
   }
 
   @override
@@ -61,8 +60,8 @@ class _LiteRootState extends ConsumerState<LiteRoot> {
                   onToggleProxy: _toggleProxy,
                   connectionBusy: _connectionBusy,
                 ),
-                const ProxiesView(),
-                const ToolsView(label: PageLabel.mine, liteAndroid: true),
+                LiteGroupsView(onOpenSubscriptions: _openSubscriptions),
+                const LiteSettingsView(),
               ],
             ),
           ),
@@ -93,11 +92,7 @@ class _LiteRootBackdrop extends StatelessWidget {
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [
-                Color(0xFFFCFBFA),
-                Color(0xFFF7F3F1),
-                Color(0xFFF2F3F4),
-              ],
+              colors: [Color(0xFFFCFBFA), Color(0xFFF7F3F1), Color(0xFFF2F3F4)],
             ),
           ),
           child: SizedBox.expand(),
@@ -259,7 +254,9 @@ class _LiteDockItem extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  color: selected ? LiteHomeColors.accent : LiteHomeColors.muted,
+                  color: selected
+                      ? LiteHomeColors.accent
+                      : LiteHomeColors.muted,
                   fontSize: 10,
                   fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
                 ),

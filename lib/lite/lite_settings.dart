@@ -3,11 +3,80 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:skyward/providers/providers.dart';
+import 'package:skyward/ui/navigator.dart';
+import 'package:skyward/views/appearance.dart';
+import 'package:skyward/views/config/diagnostics.dart';
+import 'package:skyward/views/config/network.dart';
+import 'package:skyward/views/logs.dart';
 
 import 'lite_style.dart';
 
 class LiteSettingsView extends ConsumerWidget {
   const LiteSettingsView({super.key});
+
+  void _openNetwork(BuildContext context) {
+    unawaited(
+      BaseNavigator.push<void>(
+        context,
+        BaseScaffold(
+          rowSeparators: false,
+          title: liteCopy(context, 'Network', '网络'),
+          body: const NetworkListView(),
+        ),
+      ),
+    );
+  }
+
+  void _openPreferences(BuildContext context) {
+    unawaited(BaseNavigator.push<void>(context, const AppearanceView()));
+  }
+
+  Future<void> _openDiagnostics(BuildContext context) async {
+    final destination = await showModalBottomSheet<int>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (sheetContext) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: LitePanel(
+            padding: const EdgeInsets.fromLTRB(16, 18, 16, 8),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(left: 8, bottom: 8),
+                  child: Text(
+                    liteCopy(context, 'Diagnostics & logs', '诊断与日志'),
+                    style: TextStyle(
+                      color: LitePalette.of(context).text,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.fact_check_outlined),
+                  title: Text(liteCopy(context, 'Diagnostics', '诊断')),
+                  onTap: () => Navigator.of(sheetContext).pop(0),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.article_outlined),
+                  title: Text(liteCopy(context, 'Connection logs', '连接日志')),
+                  onTap: () => Navigator.of(sheetContext).pop(1),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    if (!context.mounted || destination == null) return;
+    await BaseNavigator.push<void>(
+      context,
+      destination == 0 ? const DiagnosticsView() : const LogsView(),
+    );
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -25,128 +94,87 @@ class LiteSettingsView extends ConsumerWidget {
             title: liteCopy(context, 'Settings', '设置'),
             subtitle: liteCopy(
               context,
-              'Only the options that affect proxy use are kept here.',
-              '这里只保留与代理体验直接相关的选项。',
+              'A smaller control surface for your proxy experience.',
+              '为代理体验保留最常用的控制项。',
             ),
           ),
-          LiteSectionTitle(
+          _SettingsCard(
+            title: liteCopy(context, 'Proxy connection', '代理连接'),
+            child: _SettingRow(
+              icon: Icons.language_rounded,
+              title: liteCopy(context, 'Network', '网络'),
+              subtitle: liteCopy(
+                context,
+                'View and configure network options',
+                '查看与配置网络选项',
+              ),
+              onTap: () => _openNetwork(context),
+            ),
+          ),
+          const SizedBox(height: 14),
+          _SettingsCard(
             title: liteCopy(context, 'Optional features', '可选功能'),
-          ),
-          LitePanel(
-            padding: const EdgeInsets.fromLTRB(17, 16, 13, 16),
-            child: Row(
-              children: [
-                Container(
-                  width: 42,
-                  height: 42,
-                  decoration: BoxDecoration(
-                    color: palette.accentSoft,
-                    borderRadius: BorderRadius.circular(15),
-                  ),
-                  child: Icon(
-                    Icons.shield_moon_rounded,
-                    color: palette.text,
-                    size: 21,
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        liteCopy(context, 'Ad filtering', '广告过滤'),
-                        style: TextStyle(
-                          color: palette.text,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        liteCopy(
-                          context,
-                          'Adds built-in block rules when enabled; switch it off any time.',
-                          '启用时将内置规则加入当前配置；可随时关闭。',
-                        ),
-                        style: TextStyle(
-                          color: palette.muted,
-                          fontSize: 11,
-                          height: 1.35,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 7),
-                Switch.adaptive(
-                  value: adBlock,
-                  activeColor: palette.accent,
-                  onChanged: (value) {
+            child: _SettingRow(
+              icon: Icons.block_rounded,
+              title: liteCopy(context, 'Ad filtering', '广告过滤'),
+              subtitle: liteCopy(
+                context,
+                'Enable on demand, turn off any time',
+                '按需开启，可随时关闭',
+              ),
+              trailing: Switch.adaptive(
+                value: adBlock,
+                activeColor: palette.accent,
+                onChanged: (value) {
+                  ref
+                      .read(appSettingProvider.notifier)
+                      .update((state) => state.copyWith(adBlock: value));
+                  unawaited(
                     ref
-                        .read(appSettingProvider.notifier)
-                        .update((state) => state.copyWith(adBlock: value));
-                    unawaited(
-                      ref
-                          .read(setupActionProvider.notifier)
-                          .applyProfile(force: true),
-                    );
-                  },
-                ),
-              ],
+                        .read(setupActionProvider.notifier)
+                        .applyProfile(force: true),
+                  );
+                },
+              ),
             ),
           ),
-          const SizedBox(height: 21),
-          LiteSectionTitle(
-            title: liteCopy(context, 'Stability first', '稳定优先'),
-          ),
-          LitePanel(
-            padding: const EdgeInsets.all(17),
+          const SizedBox(height: 14),
+          _SettingsCard(
+            title: liteCopy(context, 'Maintenance', '维护'),
             child: Column(
               children: [
-                _InfoRow(
-                  icon: Icons.hub_outlined,
-                  title: liteCopy(context, 'Strategy groups', '策略组'),
-                  subtitle: liteCopy(
-                    context,
-                    'Change routes using the existing core actions.',
-                    '选路直接调用现有代理核心。',
-                  ),
+                _SettingRow(
+                  icon: Icons.tune_rounded,
+                  title: liteCopy(context, 'Preferences', '偏好设置'),
+                  onTap: () => _openPreferences(context),
                 ),
-                Divider(height: 22, color: palette.border),
-                _InfoRow(
-                  icon: Icons.vpn_lock_outlined,
-                  title: liteCopy(context, 'Connection lifecycle', '连接生命周期'),
-                  subtitle: liteCopy(
-                    context,
-                    'The shared VPN/core manager remains responsible for start, stop and recovery.',
-                    '启动、停止与恢复仍由共享 VPN/核心管理层负责。',
-                  ),
+                Divider(height: 1, color: palette.border),
+                _SettingRow(
+                  icon: Icons.fact_check_outlined,
+                  title: liteCopy(context, 'Diagnostics & logs', '诊断与日志'),
+                  onTap: () => unawaited(_openDiagnostics(context)),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 17),
-          LitePanel(
-            padding: const EdgeInsets.all(15),
-            color: palette.surfaceRaised,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          const SizedBox(height: 18),
+          Center(
+            child: Column(
               children: [
-                Icon(Icons.info_outline_rounded, size: 17, color: palette.muted),
-                const SizedBox(width: 9),
-                Expanded(
-                  child: Text(
-                    liteCopy(
-                      context,
-                      'Lite hides unrelated controls; it does not replace or duplicate the proxy engine.',
-                      'Lite 只精简界面，不替换或复制代理内核。',
-                    ),
-                    style: TextStyle(
-                      color: palette.muted,
-                      fontSize: 11,
-                      height: 1.4,
-                    ),
+                Image.asset(
+                  'assets/images/icon.png',
+                  width: 34,
+                  height: 34,
+                  filterQuality: FilterQuality.high,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'Skyward Lite',
+                  style: TextStyle(
+                    color: palette.muted,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: .2,
                   ),
                 ),
               ],
@@ -158,50 +186,97 @@ class LiteSettingsView extends ConsumerWidget {
   }
 }
 
-class _InfoRow extends StatelessWidget {
-  const _InfoRow({
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-  });
+class _SettingsCard extends StatelessWidget {
+  const _SettingsCard({required this.title, required this.child});
 
-  final IconData icon;
   final String title;
-  final String subtitle;
+  final Widget child;
 
   @override
   Widget build(BuildContext context) {
     final palette = LitePalette.of(context);
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Icon(icon, size: 19, color: palette.accent),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: TextStyle(
-                  color: palette.text,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w800,
-                ),
+    return LitePanel(
+      padding: const EdgeInsets.fromLTRB(17, 16, 12, 4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(bottom: 11),
+            child: Text(
+              title,
+              style: TextStyle(
+                color: palette.text,
+                fontSize: 16,
+                fontWeight: FontWeight.w800,
               ),
-              const SizedBox(height: 4),
-              Text(
-                subtitle,
-                style: TextStyle(
-                  color: palette.muted,
-                  fontSize: 11,
-                  height: 1.35,
-                ),
-              ),
-            ],
+            ),
           ),
-        ),
-      ],
+          Divider(height: 1, color: palette.border),
+          child,
+        ],
+      ),
+    );
+  }
+}
+
+class _SettingRow extends StatelessWidget {
+  const _SettingRow({
+    required this.icon,
+    required this.title,
+    this.subtitle,
+    this.trailing,
+    this.onTap,
+  });
+
+  final IconData icon;
+  final String title;
+  final String? subtitle;
+  final Widget? trailing;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = LitePalette.of(context);
+    final row = Padding(
+      padding: const EdgeInsets.symmetric(vertical: 13),
+      child: Row(
+        children: [
+          Icon(icon, size: 24, color: palette.text),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: TextStyle(
+                    color: palette.text,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                if (subtitle != null) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    subtitle!,
+                    style: TextStyle(color: palette.muted, fontSize: 11),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          if (trailing != null)
+            trailing!
+          else if (onTap != null)
+            Icon(Icons.chevron_right_rounded, color: palette.muted, size: 25),
+        ],
+      ),
+    );
+    if (onTap == null) return row;
+    return InkWell(
+      borderRadius: BorderRadius.circular(14),
+      onTap: onTap,
+      child: row,
     );
   }
 }

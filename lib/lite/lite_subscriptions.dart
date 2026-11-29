@@ -14,308 +14,524 @@ class LiteSubscriptionsView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final palette = LitePalette.of(context);
     final profiles = ref.watch(profilesProvider);
     final currentProfileId = ref.watch(currentProfileIdProvider);
     final loading = ref.watch(loadingProvider(LoadingTag.profiles));
-    final updatingProfiles = ref.watch(
-      updatingKeysProvider.select(
-        (keys) => profiles.any((profile) => keys.contains(profile.updatingKey)),
-      ),
+    final updatingKeys = ref.watch(updatingKeysProvider);
+    final updatingProfiles = profiles.any(
+      (profile) => updatingKeys.contains(profile.updatingKey),
     );
     final refreshing = loading || updatingProfiles;
+    final current = profiles.getProfile(currentProfileId);
 
-    return SafeArea(
-      child: RefreshIndicator(
-        onRefresh: () => ref.read(profilesActionProvider.notifier).updateProfiles(),
-        child: ListView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(20, 18, 20, 122),
-          children: [
-            LitePageHeading(
-              eyebrow: 'PROFILES  /  DATA',
-              title: liteCopy(context, 'Subscriptions', '订阅与配置'),
-              subtitle: liteCopy(
-                context,
-                'Keep profiles together; check quota, switch the active route source, or refresh.',
-                '集中管理订阅、查看流量、切换当前配置，或手动更新。',
-              ),
-              trailing: IconButton.filledTonal(
-                tooltip: liteCopy(context, 'Add profile', '添加配置'),
-                onPressed: () => showAddProfilePage(context),
-                icon: const Icon(Icons.add_rounded),
-              ),
-            ),
-            if (profiles.isEmpty)
-              LitePanel(
-                padding: const EdgeInsets.all(22),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Icon(Icons.cloud_off_rounded, size: 29, color: palette.muted),
-                    const SizedBox(height: 14),
-                    Text(
-                      liteCopy(context, 'No profiles added', '还没有订阅配置'),
-                      style: TextStyle(
-                        color: palette.text,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    const SizedBox(height: 7),
-                    Text(
-                      liteCopy(
-                        context,
-                        'Add a subscription or import a local profile to load strategy groups.',
-                        '添加订阅或导入本地配置后，即可加载策略组。',
-                      ),
-                      style: TextStyle(color: palette.muted, height: 1.4),
-                    ),
-                    const SizedBox(height: 17),
-                    FilledButton.icon(
-                      onPressed: () => showAddProfilePage(context),
-                      icon: const Icon(Icons.add_rounded),
-                      label: Text(liteCopy(context, 'Add a profile', '添加配置')),
-                    ),
-                  ],
-                ),
-              )
-            else ...[
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      '${profiles.length} ${liteCopy(context, 'profiles', '个配置')}',
-                      style: TextStyle(
-                        color: palette.muted,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
+    void selectProfile(Profile profile) {
+      ref.read(currentProfileIdProvider.notifier).value = profile.id;
+    }
+
+    void updateProfile(Profile profile) {
+      if (profile.type != ProfileType.url) return;
+      unawaited(
+        ref
+            .read(profilesActionProvider.notifier)
+            .updateProfile(profile, showLoading: true),
+      );
+    }
+
+    return ColoredBox(
+      color: LitePalette.of(context).page,
+      child: SafeArea(
+        child: RefreshIndicator(
+          onRefresh: () =>
+              ref.read(profilesActionProvider.notifier).updateProfiles(),
+          child: ListView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: const EdgeInsets.fromLTRB(20, 10, 20, 28),
+            children: [
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: IconButton(
+                  tooltip: liteCopy(context, 'Back', '返回'),
+                  onPressed: () => Navigator.of(context).maybePop(),
+                  icon: Icon(
+                    Icons.arrow_back_rounded,
+                    color: LitePalette.of(context).text,
                   ),
-                  if (refreshing)
-                    SizedBox(
-                      width: 17,
-                      height: 17,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: palette.accent,
-                      ),
-                    )
-                  else
-                    Icon(Icons.swipe_down_rounded, color: palette.muted, size: 18),
-                ],
+                ),
               ),
-              const SizedBox(height: 12),
-              for (final profile in profiles) ...[
-                _LiteProfileCard(
-                  profile: profile,
-                  selected: currentProfileId == profile.id,
-                  onSelect: () {
-                    ref.read(currentProfileIdProvider.notifier).value = profile.id;
-                  },
-                  onRefresh: profile.type == ProfileType.url
-                      ? () => unawaited(
-                          ref
-                              .read(profilesActionProvider.notifier)
-                              .updateProfile(profile, showLoading: true),
-                        )
+              LitePageHeading(
+                eyebrow: liteCopy(context, 'PROFILES  /  DATA', '配置  /  流量'),
+                title: liteCopy(context, 'Subscriptions', '订阅与配置'),
+                subtitle: liteCopy(
+                  context,
+                  'See the active route, quota, and every profile in one place.',
+                  '查看当前线路、流量配额，并管理所有配置。',
+                ),
+              ),
+              if (current != null) ...[
+                _LiteCurrentSubscriptionCard(
+                  profile: current,
+                  onUpdate: current.type == ProfileType.url
+                      ? () => updateProfile(current)
                       : null,
+                  updating: updatingKeys.contains(current.updatingKey),
                 ),
-                const SizedBox(height: 11),
-              ],
-            ],
-            const SizedBox(height: 12),
-            LitePanel(
-              padding: const EdgeInsets.all(15),
-              color: palette.surfaceRaised,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(Icons.sync_rounded, size: 18, color: palette.muted),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Text(
-                      liteCopy(
-                        context,
-                        'Pull down to refresh all remote subscriptions. Profile updates use the existing core and keep the current connection lifecycle.',
-                        '下拉可更新所有远程订阅；更新沿用现有核心逻辑，不另建连接生命周期。',
-                      ),
-                      style: TextStyle(
-                        color: palette.muted,
-                        fontSize: 11,
-                        height: 1.4,
-                      ),
+                const SizedBox(height: 22),
+                LiteSectionTitle(
+                  title: liteCopy(context, 'Profiles', '配置列表'),
+                  actionLabel: refreshing
+                      ? null
+                      : liteCopy(context, 'Refresh all', '立即更新'),
+                  onAction: refreshing
+                      ? null
+                      : () => ref
+                            .read(profilesActionProvider.notifier)
+                            .updateProfiles(),
+                ),
+                _LiteProfileList(
+                  profiles: profiles,
+                  currentProfileId: currentProfileId,
+                  onSelect: selectProfile,
+                  onUpdate: updateProfile,
+                  updatingKeys: updatingKeys,
+                ),
+              ] else if (profiles.isNotEmpty) ...[
+                LitePanel(
+                  child: Text(
+                    liteCopy(
+                      context,
+                      'Choose a profile below to make it active.',
+                      '请从下方选择一项配置并设为当前线路。',
+                    ),
+                    style: TextStyle(
+                      color: LitePalette.of(context).muted,
+                      fontSize: 13,
                     ),
                   ),
-                ],
+                ),
+                const SizedBox(height: 22),
+                LiteSectionTitle(
+                  title: liteCopy(context, 'Profiles', '配置列表'),
+                  actionLabel: refreshing
+                      ? null
+                      : liteCopy(context, 'Refresh all', '立即更新'),
+                  onAction: refreshing
+                      ? null
+                      : () => ref
+                            .read(profilesActionProvider.notifier)
+                            .updateProfiles(),
+                ),
+                _LiteProfileList(
+                  profiles: profiles,
+                  currentProfileId: currentProfileId,
+                  onSelect: selectProfile,
+                  onUpdate: updateProfile,
+                  updatingKeys: updatingKeys,
+                ),
+              ] else
+                _LiteEmptyProfiles(onAdd: () => showAddProfilePage(context)),
+              const SizedBox(height: 18),
+              _LiteActions(
+                onAdd: () => showAddProfilePage(context),
+                onUpdate: profiles.isEmpty || refreshing
+                    ? null
+                    : () => ref
+                          .read(profilesActionProvider.notifier)
+                          .updateProfiles(),
+                updating: refreshing,
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
 }
 
-class _LiteProfileCard extends StatelessWidget {
-  const _LiteProfileCard({
+class _LiteCurrentSubscriptionCard extends StatelessWidget {
+  const _LiteCurrentSubscriptionCard({
     required this.profile,
-    required this.selected,
-    required this.onSelect,
-    required this.onRefresh,
+    required this.onUpdate,
+    required this.updating,
   });
 
   final Profile profile;
-  final bool selected;
-  final VoidCallback onSelect;
-  final VoidCallback? onRefresh;
+  final VoidCallback? onUpdate;
+  final bool updating;
 
   @override
   Widget build(BuildContext context) {
     final palette = LitePalette.of(context);
     final info = profile.subscriptionInfo;
-    final usedBytes = info == null ? 0 : info.upload + info.download;
-    final totalBytes = info?.total ?? 0;
     final usage = info?.usage;
-    final expiry = info?.expireDate;
     final title = profile.label.isNotEmpty
         ? profile.label
         : liteCopy(context, 'Unnamed profile', '未命名配置');
-    final typeLabel = profile.type == ProfileType.url
-        ? liteCopy(context, 'REMOTE SUBSCRIPTION', '远程订阅')
-        : liteCopy(context, 'LOCAL PROFILE', '本地配置');
-    final expiryLabel = expiry == null
-        ? liteCopy(context, 'No expiry data', '暂无到期信息')
-        : '${liteCopy(context, 'Expires', '到期')} ${MaterialLocalizations.of(context).formatMediumDate(expiry)}';
+    final expiry = info?.expireDate;
+    final remote = profile.type == ProfileType.url;
 
     return LitePanel(
-      padding: EdgeInsets.zero,
-      color: selected ? palette.accentSoft : palette.surface,
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(24),
-          onTap: onSelect,
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
+      color: palette.surface,
+      padding: const EdgeInsets.fromLTRB(20, 20, 20, 18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Container(
-                      width: 42,
-                      height: 42,
-                      decoration: BoxDecoration(
-                        color: selected ? palette.surface : palette.surfaceRaised,
-                        borderRadius: BorderRadius.circular(15),
-                      ),
-                      child: Icon(
-                        selected ? Icons.cloud_done_rounded : Icons.cloud_sync_rounded,
-                        color: selected ? palette.accentInk : palette.text,
-                        size: 21,
+                    Text(
+                      liteCopy(context, 'CURRENT SUBSCRIPTION', '当前订阅'),
+                      style: TextStyle(
+                        color: palette.muted,
+                        fontSize: 10,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 1.1,
                       ),
                     ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            title,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              color: palette.text,
-                              fontSize: 14,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            typeLabel,
-                            style: TextStyle(
-                              color: palette.muted,
-                              fontSize: 9,
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: .8,
-                            ),
-                          ),
-                        ],
+                    const SizedBox(height: 9),
+                    Text(
+                      title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: palette.text,
+                        fontSize: 24,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: -.5,
                       ),
                     ),
-                    if (selected)
-                      LiteStatusPill(
-                        label: liteCopy(context, 'ACTIVE', '当前'),
-                        color: palette.accentInk,
-                        icon: Icons.check_rounded,
-                      ),
-                    if (onRefresh != null)
-                      IconButton(
-                        tooltip: liteCopy(context, 'Refresh subscription', '更新订阅'),
-                        onPressed: onRefresh,
-                        icon: Icon(Icons.refresh_rounded, color: palette.muted),
-                      ),
                   ],
                 ),
-                if (info != null && totalBytes > 0) ...[
-                  const SizedBox(height: 16),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          '${liteFormatBytes(usedBytes)}  /  ${liteFormatBytes(totalBytes)}',
-                          style: TextStyle(
-                            color: palette.text,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                      ),
-                      Text(
-                        '${((usage ?? 0) * 100).round()}%',
-                        style: TextStyle(
-                          color: palette.muted,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(7),
-                    child: LinearProgressIndicator(
-                      value: usage,
-                      minHeight: 6,
-                      backgroundColor: palette.surfaceRaised,
-                      color: (usage ?? 0) >= .9 ? palette.warning : palette.accent,
+              ),
+              LiteStatusPill(
+                label: remote
+                    ? liteCopy(context, 'REMOTE', '远程')
+                    : liteCopy(context, 'LOCAL', '本地'),
+                color: remote ? palette.accentInk : palette.muted,
+                icon: remote ? Icons.cloud_done_rounded : Icons.folder_rounded,
+              ),
+            ],
+          ),
+          if (info != null && info.total > 0 && usage != null) ...[
+            const SizedBox(height: 24),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    '${liteFormatBytes(info.upload + info.download)} / ${liteFormatBytes(info.total)}',
+                    style: TextStyle(
+                      color: palette.text,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800,
                     ),
                   ),
-                ],
-                const SizedBox(height: 12),
-                Row(
-                  children: [
-                    Icon(Icons.schedule_rounded, size: 14, color: palette.muted),
-                    const SizedBox(width: 6),
-                    Expanded(
-                      child: Text(
-                        expiryLabel,
-                        style: TextStyle(color: palette.muted, fontSize: 11),
-                      ),
-                    ),
-                    if (profile.lastUpdateDate != null)
-                      Text(
-                        '${liteCopy(context, 'Updated', '更新于')} ${MaterialLocalizations.of(context).formatShortDate(profile.lastUpdateDate!)}',
-                        style: TextStyle(color: palette.muted, fontSize: 10),
-                      ),
-                  ],
+                ),
+                Text(
+                  '${(usage * 100).round()}%',
+                  style: TextStyle(
+                    color: palette.muted,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
               ],
             ),
+            const SizedBox(height: 10),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: LinearProgressIndicator(
+                value: usage,
+                minHeight: 8,
+                backgroundColor: palette.surfaceRaised,
+                color: usage >= .9 ? palette.warning : palette.accent,
+              ),
+            ),
+          ],
+          if (expiry != null) ...[
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                Icon(
+                  Icons.event_available_rounded,
+                  size: 17,
+                  color: palette.muted,
+                ),
+                const SizedBox(width: 7),
+                Text(
+                  '${liteCopy(context, 'Valid until', '有效期至')} ${MaterialLocalizations.of(context).formatMediumDate(expiry)}',
+                  style: TextStyle(color: palette.muted, fontSize: 12),
+                ),
+              ],
+            ),
+          ],
+          if (onUpdate != null) ...[
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    updating
+                        ? liteCopy(context, 'Updating subscription…', '正在更新订阅…')
+                        : liteCopy(context, 'Remote subscription', '远程订阅'),
+                    style: TextStyle(color: palette.muted, fontSize: 11),
+                  ),
+                ),
+                TextButton.icon(
+                  onPressed: updating ? null : onUpdate,
+                  icon: updating
+                      ? const SizedBox(
+                          width: 15,
+                          height: 15,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.refresh_rounded, size: 17),
+                  label: Text(liteCopy(context, 'Update now', '立即更新')),
+                ),
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _LiteProfileList extends StatelessWidget {
+  const _LiteProfileList({
+    required this.profiles,
+    required this.currentProfileId,
+    required this.onSelect,
+    required this.onUpdate,
+    required this.updatingKeys,
+  });
+
+  final List<Profile> profiles;
+  final int? currentProfileId;
+  final ValueChanged<Profile> onSelect;
+  final ValueChanged<Profile> onUpdate;
+  final Set<String> updatingKeys;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = LitePalette.of(context);
+    return LitePanel(
+      padding: EdgeInsets.zero,
+      child: Column(
+        children: [
+          for (var index = 0; index < profiles.length; index++) ...[
+            _LiteProfileRow(
+              profile: profiles[index],
+              selected: profiles[index].id == currentProfileId,
+              updating: updatingKeys.contains(profiles[index].updatingKey),
+              onTap: () => onSelect(profiles[index]),
+              onUpdate: profiles[index].type == ProfileType.url
+                  ? () => onUpdate(profiles[index])
+                  : null,
+            ),
+            if (index < profiles.length - 1)
+              Divider(
+                height: 1,
+                indent: 18,
+                endIndent: 18,
+                color: palette.border,
+              ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _LiteProfileRow extends StatelessWidget {
+  const _LiteProfileRow({
+    required this.profile,
+    required this.selected,
+    required this.updating,
+    required this.onTap,
+    required this.onUpdate,
+  });
+
+  final Profile profile;
+  final bool selected;
+  final bool updating;
+  final VoidCallback onTap;
+  final VoidCallback? onUpdate;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = LitePalette.of(context);
+    final title = profile.label.isNotEmpty
+        ? profile.label
+        : liteCopy(context, 'Unnamed profile', '未命名配置');
+    final subtitle = profile.type == ProfileType.url
+        ? (profile.autoUpdate
+              ? liteCopy(context, 'Auto update', '自动更新')
+              : liteCopy(context, 'Manual update', '手动更新'))
+        : liteCopy(context, 'Local profile', '本地配置');
+
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(18, 16, 12, 16),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: palette.text,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: 5),
+                    Row(
+                      children: [
+                        if (selected) ...[
+                          Icon(
+                            Icons.check_circle_rounded,
+                            size: 14,
+                            color: palette.accent,
+                          ),
+                          const SizedBox(width: 5),
+                        ],
+                        Text(
+                          subtitle,
+                          style: TextStyle(color: palette.muted, fontSize: 11),
+                        ),
+                        if (updating) ...[
+                          const SizedBox(width: 8),
+                          SizedBox(
+                            width: 12,
+                            height: 12,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 1.8,
+                              color: palette.accent,
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              if (onUpdate != null)
+                IconButton(
+                  tooltip: liteCopy(context, 'Update subscription', '更新订阅'),
+                  onPressed: updating ? null : onUpdate,
+                  icon: Icon(
+                    Icons.refresh_rounded,
+                    color: palette.muted,
+                    size: 20,
+                  ),
+                ),
+              Icon(Icons.chevron_right_rounded, color: palette.muted, size: 22),
+            ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _LiteActions extends StatelessWidget {
+  const _LiteActions({
+    required this.onAdd,
+    required this.onUpdate,
+    required this.updating,
+  });
+
+  final VoidCallback onAdd;
+  final VoidCallback? onUpdate;
+  final bool updating;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = LitePalette.of(context);
+    return Column(
+      children: [
+        SizedBox(
+          width: double.infinity,
+          child: FilledButton.icon(
+            onPressed: onAdd,
+            icon: const Icon(Icons.add_rounded),
+            label: Text(liteCopy(context, 'Add subscription', '添加订阅')),
+          ),
+        ),
+        const SizedBox(height: 10),
+        SizedBox(
+          width: double.infinity,
+          child: OutlinedButton.icon(
+            onPressed: onUpdate,
+            icon: updating
+                ? const SizedBox(
+                    width: 17,
+                    height: 17,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : const Icon(Icons.sync_rounded),
+            label: Text(
+              updating
+                  ? liteCopy(context, 'Updating…', '更新中…')
+                  : liteCopy(context, 'Update now', '立即更新'),
+            ),
+            style: OutlinedButton.styleFrom(foregroundColor: palette.accentInk),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _LiteEmptyProfiles extends StatelessWidget {
+  const _LiteEmptyProfiles({required this.onAdd});
+
+  final VoidCallback onAdd;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = LitePalette.of(context);
+    return LitePanel(
+      padding: const EdgeInsets.all(22),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(Icons.cloud_off_rounded, size: 29, color: palette.muted),
+          const SizedBox(height: 14),
+          Text(
+            liteCopy(context, 'No profiles added', '还没有订阅配置'),
+            style: TextStyle(
+              color: palette.text,
+              fontSize: 17,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 7),
+          Text(
+            liteCopy(
+              context,
+              'Add a subscription or import a local profile to get started.',
+              '添加订阅或导入本地配置后即可开始使用。',
+            ),
+            style: TextStyle(color: palette.muted, height: 1.4),
+          ),
+          const SizedBox(height: 17),
+          FilledButton.icon(
+            onPressed: onAdd,
+            icon: const Icon(Icons.add_rounded),
+            label: Text(liteCopy(context, 'Add a profile', '添加配置')),
+          ),
+        ],
       ),
     );
   }
