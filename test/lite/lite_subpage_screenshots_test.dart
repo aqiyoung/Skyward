@@ -164,6 +164,14 @@ Future<void> _capture(
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  if (!const bool.fromEnvironment('SKYWARD_LITE')) {
+    test(
+      'Lite page screenshots require the Lite flavor',
+      () {},
+      skip: 'Run with --dart-define=SKYWARD_LITE=true',
+    );
+    return;
+  }
   setUpAll(_loadScreenshotFonts);
 
   testWidgets('captures Lite settings root', (tester) async {
