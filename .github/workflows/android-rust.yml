@@ -140,46 +140,39 @@ jobs:
           git push origin "rust-test-${resolved}" \
             || echo "::warning::could not record ${resolved} for the next build"
 
-      - name: Collect changelog for the prerelease
+      - name: Collect English changelog since last release tag
         id: changelog
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          # The checkout is shallow; deepen so the range actually contains the
-          # commits worth describing.
+          # Deepen so the range contains every commit since the last release.
           git fetch --unshallow --tags --quiet 2>/dev/null \
             || git fetch --tags --quiet || true
           commit="$(git rev-parse HEAD)"
-          # Anchor on the last successful android-rust run, not merely the last
-          # tag: a cancelled run can leave a tag with no shipped artefact.
-          previous="$(gh api \
-            "repos/${GITHUB_REPOSITORY}/actions/workflows/android-rust.yml/runs?status=completed&per_page=30" \
-            --jq '[.workflow_runs[] | select(.conclusion == "success" and .head_sha != "'"$commit"'")] | .[0].head_sha // ""' \
-            2>/dev/null || true)"
-          if [ -z "$previous" ] || ! git cat-file -e "${previous}^{commit}" 2>/dev/null; then
-            previous="$(git tag --list 'v*-rust' 'rust-test-*' --sort=-creatordate \
-              | grep -vx "rust-test-${VERSION}" | head -1 || true)"
-          fi
+          # This build already created its own tags in earlier steps:
+          #   rust-test-<version>  (version counter record)
+          #   v<version>-rust      (GitHub prerelease / release)
+          # Exclude both and anchor on the most recent *earlier* release tag.
+          # Using the last run's head_sha made repeated dispatches re-report
+          # the same old commits, so the Chinese log never changed.
+          this_a="rust-test-${VERSION}"
+          this_b="v${VERSION}-rust"
+          previous="$(git tag --sort=-creatordate \
+            | grep -E '^(v[0-9]|rust-test-)' \
+            | grep -v -x -F "$this_a" \
+            | grep -v -x -F "$this_b" \
+            | head -1 || true)"
           entries=""
-          if [ -n "$previous" ]; then
-            # Every user-visible commit carries a Changelog-Zh trailer; one
-            # line each keeps both the Release notes and the TG caption short.
-            entries=$(git log --reverse \
-              --format='%h%x09%(trailers:key=Changelog-Zh,valueonly,separator=%x09)' \
-              "$previous..$commit" 2>/dev/null \
-              | awk -F'\t' 'NF > 1 { for (i = 2; i <= NF; i++) if ($i != "") print "- " $i }' \
-              | awk '!seen[$0]++' | tac | awk 'NR<=8' || true)
-          fi
-          if [ -z "$entries" ] && [ -n "$previous" ]; then
-            # Older commits predate the trailer rule: use their subjects.
-            subjects=$(gh api "repos/${GITHUB_REPOSITORY}/compare/${previous}...${commit}" \
-              --jq '.commits[].commit.message | split("\n")[0]' 2>/dev/null \
-              | sed '/^$/d; s/^/- /' | tac || true)
-            entries=$(printf '%s\n' "$subjects" | grep -v '^- ci' | awk 'NR<=12' || true)
-            if [ -z "$entries" ]; then
-              # A range that is all ci commits still deserves a log.
-              entries=$(printf '%s\n' "$subjects" | awk 'NR<=12' || true)
+          if [ -n "$previous" ] && git cat-file -e "${previous}^{commit}" 2>/dev/null; then
+            base="$(git rev-parse "${previous}^{commit}")"
+            if [ "$base" != "$commit" ]; then
+              # English conventional-commit subjects, newest last. Skip pure
+              # maintenance commits so the log names what actually changed.
+              entries="$(git log --reverse --format='%h %s' "${base}..${commit}" \
+                | grep -viE '^(Merge|ci\(|build\(|test\(|codegen\(|core-check\(|docs\()' \
+                | sed 's/^[0-9a-f]* /- /' \
+                | awk 'NF' | tail -12 || true)"
             fi
           fi
           {
@@ -187,7 +180,7 @@ jobs:
             printf '%s\n' "$entries"
             echo "CHANGELOG_END"
           } >> "$GITHUB_OUTPUT"
-          echo "changelog baseline: ${previous:0:12}"
+          echo "changelog baseline: ${previous:0:12}${entries:+ (with changes)}"
 
       - name: Download Rust core .so package
         env:
