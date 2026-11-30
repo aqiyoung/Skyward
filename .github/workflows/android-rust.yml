@@ -1,7 +1,7 @@
 name: android-rust
 
 # Builds a test APK of the Skyward App whose core is the Rust cdylib from
-# aqiyoung/skyward-core (rust-core branch), not the default gomobile Go core.
+# threely-lab/skyward-core (rust-core branch), not the default gomobile Go core.
 #
 # The App's Kotlin bridge (Core.kt -> com.follow.clash.core.mobile.Mobile) is
 # unchanged; Gradle is switched to the hand-written JNI classes + prebuilt
@@ -72,7 +72,7 @@ jobs:
         if: ${{ inputs.so_url == '' }}
         uses: actions/checkout@v4
         with:
-          repository: aqiyoung/skyward-core
+          repository: threely-lab/skyward-core
           ref: ${{ inputs.core_ref || '3ec7a09e1721a4965265ef1a06f0db34293f56a7' }}
           path: skyward-core
 

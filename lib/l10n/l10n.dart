@@ -8752,10 +8752,10 @@ class AppLocalizations {
     );
   }
 
-  /// `If you have questions about this privacy policy, please open an issue at https://github.com/aqiyoung/Skyward.`
+  /// `If you have questions about this privacy policy, please open an issue at https://github.com/threely-lab/Skyward.`
   String get privacyPolicyContactContent {
     return Intl.message(
-      'If you have questions about this privacy policy, please open an issue at https://github.com/aqiyoung/Skyward.',
+      'If you have questions about this privacy policy, please open an issue at https://github.com/threely-lab/Skyward.',
       name: 'privacyPolicyContactContent',
       desc: '',
       args: [],
