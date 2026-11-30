@@ -274,18 +274,19 @@ void main() {
     await _capture(tester, 'network', const LiteNetworkSettingsView());
   });
 
-  testWidgets('captures Lite subscriptions without nested cards or capsules', (
-    tester,
-  ) async {
-    final profile = _subscriptionTestProfile();
-    await _capture(
-      tester,
-      'subscriptions',
-      const LiteSubscriptionsView(),
-      overrides: _subscriptionOverrides(profile),
-      prepare: (tester) async => _expectSubscriptionLayout(tester),
-    );
-  });
+  testWidgets(
+    'captures Lite subscriptions collapsed by default and expandable',
+    (tester) async {
+      final profile = _subscriptionTestProfile();
+      await _capture(
+        tester,
+        'subscriptions',
+        const LiteSubscriptionsView(),
+        overrides: _subscriptionOverrides(profile),
+        prepare: (tester) async => _expectSubscriptionLayout(tester),
+      );
+    },
+  );
 
   testWidgets('captures Lite subscriptions in dark system appearance', (
     tester,
@@ -345,11 +346,22 @@ List<Override> _subscriptionOverrides(Profile profile) => [
   currentProfileIdProvider.overrideWithBuild((_, _) => profile.id),
 ];
 
-void _expectSubscriptionLayout(WidgetTester tester) {
+Future<void> _expectSubscriptionLayout(WidgetTester tester) async {
   expect(find.text('当前订阅'), findsOneWidget);
-  expect(find.text('远程订阅'), findsOneWidget);
+  expect(find.text('远程订阅'), findsNothing);
+  expect(find.text('449 KB / 977 KB'), findsNothing);
   expect(find.byType(LiteStatusPill), findsNothing);
   expect(find.byType(LitePanel), findsOneWidget);
+  expect(find.byType(ExpansionTile), findsOneWidget);
+
+  await tester.tap(find.text('当前订阅'));
+  await tester.pumpAndSettle();
+  expect(find.text('远程订阅'), findsOneWidget);
+  expect(find.text('449 KB / 977 KB'), findsOneWidget);
+  await tester.tap(find.text('当前订阅'));
+  await tester.pumpAndSettle();
+  expect(find.text('远程订阅'), findsNothing);
+  expect(find.text('449 KB / 977 KB'), findsNothing);
 
   final addButton = tester.widget<FilledButton>(find.byType(FilledButton));
   expect(

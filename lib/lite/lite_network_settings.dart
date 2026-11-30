@@ -1,13 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:skyward/common/common.dart';
-import 'package:skyward/enum/enum.dart';
 import 'package:skyward/lite/lite_access.dart';
 import 'package:skyward/lite/lite_style.dart';
 import 'package:skyward/providers/providers.dart';
 import 'package:skyward/ui/list.dart';
 import 'package:skyward/views/config/network.dart';
 
+// Low-level TUN stack, MTU, and route overrides stay off the Lite UI. New
+// configs use the model defaults, while persisted values remain untouched.
 class LiteNetworkSettingsView extends ConsumerWidget {
   const LiteNetworkSettingsView({super.key});
 
@@ -17,11 +18,6 @@ class LiteNetworkSettingsView extends ConsumerWidget {
     final palette = LitePalette.of(context);
     final vpnEnabled = ref.watch(
       vpnSettingProvider.select((state) => state.enable),
-    );
-    final isMipsStack = ref.watch(
-      patchClashConfigProvider.select(
-        (state) => state.tun.stack == TunStack.mips,
-      ),
     );
     final authenticationEnabled = ref.watch(
       networkSettingProvider.select((state) => state.authentication.enable),
@@ -134,25 +130,6 @@ class LiteNetworkSettingsView extends ConsumerWidget {
               DNSHijackingItem(),
               WebrtcGuardItem(),
             ]),
-          ),
-          LiteGlassSection(
-            title: liteCopy(context, 'Tunnel options', '隧道选项'),
-            subtitle: liteCopy(
-              context,
-              'The stack mode is applied by the core to the Android tunnel.',
-              '核心会按所选栈模式配置 Android 隧道。',
-            ),
-            child: generateGroup(const [TunStackItem()]),
-          ),
-          LiteGlassSection(
-            title: localizations.tun,
-            subtitle: liteCopy(
-              context,
-              'MTU and route inclusion or exclusion.',
-              '配置 MTU、包含路由与排除路由。',
-            ),
-            footer: localizations.tunRouteDesc,
-            child: generateGroup(tunItems(isMipsStack: isMipsStack)),
           ),
         ],
       ),

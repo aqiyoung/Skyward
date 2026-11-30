@@ -171,141 +171,158 @@ class _LiteCurrentSubscriptionCard extends StatelessWidget {
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      liteCopy(context, 'CURRENT SUBSCRIPTION', '当前订阅'),
-                      style: TextStyle(
-                        color: palette.muted,
-                        fontSize: 10,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 1.1,
-                      ),
-                    ),
-                    const SizedBox(height: 9),
-                    Text(
-                      title,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: palette.text,
-                        fontSize: 24,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: -.5,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Row(
-                mainAxisSize: MainAxisSize.min,
+      child: ExpansionTile(
+        initiallyExpanded: false,
+        tilePadding: EdgeInsets.zero,
+        childrenPadding: const EdgeInsets.only(top: 18, bottom: 8),
+        backgroundColor: Colors.transparent,
+        collapsedBackgroundColor: Colors.transparent,
+        shape: const Border(),
+        collapsedShape: const Border(),
+        iconColor: palette.muted,
+        collapsedIconColor: palette.muted,
+        title: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(
-                    remote ? Icons.cloud_done_rounded : Icons.folder_rounded,
-                    color: palette.muted,
-                    size: 14,
-                  ),
-                  const SizedBox(width: 5),
                   Text(
-                    remote
-                        ? liteCopy(context, 'REMOTE', '远程')
-                        : liteCopy(context, 'LOCAL', '本地'),
+                    liteCopy(context, 'CURRENT SUBSCRIPTION', '当前订阅'),
                     style: TextStyle(
                       color: palette.muted,
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
+                      fontSize: 10,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 1.1,
+                    ),
+                  ),
+                  const SizedBox(height: 9),
+                  Text(
+                    title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: palette.text,
+                      fontSize: 24,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: -.5,
                     ),
                   ),
                 ],
               ),
-            ],
-          ),
-          if (info != null && info.total > 0 && usage != null) ...[
-            const SizedBox(height: 24),
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    '${liteFormatBytes(info.upload + info.download)} / ${liteFormatBytes(info.total)}',
-                    style: TextStyle(
-                      color: palette.text,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ),
-                Text(
-                  '${(usage * 100).round()}%',
-                  style: TextStyle(
-                    color: palette.muted,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-              ],
             ),
-            const SizedBox(height: 10),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: LinearProgressIndicator(
-                value: usage,
-                minHeight: 8,
-                backgroundColor: palette.surfaceRaised,
-                color: palette.accent,
-              ),
-            ),
-          ],
-          if (expiry != null) ...[
-            const SizedBox(height: 16),
             Row(
+              mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(
-                  Icons.event_available_rounded,
-                  size: 17,
+                  remote ? Icons.cloud_done_rounded : Icons.folder_rounded,
                   color: palette.muted,
+                  size: 14,
                 ),
-                const SizedBox(width: 7),
+                const SizedBox(width: 5),
                 Text(
-                  '${liteCopy(context, 'Valid until', '有效期至')} ${MaterialLocalizations.of(context).formatMediumDate(expiry)}',
-                  style: TextStyle(color: palette.muted, fontSize: 12),
-                ),
-              ],
-            ),
-          ],
-          if (onUpdate != null) ...[
-            const SizedBox(height: 16),
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    updating
-                        ? liteCopy(context, 'Updating subscription…', '正在更新订阅…')
-                        : liteCopy(context, 'Remote subscription', '远程订阅'),
-                    style: TextStyle(color: palette.muted, fontSize: 11),
+                  remote
+                      ? liteCopy(context, 'REMOTE', '远程')
+                      : liteCopy(context, 'LOCAL', '本地'),
+                  style: TextStyle(
+                    color: palette.muted,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
-                TextButton.icon(
-                  onPressed: updating ? null : onUpdate,
-                  icon: updating
-                      ? const SizedBox(
-                          width: 15,
-                          height: 15,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : const Icon(Icons.refresh_rounded, size: 17),
-                  label: Text(liteCopy(context, 'Update now', '立即更新')),
-                ),
               ],
             ),
           ],
+        ),
+        children: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (info != null && info.total > 0 && usage != null) ...[
+                const SizedBox(height: 24),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        '${liteFormatBytes(info.upload + info.download)} / ${liteFormatBytes(info.total)}',
+                        style: TextStyle(
+                          color: palette.text,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                    Text(
+                      '${(usage * 100).round()}%',
+                      style: TextStyle(
+                        color: palette.muted,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: LinearProgressIndicator(
+                    value: usage,
+                    minHeight: 8,
+                    backgroundColor: palette.surfaceRaised,
+                    color: palette.accent,
+                  ),
+                ),
+              ],
+              if (expiry != null) ...[
+                const SizedBox(height: 16),
+                Row(
+                  children: [
+                    Icon(
+                      Icons.event_available_rounded,
+                      size: 17,
+                      color: palette.muted,
+                    ),
+                    const SizedBox(width: 7),
+                    Text(
+                      '${liteCopy(context, 'Valid until', '有效期至')} ${MaterialLocalizations.of(context).formatMediumDate(expiry)}',
+                      style: TextStyle(color: palette.muted, fontSize: 12),
+                    ),
+                  ],
+                ),
+              ],
+              if (onUpdate != null) ...[
+                const SizedBox(height: 16),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        updating
+                            ? liteCopy(
+                                context,
+                                'Updating subscription…',
+                                '正在更新订阅…',
+                              )
+                            : liteCopy(context, 'Remote subscription', '远程订阅'),
+                        style: TextStyle(color: palette.muted, fontSize: 11),
+                      ),
+                    ),
+                    TextButton.icon(
+                      onPressed: updating ? null : onUpdate,
+                      icon: updating
+                          ? const SizedBox(
+                              width: 15,
+                              height: 15,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : const Icon(Icons.refresh_rounded, size: 17),
+                      label: Text(liteCopy(context, 'Update now', '立即更新')),
+                    ),
+                  ],
+                ),
+              ],
+            ],
+          ),
         ],
       ),
     );

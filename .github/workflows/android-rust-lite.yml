@@ -215,6 +215,7 @@ jobs:
             lib/lite/lite_access_selection.dart \
             test/lite/lite_theme_test.dart \
             test/lite/lite_subpage_screenshots_test.dart \
+            test/lite/lite_settings_routes_test.dart \
             test/lite/lite_geo_assets_test.dart \
             test/lite/lite_geo_assets_runtime_test.dart \
             test/lite/lite_access_selection_test.dart

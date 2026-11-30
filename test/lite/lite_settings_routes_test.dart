@@ -25,7 +25,7 @@ void main() {
     database = originalDatabase;
   });
 
-  testWidgets('Lite settings keep proxy essentials and omit diagnostics/logs', (
+  testWidgets('Lite settings keep essentials and hide advanced TUN controls', (
     tester,
   ) async {
     tester.view
@@ -62,6 +62,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(LiteNetworkSettingsView), findsOneWidget);
     expect(find.text('VPN service'), findsOneWidget);
+    expect(find.text('Advanced tunnel options'), findsNothing);
+    expect(find.text('Tunnel options'), findsNothing);
+    expect(find.text('Stack mode'), findsNothing);
+    expect(find.text('MTU'), findsNothing);
 
     await tester.ensureVisible(find.text('Per app'));
     await tester.pumpAndSettle();
