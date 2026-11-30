@@ -198,6 +198,15 @@ jobs:
       - name: Get Flutter dependencies
         run: flutter pub get
 
+      - name: Analyze Lite UI and selection
+        run: |
+          dart format --output=none --set-exit-if-changed \
+            lib/lite/lite_access.dart \
+            lib/lite/lite_dashboard.dart \
+            lib/lite/lite_access_selection.dart \
+            test/lite/lite_access_selection_test.dart
+          flutter analyze --no-fatal-infos
+
       - name: Install screenshot CJK font
         run: |
           sudo apt-get update
@@ -209,6 +218,7 @@ jobs:
           flutter test \
             test/database/traffic_records_test.dart \
             test/features/ad_block_test.dart \
+            test/lite/lite_access_selection_test.dart \
             test/views/navigation_lite_test.dart \
             test/lite/lite_flavor_test.dart \
             test/lite/lite_settings_routes_test.dart \

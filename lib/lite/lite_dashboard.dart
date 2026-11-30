@@ -70,6 +70,7 @@ class LiteDashboardView extends ConsumerWidget {
         : coreStatus == CoreStatus.connecting
         ? LiteHomeColors.amber
         : LiteHomeColors.mutedOf(context);
+    final isConnecting = coreStatus == CoreStatus.connecting;
     final statusLabel = isRunning
         ? '代理已连接'
         : coreStatus == CoreStatus.connecting
@@ -98,14 +99,16 @@ class LiteDashboardView extends ConsumerWidget {
           const SizedBox(height: 16),
           Center(
             child: _PowerButton(
-              busy: connectionBusy,
+              busy: connectionBusy || isConnecting,
+              isRunning: isRunning,
+              isConnecting: isConnecting,
               onTap: () => unawaited(onToggleProxy()),
             ),
           ),
           const SizedBox(height: 10),
           Center(
             child: Text(
-              connectionBusy
+              connectionBusy || isConnecting
                   ? '正在切换连接…'
                   : isRunning
                   ? '点击断开连接'
@@ -287,15 +290,38 @@ class _ConnectionHeading extends StatelessWidget {
 }
 
 class _PowerButton extends StatelessWidget {
-  const _PowerButton({required this.busy, required this.onTap});
+  const _PowerButton({
+    required this.busy,
+    required this.isRunning,
+    required this.isConnecting,
+    required this.onTap,
+  });
 
   final bool busy;
+  final bool isRunning;
+  final bool isConnecting;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final palette = LitePalette.of(context);
-    return Container(
+    final stateColor = isRunning
+        ? LiteHomeColors.green
+        : isConnecting
+        ? LiteHomeColors.amber
+        : LiteHomeColors.accent;
+    final gradientColors = isRunning
+        ? const [Color(0xFF55C77D), LiteHomeColors.green, Color(0xFF11633B)]
+        : isConnecting
+        ? const [Color(0xFFFFC65E), LiteHomeColors.amber, Color(0xFF8D5E16)]
+        : const [
+            LiteHomeColors.orange,
+            LiteHomeColors.accent,
+            LiteHomeColors.accentDeep,
+          ];
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 360),
+      curve: Curves.easeOutCubic,
       width: 164,
       height: 164,
       padding: const EdgeInsets.all(8),
@@ -308,7 +334,7 @@ class _PowerButton extends StatelessWidget {
         ),
         boxShadow: [
           BoxShadow(
-            color: LiteHomeColors.accent.withOpacity(.22),
+            color: stateColor.withOpacity(.22),
             blurRadius: 34,
             spreadRadius: 3,
             offset: const Offset(0, 10),
@@ -324,16 +350,12 @@ class _PowerButton extends StatelessWidget {
         color: Colors.transparent,
         shape: const CircleBorder(),
         child: Ink(
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             shape: BoxShape.circle,
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [
-                LiteHomeColors.orange,
-                LiteHomeColors.accent,
-                LiteHomeColors.accentDeep,
-              ],
+              colors: gradientColors,
             ),
           ),
           child: InkWell(
@@ -349,10 +371,16 @@ class _PowerButton extends StatelessWidget {
                         color: Colors.white,
                       ),
                     )
-                  : const Icon(
-                      Icons.power_settings_new_rounded,
-                      color: Colors.white,
-                      size: 58,
+                  : AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 220),
+                      child: Icon(
+                        isRunning
+                            ? Icons.check_rounded
+                            : Icons.power_settings_new_rounded,
+                        key: ValueKey(isRunning),
+                        color: Colors.white,
+                        size: 58,
+                      ),
                     ),
             ),
           ),
