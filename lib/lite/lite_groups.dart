@@ -218,7 +218,6 @@ class _StrategyGroupCard extends ConsumerWidget {
       delayTestingGroupsProvider.select((state) => state.contains(group.name)),
     );
     final manual = group.type == GroupType.Selector;
-    final delayColor = palette.muted;
     return LitePanel(
       padding: const EdgeInsets.fromLTRB(16, 15, 14, 14),
       blurSigma: 14,
