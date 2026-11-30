@@ -6,7 +6,7 @@ import 'package:test/test.dart';
 void main() {
   final info = PackageInfo(
     appName: 'Skyward',
-    packageName: 'io.github.aqiyoung.skyward',
+    packageName: 'io.github.threely-lab.skyward',
     version: '1.0.0.50',
     buildNumber: '1',
   );

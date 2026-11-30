@@ -1,6 +1,6 @@
 The group icons in this directory are the Color set from Koolson/Qure
 (https://github.com/Koolson/Qure, `IconSet/Color`), the set the default config
-at https://github.com/aqiyoung/flclash-config points its proxy groups at. They
+at https://github.com/threely-lab/flclash-config points its proxy groups at. They
 are carried in the bundle so a group wears the same picture offline: the
 routing groups by what they do (默认代理 rocket, 自动选择 and the per-region auto
 groups auto, 故障转移 round_robin, 负载均衡 stack, 漏网之鱼 final, 直连 direct,

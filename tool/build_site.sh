@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-repo="${SITE_REPOSITORY:-aqiyoung/Skyward}"
+repo="${SITE_REPOSITORY:-threely-lab/Skyward}"
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 out="${1:-$root/build/site}"
 
@@ -167,6 +167,6 @@ node "$root/tool/check_i18n.cjs"
 if [[ -z "${SITE_URL:-}" && -n "${VERCEL_URL:-}" ]]; then
   SITE_URL="https://$VERCEL_URL"
 fi
-node "$root/tool/render_site.mjs" "$out" "${SITE_URL:-https://aqiyoung.github.io/Skyward}"
+node "$root/tool/render_site.mjs" "$out" "${SITE_URL:-https://threely-lab.github.io/Skyward}"
 
 echo "site assembled in $out"

@@ -223,7 +223,7 @@ Future<int> _package(
     'activate',
     '-s',
     'git',
-    'https://github.com/aqiyoung/flutter_distributor.git',
+    'https://github.com/threely-lab/flutter_distributor.git',
     '--git-ref',
     'v0.6.11-flclash.4',
     '--git-path',

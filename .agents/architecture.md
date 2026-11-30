@@ -1467,7 +1467,7 @@ that asks the OS for a permission, a global shortcut or a registration, must con
 ## Build System
 
 `setup.dart` is the release build orchestrator: it writes `env.json` (`APP_ENV`), activates `flutter_distributor` from
-our mirror `aqiyoung/flutter_distributor` pinned to a `v<version>-flclash.<n>` tag (commit to the mirror, tag it
+our mirror `threely-lab/flutter_distributor` pinned to a `v<version>-flclash.<n>` tag (commit to the mirror, tag it
 there, then bump `--git-ref` here when the tool changes), and leaves the Core artifacts to the build hook.
 
 The desktop Go core and the Rust helper are built by a Dart build hook; Android's Core is built by Gradle (see Android
@@ -1571,7 +1571,7 @@ its version only from its own CI, so the fork alone reports the placeholder `1.1
 user agents; `GoBuilder` passes the value as `-X github.com/metacubex/mihomo/constant.Version=...` for every build,
 local and CI alike. Bump it whenever the submodule moves onto a new upstream release.
 
-The fork the submodule points at is `aqiyoung/skyward-core`, default branch `skyward`: our patch layer lives there on
+The fork the submodule points at is `threely-lab/skyward-core`, default branch `skyward`: our patch layer lives there on
 top of an upstream mihomo release tag, and `.gitmodules` names no branch so `--remote` follows the default. The old
 `FlClash` branch was an unmodified mirror of upstream FlClash's core fork and has been deleted. The name leaves
 `mihomo` out because upstream's README forbids downstream projects that are not MetaCubeX's from carrying it. The Go module path

@@ -6,7 +6,7 @@ move when upstream ships a release.
 
 ## What the submodule is
 
-`core/Clash.Meta` points at `git@github.com:aqiyoung/skyward-core.git` and follows its default
+`core/Clash.Meta` points at `git@github.com:threely-lab/skyward-core.git` and follows its default
 branch, `skyward` — `.gitmodules` names no `branch`, so `--remote` follows the default. `skyward-core`
 is mihomo upstream plus the patch layer Skyward's Go core builds against, renamed because mihomo's
 README forbids a downstream that is not MetaCubeX's from carrying "mihomo" in its name, and Skyward
@@ -61,7 +61,7 @@ repeat every morning; delete that tag to be told again.
 
 1. Replay the patch layer onto the new upstream release. `skyward` is not a bare mirror, so a
    fast-forward is not possible: rebase our `-skyward.*` commits onto the new `MetaCubeX/mihomo`
-   tag in `aqiyoung/skyward-core`, then push `skyward`. Upstream here is `MetaCubeX/mihomo`, not
+   tag in `threely-lab/skyward-core`, then push `skyward`. Upstream here is `MetaCubeX/mihomo`, not
    `chen08209/Clash.Meta`. Check that every patch still applies and that the core builds in CI.
 
 2. Move the pin and the string. `.gitmodules` names no `branch`, so `--remote` follows the default

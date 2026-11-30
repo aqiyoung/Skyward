@@ -49,7 +49,7 @@ from `chen08209/launch_at_startup` `e930ce65`, version 0.5.1.
   `win32_registry` 3.x: point `pubspec.yaml` back at the published package and
   delete `plugins/launch_at_startup`.
 
-`flutter_distributor` — mirrored at `aqiyoung/flutter_distributor`, tag
+`flutter_distributor` — mirrored at `threely-lab/flutter_distributor`, tag
 `v0.6.11-flclash.4`, activated from git by `setup.dart` on every packaging run
 (see Build System in `architecture.md`). The mirror is a `git clone --mirror` of
 `chen08209/flutter_distributor` — itself a fork of `fastforgedev/fastforge` — so
