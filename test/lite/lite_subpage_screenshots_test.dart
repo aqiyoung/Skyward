@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart' show AssetImage, precacheImage;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -148,6 +149,9 @@ Future<void> _capture(
     ),
   );
   if (prepare != null) await prepare(tester);
+  if (find.byType(CommonTargetIcon).evaluate().isNotEmpty) {
+    await _precacheGroupLogos(tester);
+  }
   stdout.writeln('capture:$name:after-pumpWidget');
   // Render a deterministic frame without waiting on animated controls.
   await tester.pump(const Duration(milliseconds: 300));
@@ -400,6 +404,21 @@ List<Override> _strategyGroupOverrides(List<Group> groups) => [
   currentGroupsStateProvider.overrideWithValue(GroupsState(value: groups)),
   groupsProvider.overrideWithValue(groups),
 ];
+
+Future<void> _precacheGroupLogos(WidgetTester tester) async {
+  final finder = find.byType(CommonTargetIcon);
+  final icons = tester.widgetList<CommonTargetIcon>(finder).toList();
+  final elements = tester.elementList(finder).toList();
+  for (var index = 0; index < icons.length; index++) {
+    final src = icons[index].src;
+    if (src.startsWith('assets/')) {
+      await tester.runAsync(
+        () => precacheImage(AssetImage(src), elements[index]),
+      );
+    }
+  }
+  await tester.pump();
+}
 
 Future<void> _expectStrategyGroupsCollapsedAndExpandable(
   WidgetTester tester,
