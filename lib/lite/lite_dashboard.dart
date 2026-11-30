@@ -316,20 +316,6 @@ class _PowerButton extends StatelessWidget {
           ),
           child: Stack(
             children: [
-              Positioned(
-                top: 15,
-                left: 38,
-                child: IgnorePointer(
-                  child: Container(
-                    width: 38,
-                    height: 3,
-                    decoration: ShapeDecoration(
-                      color: Colors.white.withOpacity(.42),
-                      shape: AppShape.full,
-                    ),
-                  ),
-                ),
-              ),
               InkWell(
                 customBorder: const CircleBorder(),
                 onTap: busy ? null : onTap,

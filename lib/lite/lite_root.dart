@@ -86,9 +86,9 @@ class _LiteDock extends StatelessWidget {
   final ValueChanged<int> onSelected;
 
   static const _icons = [
-    Icons.power_settings_new_rounded,
-    Icons.hub_rounded,
-    Icons.settings_rounded,
+    Icons.shield_rounded,
+    Icons.route_rounded,
+    Icons.tune_rounded,
   ];
 
   @override

@@ -7,6 +7,7 @@ import 'package:skyward/enum/enum.dart';
 import 'package:skyward/models/models.dart';
 import 'package:skyward/providers/providers.dart';
 import 'package:skyward/ui/shape.dart';
+import 'package:skyward/widgets/icon.dart';
 
 import 'lite_style.dart';
 
@@ -233,13 +234,23 @@ class _StrategyGroupCard extends ConsumerWidget {
         iconColor: palette.muted,
         collapsedIconColor: palette.muted,
         leading: Container(
-          width: 36,
-          height: 36,
+          width: 48,
+          height: 48,
+          padding: const EdgeInsets.all(5),
+          clipBehavior: Clip.antiAlias,
           decoration: ShapeDecoration(
-            color: palette.accentSoft,
-            shape: AppShape.md,
+            color: palette.surfaceRaised.withOpacity(.78),
+            shape: AppShape.md.copyWith(
+              side: BorderSide(color: palette.border.withOpacity(.78)),
+            ),
           ),
-          child: Icon(Icons.alt_route_rounded, color: palette.text, size: 19),
+          child: IconTheme.merge(
+            data: const IconThemeData(size: 38),
+            child: CommonTargetIcon(
+              src: GroupIconSource.of(name: group.name, icon: group.icon),
+              fallback: GroupBadge(name: group.name),
+            ),
+          ),
         ),
         title: Row(
           children: [

@@ -15,6 +15,7 @@ import 'package:skyward/lite/lite_style.dart';
 import 'package:skyward/lite/lite_subscriptions.dart';
 import 'package:skyward/models/models.dart';
 import 'package:skyward/providers/providers.dart';
+import 'package:skyward/widgets/icon.dart';
 
 import '../helpers/test_app.dart';
 import '../helpers/test_profiles.dart';
@@ -207,6 +208,21 @@ void main() {
         final dock = find.byKey(const ValueKey<String>('lite-dock'));
         expect(dock, findsOneWidget);
         expect(
+          find.descendant(
+            of: dock,
+            matching: find.byIcon(Icons.shield_rounded),
+          ),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(of: dock, matching: find.byIcon(Icons.route_rounded)),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(of: dock, matching: find.byIcon(Icons.tune_rounded)),
+          findsOneWidget,
+        );
+        expect(
           find.descendant(of: dock, matching: find.byType(InkWell)),
           findsNWidgets(3),
         );
@@ -358,6 +374,7 @@ List<Group> _strategyTestGroups() => const [
   Group(
     name: '节点选择',
     type: GroupType.Selector,
+    icon: 'assets/images/groups/rocket.png',
     hidden: false,
     now: '日本节点',
     all: [
@@ -369,6 +386,7 @@ List<Group> _strategyTestGroups() => const [
   Group(
     name: '自动选择',
     type: GroupType.URLTest,
+    icon: 'assets/images/groups/auto.png',
     hidden: false,
     now: '新加坡节点',
     all: [
@@ -386,6 +404,13 @@ List<Override> _strategyGroupOverrides(List<Group> groups) => [
 Future<void> _expectStrategyGroupsCollapsedAndExpandable(
   WidgetTester tester,
 ) async {
+  final groupIcons = tester.widgetList<CommonTargetIcon>(
+    find.byType(CommonTargetIcon),
+  );
+  expect(groupIcons.map((icon) => icon.src), [
+    'assets/images/groups/rocket.png',
+    'assets/images/groups/auto.png',
+  ]);
   expect(find.text('节点选择'), findsOneWidget);
   expect(find.text('香港节点'), findsNothing);
   expect(find.text('首尔节点'), findsNothing);
