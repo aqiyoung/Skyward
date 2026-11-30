@@ -2,7 +2,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:archive/archive.dart' show XZDecoder;
-import 'package:flutter/foundation.dart' show compute;
+import 'package:flutter/foundation.dart' show FlutterError, compute;
 import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
 import 'package:skyward/common/constant.dart';
