@@ -6,6 +6,8 @@ import 'package:skyward/core/core.dart';
 import 'package:skyward/core/interface.dart';
 import 'package:skyward/core/spill.dart';
 import 'package:skyward/enum/enum.dart';
+import 'package:skyward/lite/lite_flavor.dart' show isSkywardLiteBuild;
+import 'package:skyward/lite/lite_geo_assets.dart' show installLiteGeoAssets;
 import 'package:skyward/models/models.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter/services.dart';
@@ -84,7 +86,21 @@ class CoreController {
 
   Future<bool> init(int version) async {
     await ensureHomeDir();
-    await initGeo();
+    if (isSkywardLiteBuild) {
+      final result = await installLiteGeoAssets(
+        homePath: await appPath.homeDirPath,
+        loadAsset: rootBundle.load,
+      );
+      commonPrint.log(
+        'Lite routing data initialized in ${result.elapsed.inMilliseconds} ms '
+        '(${result.installedFiles} written, ${result.cachedFiles} cached; '
+        '${result.compressedFiles} XZ, '
+        '${result.rawFallbackFiles} raw fallback).',
+        logLevel: LogLevel.info,
+      );
+    } else {
+      await initGeo();
+    }
     final homeDirPath = await appPath.homeDirPath;
     return _interface.init(InitParams(homeDir: homeDirPath, version: version));
   }

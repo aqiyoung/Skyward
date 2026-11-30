@@ -201,11 +201,15 @@ jobs:
       - name: Analyze Lite UI and selection
         run: |
           dart format --output=none --set-exit-if-changed \
+            lib/core/controller.dart \
+            lib/lite/lite_geo_assets.dart \
             lib/lite/lite_access.dart \
             lib/lite/lite_dashboard.dart \
             lib/lite/lite_access_selection.dart \
+            test/lite/lite_geo_assets_test.dart \
+            test/lite/lite_geo_assets_runtime_test.dart \
             test/lite/lite_access_selection_test.dart
-          flutter analyze --no-fatal-infos lib/lite
+          flutter analyze --no-fatal-infos lib/lite lib/core/controller.dart
 
       - name: Install screenshot CJK font
         run: |
@@ -219,6 +223,7 @@ jobs:
             test/database/traffic_records_test.dart \
             test/features/ad_block_test.dart \
             test/lite/lite_access_selection_test.dart \
+            test/lite/lite_geo_assets_test.dart \
             test/views/navigation_lite_test.dart \
             test/lite/lite_flavor_test.dart \
             test/lite/lite_settings_routes_test.dart \
@@ -234,6 +239,84 @@ jobs:
           path: build/lite-page-screenshots/*.png
           if-no-files-found: error
           retention-days: 14
+
+      - name: Measure raw routing-data initialization baseline
+        env:
+          SKYWARD_LITE_GEO_BENCHMARK_MODE: raw
+        run: |
+          set -euo pipefail
+          flutter test \
+            --reporter=expanded \
+            --dart-define=SKYWARD_LITE_GEO_BENCHMARK_MODE=raw \
+            test/lite/lite_geo_assets_runtime_test.dart 2>&1 \
+            | tee "$RUNNER_TEMP/lite-geo-raw-benchmark.log"
+          raw_ms=$(grep -oE 'LITE_GEO_RAW_MS=[0-9]+' \
+            "$RUNNER_TEMP/lite-geo-raw-benchmark.log" | tail -1 | cut -d= -f2)
+          raw_bytes=$(grep -oE 'LITE_GEO_RAW_BYTES=[0-9]+' \
+            "$RUNNER_TEMP/lite-geo-raw-benchmark.log" | tail -1 | cut -d= -f2)
+          if [ -z "$raw_ms" ] || [ -z "$raw_bytes" ]; then
+            echo "::error::Raw routing-data benchmark metrics were not reported"
+            exit 1
+          fi
+          echo "LITE_GEO_RAW_MS=$raw_ms" >> "$GITHUB_ENV"
+          {
+            echo '## Lite routing-data initialization benchmark'
+            echo "- Raw assets copied to local storage: ${raw_ms} ms (${raw_bytes} bytes)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Prepare XZ-compressed Lite routing assets
+        run: |
+          set -euo pipefail
+          source_dir="$RUNNER_TEMP/skyward-lite-geo-source"
+          mkdir -p "$source_dir"
+          geo_files=(GEOIP.metadb GEOIP.dat GEOSITE.dat ASN.mmdb)
+          for file in "${geo_files[@]}"; do
+            source="assets/data/$file"
+            test -s "$source"
+            cp "$source" "$source_dir/$file"
+            xz --compress --keep --check=crc64 -6 "$source"
+            xz --test "$source.xz"
+            rm "$source"
+          done
+
+          for file in "${geo_files[@]}"; do
+            test -s "assets/data/$file.xz"
+            if [ -e "assets/data/$file" ]; then
+              echo "::error::Raw routing asset is still present: $file"
+              exit 1
+            fi
+          done
+          rm -rf build/unit_test_assets
+          echo "SKYWARD_LITE_GEO_SOURCE_DIR=$source_dir" >> "$GITHUB_ENV"
+          echo "Compressed Lite routing assets with XZ preset 6 and CRC64."
+          du -b assets/data/*.xz
+
+      - name: Measure XZ routing-data initialization and verify exact contents
+        env:
+          SKYWARD_LITE_GEO_BENCHMARK_MODE: xz
+          SKYWARD_LITE_GEO_SOURCE_DIR: ${{ runner.temp }}/skyward-lite-geo-source
+        run: |
+          set -euo pipefail
+          flutter test \
+            --reporter=expanded \
+            --dart-define=SKYWARD_LITE_GEO_BENCHMARK_MODE=xz \
+            test/lite/lite_geo_assets_runtime_test.dart 2>&1 \
+            | tee "$RUNNER_TEMP/lite-geo-xz-benchmark.log"
+          xz_ms=$(grep -oE 'LITE_GEO_XZ_MS=[0-9]+' \
+            "$RUNNER_TEMP/lite-geo-xz-benchmark.log" | tail -1 | cut -d= -f2)
+          xz_bytes=$(grep -oE 'LITE_GEO_XZ_BYTES=[0-9]+' \
+            "$RUNNER_TEMP/lite-geo-xz-benchmark.log" | tail -1 | cut -d= -f2)
+          if [ -z "$xz_ms" ] || [ -z "$xz_bytes" ]; then
+            echo "::error::XZ routing-data benchmark metrics were not reported"
+            exit 1
+          fi
+          delta_ms=$((xz_ms - LITE_GEO_RAW_MS))
+          echo "LITE_GEO_XZ_MS=$xz_ms" >> "$GITHUB_ENV"
+          {
+            echo "- XZ assets decompressed and copied to local storage: ${xz_ms} ms (${xz_bytes} bytes)"
+            echo "- Measured time difference (XZ minus raw; positive means added time): ${delta_ms} ms"
+            echo '- Measurement is on the GitHub Linux runner; it is not a physical Android first-launch measurement.'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Build signed arm64 APK
         env:
@@ -293,16 +376,28 @@ jobs:
             exit 1
           fi
 
+          for file in GEOIP.metadb GEOIP.dat GEOSITE.dat ASN.mmdb; do
+            compressed_asset="assets/flutter_assets/assets/data/$file.xz"
+            raw_asset="assets/flutter_assets/assets/data/$file"
+            if ! grep -Fxq "$compressed_asset" <<<"$zip_listing"; then
+              echo "::error::APK is missing compressed routing asset: $file.xz"
+              exit 1
+            fi
+            if grep -Fxq "$raw_asset" <<<"$zip_listing"; then
+              echo "::error::APK unexpectedly includes raw routing asset: $file"
+              exit 1
+            fi
+          done
+
           size_bytes=$(stat -c%s "$artifact")
           size_mib=$(python3 -c 'import sys; print(f"{int(sys.argv[1]) / 1024 / 1024:.2f}")' "$size_bytes")
-          target_bytes=$((40 * 1024 * 1024))
-          if [ "$size_bytes" -gt "$target_bytes" ]; then
-            delta_bytes=$((size_bytes - target_bytes))
-            relation="${delta_bytes} bytes over 40 MiB"
-          else
-            delta_bytes=$((target_bytes - size_bytes))
-            relation="${delta_bytes} bytes under 40 MiB"
+          baseline_bytes=40988555
+          if [ "$size_bytes" -ge "$baseline_bytes" ]; then
+            echo "::error::XZ APK must be smaller than the previous 40,988,555-byte Lite APK"
+            exit 1
           fi
+          saved_bytes=$((baseline_bytes - size_bytes))
+          saved_percent=$(python3 -c 'import sys; print(f"{int(sys.argv[1]) / int(sys.argv[2]) * 100:.1f}")' "$saved_bytes" "$baseline_bytes")
           sha=$(sha256sum "$artifact" | cut -d' ' -f1)
           {
             echo '## Android Rust Lite APK'
@@ -310,11 +405,12 @@ jobs:
             echo "- Version: \`$VERSION\`"
             echo "- Application ID: \`$app_id\`"
             echo "- ABI: \`${abis[0]}\`"
-            echo "- Size: ${size_bytes} bytes (${size_mib} MiB), ${relation}"
+            echo "- Size: ${size_bytes} bytes (${size_mib} MiB)"
+            echo "- Reduction vs previous APK: ${saved_bytes} bytes (${saved_percent}%)"
             echo "- SHA-256: \`$sha\`"
             echo '- Signature: verified against the official release keystore certificate'
           } >> "$GITHUB_STEP_SUMMARY"
-          echo "APK size: $size_bytes bytes ($size_mib MiB), $relation"
+          echo "APK size: $size_bytes bytes ($size_mib MiB), reduced by $saved_bytes bytes ($saved_percent%)"
           echo "APK SHA-256: $sha"
 
       - name: Upload installable APK artifact
