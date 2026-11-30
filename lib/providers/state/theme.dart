@@ -63,11 +63,30 @@ ColorScheme genColorScheme(
   } else {
     seedColor = color ?? Color(themeSetting.primaryColor!);
   }
-  return _cachedColorScheme(
+  final generatedScheme = _cachedColorScheme(
     seedColor,
     brightness,
     isLiteBuild ? ColorStyle.vivid : themeSetting.colorStyle,
     isLiteBuild ? false : pureBlack ?? themeSetting.pureBlack,
+  );
+  if (!isLiteBuild) return generatedScheme;
+
+  final neutralScheme = _cachedColorScheme(
+    const Color(0xFF808080),
+    brightness,
+    ColorStyle.monochrome,
+    false,
+  );
+  const liteAccent = Color(0xFFF04B28);
+  return neutralScheme.copyWith(
+    primary: liteAccent,
+    onPrimary: generatedScheme.onPrimary,
+    error: liteAccent,
+    onError: generatedScheme.onPrimary,
+    errorContainer: neutralScheme.surfaceContainerHigh,
+    onErrorContainer: neutralScheme.onSurface,
+    inversePrimary: liteAccent,
+    surfaceTint: Colors.transparent,
   );
 }
 

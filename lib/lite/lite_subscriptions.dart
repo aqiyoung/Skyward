@@ -169,9 +169,8 @@ class _LiteCurrentSubscriptionCard extends StatelessWidget {
         : liteCopy(context, 'Unnamed profile', '未命名配置');
     final expiry = info?.expireDate;
 
-    return LitePanel(
-      color: palette.surface,
-      padding: const EdgeInsets.fromLTRB(20, 20, 20, 18),
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -206,11 +205,26 @@ class _LiteCurrentSubscriptionCard extends StatelessWidget {
                   ],
                 ),
               ),
-              LiteStatusPill(
-                label: remote
-                    ? liteCopy(context, 'REMOTE', '远程')
-                    : liteCopy(context, 'LOCAL', '本地'),
-                icon: remote ? Icons.cloud_done_rounded : Icons.folder_rounded,
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    remote ? Icons.cloud_done_rounded : Icons.folder_rounded,
+                    color: palette.muted,
+                    size: 14,
+                  ),
+                  const SizedBox(width: 5),
+                  Text(
+                    remote
+                        ? liteCopy(context, 'REMOTE', '远程')
+                        : liteCopy(context, 'LOCAL', '本地'),
+                    style: TextStyle(
+                      color: palette.muted,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
@@ -465,6 +479,12 @@ class _LiteActions extends StatelessWidget {
             onPressed: onAdd,
             icon: const Icon(Icons.add_rounded),
             label: Text(liteCopy(context, 'Add subscription', '添加订阅')),
+            style: FilledButton.styleFrom(
+              minimumSize: const Size.fromHeight(50),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
+            ),
           ),
         ),
         const SizedBox(height: 10),
@@ -484,7 +504,13 @@ class _LiteActions extends StatelessWidget {
                   ? liteCopy(context, 'Updating…', '更新中…')
                   : liteCopy(context, 'Update now', '立即更新'),
             ),
-            style: OutlinedButton.styleFrom(foregroundColor: palette.accentInk),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: palette.accentInk,
+              minimumSize: const Size.fromHeight(50),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
+            ),
           ),
         ),
       ],

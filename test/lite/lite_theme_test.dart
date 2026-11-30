@@ -41,6 +41,69 @@ void main() {
     expect(withLegacyOverrides.surface, initial.surface);
   }, skip: !isSkywardLiteBuild);
 
+  test(
+    'Lite Material surfaces stay grayscale and surface tint stays clear',
+    () {
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+
+      for (final brightness in [Brightness.light, Brightness.dark]) {
+        final scheme = container.read(genColorSchemeProvider(brightness));
+        expect(scheme.primary, const Color(0xFFF04B28));
+        expect(scheme.error, const Color(0xFFF04B28));
+        expect(scheme.surfaceTint, Colors.transparent);
+        for (final color in [
+          scheme.onPrimary,
+          scheme.primaryContainer,
+          scheme.onPrimaryContainer,
+          scheme.primaryFixed,
+          scheme.primaryFixedDim,
+          scheme.onPrimaryFixed,
+          scheme.onPrimaryFixedVariant,
+          scheme.secondary,
+          scheme.onSecondary,
+          scheme.secondaryContainer,
+          scheme.onSecondaryContainer,
+          scheme.secondaryFixed,
+          scheme.secondaryFixedDim,
+          scheme.onSecondaryFixed,
+          scheme.onSecondaryFixedVariant,
+          scheme.tertiary,
+          scheme.onTertiary,
+          scheme.tertiaryContainer,
+          scheme.onTertiaryContainer,
+          scheme.tertiaryFixed,
+          scheme.tertiaryFixedDim,
+          scheme.onTertiaryFixed,
+          scheme.onTertiaryFixedVariant,
+          scheme.onError,
+          scheme.errorContainer,
+          scheme.onErrorContainer,
+          scheme.outline,
+          scheme.outlineVariant,
+          scheme.onSurface,
+          scheme.onSurfaceVariant,
+          scheme.inverseSurface,
+          scheme.onInverseSurface,
+          scheme.shadow,
+          scheme.scrim,
+          scheme.surface,
+          scheme.surfaceDim,
+          scheme.surfaceBright,
+          scheme.surfaceContainerLowest,
+          scheme.surfaceContainerLow,
+          scheme.surfaceContainer,
+          scheme.surfaceContainerHigh,
+          scheme.surfaceContainerHighest,
+        ]) {
+          expect(color.red, color.green);
+          expect(color.green, color.blue);
+        }
+      }
+    },
+    skip: !isSkywardLiteBuild,
+  );
+
   testWidgets('Lite glass stays neutral in light and dark system themes', (
     tester,
   ) async {

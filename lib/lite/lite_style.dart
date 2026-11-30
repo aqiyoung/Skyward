@@ -90,7 +90,7 @@ class LitePanel extends StatelessWidget {
     this.padding = const EdgeInsets.all(18),
     this.color,
     this.radius = 24,
-    this.blurSigma = 18,
+    this.blurSigma = 24,
   });
 
   final Widget child;
@@ -104,13 +104,13 @@ class LitePanel extends StatelessWidget {
     final palette = LitePalette.of(context);
     final fill = color ?? palette.surface;
     final shape = AppShape.all(radius);
-    final borderColor = Colors.white.withOpacity(palette.isDark ? .16 : .76);
+    final borderColor = Colors.white.withOpacity(palette.isDark ? .22 : .82);
     return DecoratedBox(
       decoration: ShapeDecoration(
         shape: shape,
         shadows: [
           BoxShadow(
-            color: Colors.black.withOpacity(palette.isDark ? .30 : .10),
+            color: Colors.black.withOpacity(palette.isDark ? .32 : .08),
             blurRadius: 25,
             offset: const Offset(0, 9),
           ),
@@ -131,7 +131,7 @@ class LitePanel extends StatelessWidget {
                 child: DecoratedBox(
                   decoration: ShapeDecoration(
                     shape: shape,
-                    color: fill.withOpacity(palette.isDark ? .62 : .42),
+                    color: fill.withOpacity(palette.isDark ? .42 : .24),
                   ),
                 ),
               ),
@@ -145,7 +145,7 @@ class LitePanel extends StatelessWidget {
                     decoration: ShapeDecoration(
                       shape: shape,
                       color: Colors.white.withOpacity(
-                        palette.isDark ? .12 : .72,
+                        palette.isDark ? .20 : .78,
                       ),
                     ),
                   ),
@@ -162,7 +162,7 @@ class LitePanel extends StatelessWidget {
                     decoration: ShapeDecoration(
                       shape: AppShape.full,
                       color: Colors.white.withOpacity(
-                        palette.isDark ? .38 : .92,
+                        palette.isDark ? .44 : .96,
                       ),
                     ),
                   ),

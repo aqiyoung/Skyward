@@ -7,7 +7,6 @@ import 'package:skyward/lite/lite_style.dart';
 import 'package:skyward/lite/lite_subscriptions.dart';
 import 'package:skyward/providers/providers.dart';
 import 'package:skyward/ui/navigator.dart';
-import 'package:skyward/ui/shape.dart';
 
 class LiteRoot extends ConsumerStatefulWidget {
   const LiteRoot({super.key});
@@ -101,9 +100,10 @@ class _LiteDock extends StatelessWidget {
       liteCopy(context, 'Settings', '设置'),
     ];
     final dock = LitePanel(
+      key: const ValueKey<String>('lite-dock'),
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
       radius: 36,
-      blurSigma: 16,
+      blurSigma: 28,
       child: SizedBox(
         height: 68,
         child: Row(
@@ -153,64 +153,36 @@ class _LiteDockItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final shape = AppShape.all(25).copyWith(
-      side: BorderSide(
-        color: Colors.white.withOpacity(palette.isDark ? .20 : .94),
-      ),
-    );
     return Material(
       color: Colors.transparent,
       child: InkWell(
-        customBorder: shape,
+        borderRadius: BorderRadius.circular(24),
         onTap: onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
-          decoration: ShapeDecoration(
-            shape: shape,
-            color: selected
-                ? palette.surfaceRaised.withOpacity(palette.isDark ? .92 : .88)
-                : Colors.transparent,
-            shadows: selected
-                ? [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(
-                        palette.isDark ? .18 : .08,
-                      ),
-                      blurRadius: 10,
-                      offset: const Offset(0, 3),
-                    ),
-                    BoxShadow(
-                      color: Colors.white.withOpacity(
-                        palette.isDark ? .08 : .64,
-                      ),
-                      blurRadius: 1,
-                      offset: const Offset(0, -1),
-                    ),
-                  ]
-                : const [],
-          ),
-          padding: const EdgeInsets.symmetric(vertical: 7),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                icon,
-                size: 22,
-                color: selected ? palette.accent : palette.muted,
-              ),
-              const SizedBox(height: 3),
-              Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
+        child: SizedBox.expand(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 7),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  icon,
+                  size: 22,
                   color: selected ? palette.accent : palette.muted,
-                  fontSize: 10,
-                  fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
                 ),
-              ),
-            ],
+                const SizedBox(height: 3),
+                Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: selected ? palette.accent : palette.muted,
+                    fontSize: 10,
+                    fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

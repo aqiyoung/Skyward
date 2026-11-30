@@ -202,6 +202,7 @@ jobs:
         run: |
           dart format --output=none --set-exit-if-changed \
             lib/core/controller.dart \
+            lib/providers/state/theme.dart \
             lib/lite/lite_geo_assets.dart \
             lib/lite/lite_access.dart \
             lib/lite/lite_dashboard.dart \
@@ -217,7 +218,7 @@ jobs:
             test/lite/lite_geo_assets_test.dart \
             test/lite/lite_geo_assets_runtime_test.dart \
             test/lite/lite_access_selection_test.dart
-          flutter analyze --no-fatal-infos lib/lite lib/core/controller.dart
+          flutter analyze --no-fatal-infos lib/lite lib/core/controller.dart lib/providers/state/theme.dart
 
       - name: Install screenshot CJK font
         run: |
