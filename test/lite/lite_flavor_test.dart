@@ -29,4 +29,39 @@ void main() {
   test('Dart test builds do not opt into Lite by default', () {
     expect(isSkywardLiteBuild, isFalse);
   });
+
+  test('private route bypass is fixed only for Lite Android', () {
+    expect(
+      shouldBypassPrivateRoutes(
+        isAndroid: true,
+        isLiteBuild: true,
+        configured: false,
+      ),
+      isTrue,
+    );
+    expect(
+      shouldBypassPrivateRoutes(
+        isAndroid: true,
+        isLiteBuild: false,
+        configured: false,
+      ),
+      isFalse,
+    );
+    expect(
+      shouldBypassPrivateRoutes(
+        isAndroid: false,
+        isLiteBuild: true,
+        configured: false,
+      ),
+      isFalse,
+    );
+    expect(
+      shouldBypassPrivateRoutes(
+        isAndroid: true,
+        isLiteBuild: false,
+        configured: true,
+      ),
+      isTrue,
+    );
+  });
 }

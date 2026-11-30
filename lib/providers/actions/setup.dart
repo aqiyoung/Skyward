@@ -551,7 +551,11 @@ class SetupAction extends _$SetupAction {
         rawConfig: rawConfig,
         realPatchConfig: patchConfig,
         overrides: setupState.overrides,
-        bypassPrivateRoute: networkSetting.bypassPrivateRoute,
+        bypassPrivateRoute: shouldBypassPrivateRoutes(
+          isAndroid: system.isAndroid,
+          isLiteBuild: isSkywardLiteBuild,
+          configured: networkSetting.bypassPrivateRoute,
+        ),
         keepEmptyDnsOverrides: setupState.profileType != ProfileType.custom,
         appendSystemDns: appendSystemDns,
         addedRules: adBlock

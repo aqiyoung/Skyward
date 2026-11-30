@@ -476,7 +476,7 @@ final class VpnRouteAddressProvider
   }
 }
 
-String _$vpnRouteAddressHash() => r'bae2530b73b71ecff16aadfc395e60996d739d41';
+String _$vpnRouteAddressHash() => r'566208a39ebbbef4e9bba5f026a0c4dea182030d';
 
 @ProviderFor(vpnOptions)
 final vpnOptionsProvider = VpnOptionsProvider._();
@@ -727,7 +727,7 @@ final class GenColorSchemeProvider
   }
 }
 
-String _$genColorSchemeHash() => r'c6838e224d41780617f7338c5e56173a7620cd87';
+String _$genColorSchemeHash() => r'470de8b132bbaef39833171c8f7d3d77e12368da';
 
 final class GenColorSchemeFamily extends $Family
     with
@@ -849,7 +849,7 @@ final class CurrentBrightnessProvider
   }
 }
 
-String _$currentBrightnessHash() => r'ab56c47af4fcae773c8f9f81c91800c1e1890b70';
+String _$currentBrightnessHash() => r'5d0cc1bd564fdb504664e33be929900f211b9008';
 
 @ProviderFor(appProviderNames)
 final appProviderNamesProvider = AppProviderNamesFamily._();
@@ -2957,7 +2957,7 @@ final class NavigationItemsStateProvider
 }
 
 String _$navigationItemsStateHash() =>
-    r'3c633d4f3e5f2e80b7cfd166a46397f9a207bb1e';
+    r'dc6a13f6b97d31c696b955bcaa6fff8cab4597f4';
 
 @ProviderFor(currentNavigationItemsState)
 final currentNavigationItemsStateProvider =

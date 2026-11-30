@@ -101,8 +101,9 @@ TUN is the exception to covering the raw struct. The network settings own only `
 rows and added from its last row, as a custom group's options are) for every profile, and per custom profile, whose own keys `ProfileOverrides.overAppTun` lays over the app-wide ones. MTU,
 congestion control, strict route and the route lists are such keys on desktop, so a profile's own values apply unless
 picked; Android's TUN rows keep them in `Tun`, which its VPN service starts from, and a config saved before the move
-carries values changed from their defaults into picked keys. `bypassPrivateRoute` stays a network setting: the task
-appends the private ranges to whatever `route-exclude-address` results. `dns-hijack` is a key too: the task writes
+carries values changed from their defaults into picked keys. Android Lite always excludes private ranges from VPN routes
+and generated profiles, regardless of saved settings. On desktop, `bypassPrivateRoute` remains a network setting: the
+task appends private ranges to `route-exclude-address`. `dns-hijack` is a key too: the task writes
 `any:53` beneath the overrides, so a profile's own value never applies, a picked key replaces it, and the key starts at
 that value. A key sing-tun reads on some platforms only is listed only there
 (`_isRead` in `lib/views/config/tun.dart`): strict route on Linux and Windows, GSO and the interface, user ID and port

@@ -65,6 +65,7 @@ void main() {
 
     await tester.ensureVisible(find.text('Per app'));
     await tester.pumpAndSettle();
+    expect(find.text('LAN proxy'), findsNothing);
     await tester.tap(find.text('Per app'));
     await tester.pumpAndSettle();
     expect(find.byType(LitePerAppView), findsOneWidget);

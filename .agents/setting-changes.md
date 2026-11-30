@@ -78,7 +78,8 @@ database once instead of watching them. Content is applied explicitly by whateve
 
 `vpnOptionsProvider` derives the options the service would start with now. `runningVpnOptionsProvider` records what
 the last listener start handed it. The route list is subtracted in an isolate by `vpnRouteAddressProvider`, which
-reruns only when the route lists or `bypassPrivateRoute` change, so `vpnOptionsProvider` is async: a start awaits it
+reruns when the route lists or `bypassPrivateRoute` change; Android Lite fixes private-route bypass on and watches only
+the route lists. `vpnOptionsProvider` is async: a start awaits it
 before recording, the Android Core awaits it before its first `syncState`, and the shared state keeps the last options
 while new routes compute rather than handing the service an empty list. `SetupAction` owns every start and stop: it
 sets the record on a start and clears it on a stop, on-demand SSID suspension included.
@@ -97,7 +98,7 @@ asks for nothing. The tap runs `SetupAction.restartVpn`: a stop, then a start, a
 | `systemProxy`          | `VpnProps.systemProxy`, off under local auth or safe mode     | with the VPN                           |
 | `port`                 | `PatchClashConfig.mixedPort`                                  | with `systemProxy`                     |
 | `bypassDomain`         | `NetworkProps.bypassDomain`                                   | with `systemProxy`                     |
-| `routeAddress`         | `Tun.routeAddress` and `bypassPrivateRoute`                   | with the VPN                           |
+| `routeAddress`         | `Tun.routeAddress` and `bypassPrivateRoute` (fixed on in Lite) | with the VPN                           |
 | `mtu`                  | `Tun`                                                         | with the VPN                           |
 | `congestionController` | `Tun`                                                         | with the VPN                           |
 
@@ -123,7 +124,7 @@ Each path watches its own provider, so a single setting can take more than one o
   carries the stack.
 - MTU, congestion control and routes: Android's rows take the restart path; on desktop they are TUN overrides, applied
   with the profile.
-- `bypassPrivateRoute`: apply on desktop, restart on Android.
+- `bypassPrivateRoute`: apply on desktop, restart on regular Android; Android Lite always excludes private routes.
 - Local authentication: update applies it to the inbounds. It also switches the VPN system proxy, which needs a
   restart.
 

@@ -110,7 +110,6 @@ class LiteNetworkSettingsView extends ConsumerWidget {
             ),
             child: generateGroup(const [
               TakeoverScopeItem(),
-              LocalNetworkItem(),
               AllowBypassItem(),
               LitePerAppItem(),
             ]),

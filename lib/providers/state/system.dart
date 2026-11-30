@@ -224,8 +224,18 @@ Future<List<String>> vpnRouteAddress(Ref ref) {
       ),
     ),
   );
-  final bypassPrivateRoute = ref.watch(
-    networkSettingProvider.select((state) => state.bypassPrivateRoute),
+  final bool? configuredBypassPrivateRoute;
+  if (isSkywardLiteBuild && system.isAndroid) {
+    configuredBypassPrivateRoute = null;
+  } else {
+    configuredBypassPrivateRoute = ref.watch(
+      networkSettingProvider.select((state) => state.bypassPrivateRoute),
+    );
+  }
+  final bypassPrivateRoute = shouldBypassPrivateRoutes(
+    isAndroid: system.isAndroid,
+    isLiteBuild: isSkywardLiteBuild,
+    configured: configuredBypassPrivateRoute,
   );
   return routes.vpnRouteAddress(bypassPrivateRoute: bypassPrivateRoute);
 }

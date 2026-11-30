@@ -7,6 +7,7 @@ import 'package:collection/collection.dart';
 import 'package:skyward/common/common.dart';
 import 'package:skyward/database/database.dart';
 import 'package:skyward/enum/enum.dart';
+import 'package:skyward/lite/lite_flavor.dart';
 import 'package:skyward/models/models.dart';
 import 'package:skyward/ui/ui.dart';
 import 'package:material_ui/material_ui.dart';
