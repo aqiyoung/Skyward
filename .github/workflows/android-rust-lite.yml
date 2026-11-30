@@ -44,7 +44,7 @@ jobs:
       - name: Checkout pinned Rust core source
         uses: actions/checkout@v7
         with:
-          repository: aqiyoung/skyward-core
+          repository: threely-lab/skyward-core
           ref: ${{ inputs.core_ref || '3ec7a09e1721a4965265ef1a06f0db34293f56a7' }}
           path: skyward-core
 
