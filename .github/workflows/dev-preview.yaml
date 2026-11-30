@@ -286,16 +286,28 @@ jobs:
             # substitution, which silently emptied a `%x00` split. Merges are
             # kept because the merge commit is often the only one carrying the
             # trailer; duplicates are folded after, not filtered before.
-            entries=$(git log --reverse \
-              --format='%h%x09%(trailers:key=Changelog-Zh,valueonly,separator=%x09)' \
-              "$previous..$commit" 2>/dev/null \
+            messages=$(git log --reverse --format='%s%x09%(trailers:key=Changelog-Zh,valueonly,separator=%x09)' \
+              "$previous..$commit" 2>/dev/null || true)
+            # Prefer the Chinese trailer, but fall back to the English subject
+            # so a preview never repeats stale CHANGELOG.zh.md prose just
+            # because its commits omitted Changelog-Zh.
+            entries=$(printf '%s\n' "$messages" \
               | awk -F'\t' 'NF > 1 { for (i = 2; i <= NF; i++) if ($i != "") print "- " $i }' \
               | awk '!seen[$0]++' \
               | tac | awk 'NR<=8' || true)
+            if [ -z "$entries" ]; then
+              entries=$(printf '%s\n' "$messages" \
+                | awk -F'\t' 'NF > 0 && $1 != "" { print "- " $1 }' \
+                | awk '!seen[$0]++' \
+                | tac | awk 'NR<=8' || true)
+              if [ -n "$entries" ]; then
+                echo "changelog source: English commit subjects (no Changelog-Zh trailer)"
+              fi
+            fi
           fi
 
           if [ -n "$entries" ]; then
-            echo "changelog source: Changelog-Zh trailers"
+            echo "changelog source: Changelog-Zh trailers or English subjects"
           elif [ -f CHANGELOG.zh.md ]; then
             # Fallback for older commits written before the trailer rule: only
             # the `## 未发布` section, since a versioned section below it is
@@ -311,11 +323,7 @@ jobs:
           fi
 
           if [ -z "$entries" ] && [ -n "$previous" ]; then
-            # Commit subjects are English. They are never a substitute for the
-            # Chinese changelog: the only sources are `Changelog-Zh:` trailers
-            # and the `## 未发布` section of CHANGELOG.zh.md. An empty log is
-            # preferable to an English one in a Chinese announcement.
-            echo "::notice::no Changelog-Zh trailer and no 未发布 section; this preview carries no changelog"
+            echo "::notice::no changelog entries in this range (no trailers, no subjects, no 未发布 section)"
           elif [ -z "$previous" ]; then
             echo "::notice::this is the first preview; no changelog range"
           fi
