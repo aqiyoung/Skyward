@@ -1397,7 +1397,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "previousPeriod": MessageLookupByLibrary.simpleMessage("이전"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("Privacy Policy"),
     "privacyPolicyContactContent": MessageLookupByLibrary.simpleMessage(
-      "If you have questions about this privacy policy, please open an issue at https://github.com/aqiyoung/Skyward.",
+      "If you have questions about this privacy policy, please open an issue at https://github.com/threely-lab/Skyward.",
     ),
     "privacyPolicyContactTitle": MessageLookupByLibrary.simpleMessage(
       "Contact",

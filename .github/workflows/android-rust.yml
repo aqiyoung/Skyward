@@ -1,7 +1,7 @@
 name: android-rust
 
 # Builds a test APK of the Skyward App whose core is the Rust cdylib from
-# aqiyoung/skyward-core (rust-core branch), not the default gomobile Go core.
+# threely-lab/skyward-core (rust-core branch), not the default gomobile Go core.
 #
 # The App's Kotlin bridge (Core.kt -> com.follow.clash.core.mobile.Mobile) is
 # unchanged; Gradle is switched to the hand-written JNI classes + prebuilt
@@ -32,7 +32,7 @@ on:
       so_url:
         description: 'URL of skyward-core-android-arm64.zip (default: rolling Release)'
         required: false
-        default: 'https://github.com/aqiyoung/skyward-core/releases/download/rust-core-so/skyward-core-android-arm64.zip'
+        default: 'https://github.com/threely-lab/skyward-core/releases/download/rust-core-so/skyward-core-android-arm64.zip'
       version:
         description: 'Version shown in the app (test channel: base version, -test.<run> is appended)'
         required: false
@@ -194,16 +194,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           CORE_RUN_ID: ${{ inputs.core_run_id }}
           CHANNEL: ${{ inputs.channel }}
-          SO_URL: ${{ inputs.so_url || 'https://github.com/aqiyoung/skyward-core/releases/download/rust-core-so/skyward-core-android-arm64.zip' }}
+          SO_URL: ${{ inputs.so_url || 'https://github.com/threely-lab/skyward-core/releases/download/rust-core-so/skyward-core-android-arm64.zip' }}
         run: |
           set -euo pipefail
           if [ -n "$CORE_RUN_ID" ]; then
             [ "$CHANNEL" = test ] || { echo 'core_run_id is for test builds only'; exit 1; }
             [[ "$CORE_RUN_ID" =~ ^[0-9]+$ ]] || exit 1
-            conclusion=$(gh run view "$CORE_RUN_ID" --repo aqiyoung/skyward-core --json conclusion --jq .conclusion)
+            conclusion=$(gh run view "$CORE_RUN_ID" --repo threely-lab/skyward-core --json conclusion --jq .conclusion)
             [ "$conclusion" = success ] || { echo 'Core build has not succeeded'; exit 1; }
-            gh run view "$CORE_RUN_ID" --repo aqiyoung/skyward-core --json headSha --jq .headSha
-            gh run download "$CORE_RUN_ID" --repo aqiyoung/skyward-core \
+            gh run view "$CORE_RUN_ID" --repo threely-lab/skyward-core --json headSha --jq .headSha
+            gh run download "$CORE_RUN_ID" --repo threely-lab/skyward-core \
               --name skyward-core-android-arm64 --dir /tmp/core-artifact
             cp /tmp/core-artifact/skyward-core-android-arm64.zip /tmp/core.zip
           else

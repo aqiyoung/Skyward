@@ -150,8 +150,8 @@ class _AboutViewState extends ConsumerState<AboutView> {
               title: appLocalizations.core,
               // Link the repository root so this follows the default branch
               // instead of naming a branch that can be renamed or removed.
-              url: 'https://github.com/aqiyoung/skyward-core',
-              label: 'github.com/aqiyoung/skyward-core',
+              url: 'https://github.com/$coreRepository',
+              label: 'github.com/$coreRepository',
             ),
             _buildLinkItem(
               glyph: AppGlyphs.gavel,

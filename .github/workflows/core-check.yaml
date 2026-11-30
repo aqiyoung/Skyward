@@ -1,6 +1,6 @@
 name: core check
 
-# The kernel lives in its own repository (aqiyoung/skyward-core) and is
+# The kernel lives in its own repository (threely-lab/skyward-core) and is
 # checked there, on the branch the pin points at. What is left for this
 # repository is the wrapper that binds it (core/), the module graph that
 # wrapper shares with the kernel, and a smoke build of the pinned kernel,
