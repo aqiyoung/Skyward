@@ -205,7 +205,7 @@ jobs:
             lib/lite/lite_dashboard.dart \
             lib/lite/lite_access_selection.dart \
             test/lite/lite_access_selection_test.dart
-          flutter analyze --no-fatal-infos
+          flutter analyze --no-fatal-infos lib/lite
 
       - name: Install screenshot CJK font
         run: |

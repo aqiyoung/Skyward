@@ -128,14 +128,12 @@ class _SettingRow extends StatelessWidget {
     required this.icon,
     required this.title,
     this.subtitle,
-    this.trailing,
     this.onTap,
   });
 
   final IconData icon;
   final String title;
   final String? subtitle;
-  final Widget? trailing;
   final VoidCallback? onTap;
 
   @override
@@ -169,9 +167,7 @@ class _SettingRow extends StatelessWidget {
               ],
             ),
           ),
-          if (trailing != null)
-            trailing!
-          else if (onTap != null)
+          if (onTap != null)
             Icon(Icons.chevron_right_rounded, color: palette.muted, size: 25),
         ],
       ),
