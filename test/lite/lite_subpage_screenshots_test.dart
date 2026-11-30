@@ -229,15 +229,20 @@ void main() {
     );
   });
 
-  testWidgets('captures Lite nodes and strategy groups', (tester) async {
+  testWidgets('captures Lite nodes with strategy groups collapsed by default', (
+    tester,
+  ) async {
+    final groups = _strategyTestGroups();
     await _capture(
       tester,
       'nodes',
       const LiteRoot(),
+      overrides: _strategyGroupOverrides(groups),
       prepare: (tester) async {
         await tester.tap(find.text('节点').last);
         await tester.pump();
         expect(find.text('节点与策略组'), findsOneWidget);
+        await _expectStrategyGroupsCollapsedAndExpandable(tester);
       },
     );
   });
@@ -245,15 +250,18 @@ void main() {
   testWidgets('captures Lite nodes following dark system appearance', (
     tester,
   ) async {
+    final groups = _strategyTestGroups();
     await _capture(
       tester,
       'nodes-dark',
       const LiteRoot(),
       brightness: Brightness.dark,
+      overrides: _strategyGroupOverrides(groups),
       prepare: (tester) async {
         await tester.tap(find.text('节点').last);
         await tester.pump();
         expect(find.text('节点与策略组'), findsOneWidget);
+        await _expectStrategyGroupsCollapsedAndExpandable(tester);
       },
     );
   });
@@ -345,6 +353,64 @@ List<Override> _subscriptionOverrides(Profile profile) => [
   profilesProvider.overrideWith(() => TestProfiles([profile])),
   currentProfileIdProvider.overrideWithBuild((_, _) => profile.id),
 ];
+
+List<Group> _strategyTestGroups() => const [
+  Group(
+    name: '节点选择',
+    type: GroupType.Selector,
+    hidden: false,
+    now: '日本节点',
+    all: [
+      Proxy(name: '日本节点', type: 'ss'),
+      Proxy(name: '香港节点', type: 'ss'),
+      Proxy(name: '台湾节点', type: 'ss'),
+    ],
+  ),
+  Group(
+    name: '自动选择',
+    type: GroupType.URLTest,
+    hidden: false,
+    now: '新加坡节点',
+    all: [
+      Proxy(name: '新加坡节点', type: 'ss'),
+      Proxy(name: '首尔节点', type: 'ss'),
+    ],
+  ),
+];
+
+List<Override> _strategyGroupOverrides(List<Group> groups) => [
+  currentGroupsStateProvider.overrideWithValue(GroupsState(value: groups)),
+  groupsProvider.overrideWithValue(groups),
+];
+
+Future<void> _expectStrategyGroupsCollapsedAndExpandable(
+  WidgetTester tester,
+) async {
+  expect(find.text('节点选择'), findsOneWidget);
+  expect(find.text('香港节点'), findsNothing);
+  expect(find.text('首尔节点'), findsNothing);
+
+  await tester.tap(find.text('节点选择'));
+  await tester.pumpAndSettle();
+  expect(find.text('香港节点'), findsOneWidget);
+  await tester.tap(find.text('更改'));
+  await tester.pumpAndSettle();
+  expect(find.text('3 条可用线路'), findsOneWidget);
+  await tester.tap(find.byIcon(Icons.close_rounded));
+  await tester.pumpAndSettle();
+
+  await tester.tap(find.text('节点选择'));
+  await tester.pumpAndSettle();
+  expect(find.text('香港节点'), findsNothing);
+
+  await tester.ensureVisible(find.text('自动选择'));
+  await tester.tap(find.text('自动选择'));
+  await tester.pumpAndSettle();
+  expect(find.text('首尔节点'), findsOneWidget);
+  await tester.tap(find.text('自动选择'));
+  await tester.pumpAndSettle();
+  expect(find.text('首尔节点'), findsNothing);
+}
 
 Future<void> _expectSubscriptionLayout(WidgetTester tester) async {
   expect(find.text('当前订阅'), findsOneWidget);

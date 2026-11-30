@@ -100,7 +100,7 @@ class LiteGroupsView extends ConsumerWidget {
               _StrategyGroupCard(
                 group: group,
                 selectedName: _selectedName(group, rawGroups, profile),
-                onTap: group.type == GroupType.Selector
+                onOpenPicker: group.type == GroupType.Selector
                     ? () => _openPicker(
                         context,
                         ref,
@@ -198,12 +198,12 @@ class _StrategyGroupCard extends ConsumerWidget {
   const _StrategyGroupCard({
     required this.group,
     required this.selectedName,
-    required this.onTap,
+    required this.onOpenPicker,
   });
 
   final Group group;
   final String selectedName;
-  final VoidCallback? onTap;
+  final VoidCallback? onOpenPicker;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -219,193 +219,197 @@ class _StrategyGroupCard extends ConsumerWidget {
     );
     final manual = group.type == GroupType.Selector;
     return LitePanel(
-      padding: const EdgeInsets.fromLTRB(16, 15, 14, 14),
+      padding: EdgeInsets.zero,
       blurSigma: 14,
-      child: Column(
+      child: ExpansionTile(
+        key: PageStorageKey<String>('lite-strategy-group-${group.name}'),
+        initiallyExpanded: false,
+        tilePadding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
+        childrenPadding: const EdgeInsets.fromLTRB(16, 0, 14, 14),
+        backgroundColor: Colors.transparent,
+        collapsedBackgroundColor: Colors.transparent,
+        shape: const Border(),
+        collapsedShape: const Border(),
+        iconColor: palette.muted,
+        collapsedIconColor: palette.muted,
+        leading: Container(
+          width: 36,
+          height: 36,
+          decoration: ShapeDecoration(
+            color: palette.accentSoft,
+            shape: AppShape.md,
+          ),
+          child: Icon(Icons.alt_route_rounded, color: palette.text, size: 19),
+        ),
+        title: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    group.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: palette.text,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 14,
+                    ),
+                  ),
+                  const SizedBox(height: 3),
+                  Text(
+                    '${group.all.length} ${liteCopy(context, 'routes', '条线路')}',
+                    style: TextStyle(color: palette.muted, fontSize: 11),
+                  ),
+                ],
+              ),
+            ),
+            if (!manual) LiteStatusPill(label: liteCopy(context, 'CORE', '核心')),
+          ],
+        ),
         children: [
-          InkWell(
-            customBorder: AppShape.md,
-            onTap: onTap,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Container(
-                      width: 36,
-                      height: 36,
-                      decoration: ShapeDecoration(
-                        color: palette.accentSoft,
-                        shape: AppShape.md,
-                      ),
-                      child: Icon(
-                        Icons.alt_route_rounded,
-                        color: palette.text,
-                        size: 19,
+          Column(
+            children: [
+              Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(15),
+                  onTap: manual ? onOpenPicker : null,
+                  child: Ink(
+                    decoration: ShapeDecoration(
+                      color: palette.surfaceRaised.withOpacity(.68),
+                      shape: AppShape.all(15).copyWith(
+                        side: BorderSide(
+                          color: Colors.white.withOpacity(
+                            palette.isDark ? .12 : .48,
+                          ),
+                        ),
                       ),
                     ),
-                    const SizedBox(width: 11),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 10,
+                      ),
+                      child: Row(
                         children: [
-                          Text(
-                            group.name,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              color: palette.text,
-                              fontWeight: FontWeight.w800,
-                              fontSize: 14,
+                          Icon(
+                            Icons.near_me_rounded,
+                            size: 16,
+                            color: palette.accent,
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              selectedName.isEmpty
+                                  ? liteCopy(
+                                      context,
+                                      manual
+                                          ? 'No route selected'
+                                          : 'Waiting for core',
+                                      manual ? '尚未选择线路' : '等待核心选择',
+                                    )
+                                  : selectedName,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color: palette.text,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w800,
+                              ),
                             ),
                           ),
-                          const SizedBox(height: 3),
-                          Text(
-                            '${group.all.length} ${liteCopy(context, 'routes', '条线路')}',
-                            style: TextStyle(
-                              color: palette.muted,
-                              fontSize: 11,
+                          if (manual)
+                            Text(
+                              liteCopy(context, 'CHANGE', '更改'),
+                              style: TextStyle(
+                                color: palette.muted,
+                                fontSize: 9,
+                                fontWeight: FontWeight.w900,
+                                letterSpacing: .8,
+                              ),
                             ),
-                          ),
                         ],
                       ),
                     ),
-                    if (manual)
-                      Icon(
-                        Icons.keyboard_arrow_down_rounded,
-                        color: palette.muted,
-                      )
-                    else
-                      LiteStatusPill(label: liteCopy(context, 'CORE', '核心')),
-                  ],
-                ),
-                const SizedBox(height: 13),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 10,
                   ),
-                  decoration: ShapeDecoration(
-                    color: palette.surfaceRaised.withOpacity(.68),
-                    shape: AppShape.all(15).copyWith(
-                      side: BorderSide(
-                        color: Colors.white.withOpacity(
-                          palette.isDark ? .12 : .48,
+                ),
+              ),
+              if (group.all.isNotEmpty) ...[
+                const SizedBox(height: 10),
+                for (final proxy in group.all.take(3)) ...[
+                  _ProxyRouteTile(
+                    proxy: proxy,
+                    selected: proxy.name == selectedName,
+                    testUrl: group.testUrl,
+                    onTap: manual
+                        ? () => ref
+                              .read(proxiesActionProvider.notifier)
+                              .changeProxyDebounce(group.name, proxy.name)
+                        : null,
+                  ),
+                  const SizedBox(height: 6),
+                ],
+                if (group.all.length > 3)
+                  Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: TextButton(
+                      onPressed: manual ? onOpenPicker : null,
+                      child: Text(
+                        liteCopy(
+                          context,
+                          'View all ${group.all.length} routes',
+                          '查看全部 ${group.all.length} 条线路',
                         ),
                       ),
                     ),
                   ),
-                  child: Row(
-                    children: [
-                      Icon(
-                        Icons.near_me_rounded,
-                        size: 16,
-                        color: palette.accent,
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          selectedName.isEmpty
-                              ? liteCopy(
-                                  context,
-                                  manual
-                                      ? 'No route selected'
-                                      : 'Waiting for core',
-                                  manual ? '尚未选择线路' : '等待核心选择',
-                                )
-                              : selectedName,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            color: palette.text,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                      ),
-                      if (manual)
-                        Text(
-                          liteCopy(context, 'CHANGE', '更改'),
-                          style: TextStyle(
-                            color: palette.muted,
-                            fontSize: 9,
-                            fontWeight: FontWeight.w900,
-                            letterSpacing: .8,
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
               ],
-            ),
-          ),
-          if (group.all.isNotEmpty) ...[
-            const SizedBox(height: 10),
-            for (final proxy in group.all.take(3)) ...[
-              _ProxyRouteTile(
-                proxy: proxy,
-                selected: proxy.name == selectedName,
-                testUrl: group.testUrl,
-                onTap: manual
-                    ? () => ref
-                          .read(proxiesActionProvider.notifier)
-                          .changeProxyDebounce(group.name, proxy.name)
-                    : null,
-              ),
-              const SizedBox(height: 6),
-            ],
-            if (group.all.length > 3)
-              Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: TextButton(
-                  onPressed: manual ? onTap : null,
-                  child: Text(
-                    liteCopy(
-                      context,
-                      'View all ${group.all.length} routes',
-                      '查看全部 ${group.all.length} 条线路',
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  LiteStatusPill(
+                    label: testing
+                        ? liteCopy(context, 'TESTING', '测速中')
+                        : phase != null
+                        ? liteCopy(context, 'CHECKING', '检测中')
+                        : delay == null
+                        ? liteCopy(context, 'NOT TESTED', '未测速')
+                        : '$delay ms',
+                    icon: Icons.speed_rounded,
+                  ),
+                  const Spacer(),
+                  TextButton.icon(
+                    onPressed: testing
+                        ? null
+                        : () => unawaited(
+                            ref
+                                .read(proxiesActionProvider.notifier)
+                                .delayTestPageGroup(
+                                  group.name,
+                                  matchSearch: false,
+                                ),
+                          ),
+                    icon: Icon(
+                      testing
+                          ? Icons.hourglass_top_rounded
+                          : Icons.speed_rounded,
+                      size: 16,
+                    ),
+                    label: Text(
+                      liteCopy(
+                        context,
+                        testing ? 'Testing…' : 'Test routes',
+                        testing ? '测速中…' : '测试线路',
+                      ),
+                    ),
+                    style: TextButton.styleFrom(
+                      foregroundColor: palette.text,
+                      visualDensity: VisualDensity.compact,
                     ),
                   ),
-                ),
-              ),
-          ],
-          const SizedBox(height: 10),
-          Row(
-            children: [
-              LiteStatusPill(
-                label: testing
-                    ? liteCopy(context, 'TESTING', '测速中')
-                    : phase != null
-                    ? liteCopy(context, 'CHECKING', '检测中')
-                    : delay == null
-                    ? liteCopy(context, 'NOT TESTED', '未测速')
-                    : '$delay ms',
-                icon: Icons.speed_rounded,
-              ),
-              const Spacer(),
-              TextButton.icon(
-                onPressed: testing
-                    ? null
-                    : () => unawaited(
-                        ref
-                            .read(proxiesActionProvider.notifier)
-                            .delayTestPageGroup(group.name, matchSearch: false),
-                      ),
-                icon: Icon(
-                  testing ? Icons.hourglass_top_rounded : Icons.speed_rounded,
-                  size: 16,
-                ),
-                label: Text(
-                  liteCopy(
-                    context,
-                    testing ? 'Testing…' : 'Test routes',
-                    testing ? '测速中…' : '测试线路',
-                  ),
-                ),
-                style: TextButton.styleFrom(
-                  foregroundColor: palette.text,
-                  visualDensity: VisualDensity.compact,
-                ),
+                ],
               ),
             ],
           ),
