@@ -10,6 +10,8 @@ const _benchmarkMode = String.fromEnvironment(
 );
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   if (_benchmarkMode == 'raw') {
     test('measures first initialization from raw routing assets', () async {
       final directory = await Directory.systemTemp.createTemp(
