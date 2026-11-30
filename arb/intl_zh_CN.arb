@@ -1117,6 +1117,7 @@
   "durationHours": "{hours} 小时 {minutes} 分",
   "durationDays": "{days} 天 {hours} 小时",
   "trafficPeakLine": "峰值 {hour}:00 · {value}",
+  "trafficPeakDateLine": "峰值 {date} · {value}",
   "ruleHitShare": "占命中流量 {percent} · {count} 次",
   "ruleHitCount": "共 {count} 条规则有命中",
   "ruleHitDetail": "{count} 次 · ↑ {upload} ↓ {download}",

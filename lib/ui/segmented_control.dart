@@ -10,6 +10,7 @@ class SegmentedControl<T> extends StatelessWidget {
     required this.segments,
     required this.value,
     required this.onChanged,
+    this.subLabel,
   });
 
   static const double _height = 44;
@@ -18,6 +19,10 @@ class SegmentedControl<T> extends StatelessWidget {
   final List<(T, String)> segments;
   final T value;
   final ValueChanged<T> onChanged;
+
+  /// Optional smaller second line, e.g. a date next to the "week" label.
+  /// Return null for segments without one.
+  final String? Function(T)? subLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -88,10 +93,29 @@ class SegmentedControl<T> extends StatelessWidget {
                                         ? colorScheme.onPrimary
                                         : colorScheme.onSurfaceVariant,
                                   ),
-                              child: Text(
-                                label,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    label,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                  if (subLabel?.call(option) case final sub?)
+                                    Text(
+                                      sub,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                        fontSize: 10,
+                                        color: option == value
+                                            ? colorScheme.onPrimary
+                                                  .withValues(alpha: 0.75)
+                                            : colorScheme.onSurfaceVariant
+                                                  .withValues(alpha: 0.8),
+                                      ),
+                                    ),
+                                ],
                               ),
                             ),
                           ),

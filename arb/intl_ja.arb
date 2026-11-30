@@ -1117,6 +1117,7 @@
   "durationHours": "{hours}時間 {minutes}分",
   "durationDays": "{days}日 {hours}時間",
   "trafficPeakLine": "ピーク {hour}:00 · {value}",
+  "trafficPeakDateLine": "ピーク {date} · {value}",
   "ruleHitShare": "ヒット流量の {percent} · {count}",
   "ruleHitCount": "{count} 件のルールにヒット",
   "ruleHitDetail": "{count} · ↑ {upload} ↓ {download}",

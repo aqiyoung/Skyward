@@ -69,6 +69,41 @@ void main() {
     expect(stats.trend.single.upload, 100);
   });
 
+  test('week and month bucket the trend by day, not by hour', () async {
+    // Two hours on the same day: day view keeps two bars, week/month roll
+    // them into one daily bar.
+    final twoHours = [
+      (hour: DateTime(2026, 11, 23, 8), direction: 0, proxied: 0, bytes: 100),
+      (hour: DateTime(2026, 11, 23, 9), direction: 0, proxied: 0, bytes: 50),
+    ];
+    final byDay = await aggregateTrafficTask(
+      samples,
+      twoHours,
+      TrafficRankKind.domain.index,
+      period: TrafficPeriod.day,
+    );
+    expect(byDay.trend, hasLength(2));
+
+    final byWeek = await aggregateTrafficTask(
+      samples,
+      twoHours,
+      TrafficRankKind.domain.index,
+      period: TrafficPeriod.week,
+    );
+    expect(byWeek.trend, hasLength(1));
+    expect(byWeek.trend.single.download, 150);
+    expect(byWeek.trend.single.hour, DateTime(2026, 11, 23));
+
+    final byMonth = await aggregateTrafficTask(
+      samples,
+      twoHours,
+      TrafficRankKind.domain.index,
+      period: TrafficPeriod.month,
+    );
+    expect(byMonth.trend, hasLength(1));
+    expect(byMonth.trend.single.download, 150);
+  });
+
   test('ranks by node and by rule', () async {
     final byNode = await aggregateTrafficTask(
       samples,

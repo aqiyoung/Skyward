@@ -1117,6 +1117,7 @@
   "durationHours": "{hours} h {minutes} min",
   "durationDays": "{days} d {hours} h",
   "trafficPeakLine": "Pico {hour}:00 · {value}",
+  "trafficPeakDateLine": "Pico {date} · {value}",
   "ruleHitShare": "{percent} del tráfico con aciertos · {count}",
   "ruleHitCount": "{count} reglas con aciertos",
   "ruleHitDetail": "{count} · ↑ {upload} ↓ {download}",

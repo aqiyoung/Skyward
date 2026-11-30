@@ -3,13 +3,13 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 import 'package:skyward/ui/l10n.dart';
 
-/// One hour's bytes, in the UI's own plain type so the chart stays independent
-/// of the app's models (lib/ui may not reach lib/models).
+/// One bucket's bytes. [hour] is the bucket's start time: an hour for the day
+/// view, a calendar day for week/month. The UI stays independent of models.
 typedef TrafficBarPoint = ({DateTime hour, int download, int upload});
 
-/// A per-hour stacked bar chart: download on the bottom, upload above it,
-/// with a few axis ticks and time labels. Self-drawn to match the repo's
-/// no-chart-dependency stance.
+/// A stacked bar chart: download on the bottom, upload above it, with a few
+/// axis ticks and bucket labels. Self-drawn to match the repo's no-chart-
+/// dependency stance.
 class TrafficBarChart extends StatelessWidget {
   const TrafficBarChart({
     super.key,
@@ -18,12 +18,17 @@ class TrafficBarChart extends StatelessWidget {
     required this.uploadColor,
     required this.gridColor,
     required this.labelColor,
+    this.labelBuilder,
     this.height = 180,
   });
 
   final List<TrafficBarPoint> points;
   final Color downloadColor;
   final Color uploadColor;
+
+  /// Builds the x-axis label for a bucket. Defaults to the hour of day;
+  /// week/month views pass one that shows the day of month instead.
+  final String Function(DateTime)? labelBuilder;
 
   /// Grid lines and axis labels are drawn in the theme's ink, not a fixed
   /// black: on a dark card a black grid is darker than the card itself.
@@ -46,6 +51,7 @@ class TrafficBarChart extends StatelessWidget {
         uploadColor: uploadColor,
         gridColor: gridColor,
         labelColor: labelColor,
+        labelBuilder: labelBuilder,
       ),
       child: SizedBox(height: height, width: double.infinity),
     );
@@ -59,6 +65,7 @@ class _BarPainter extends CustomPainter {
     required this.uploadColor,
     required this.gridColor,
     required this.labelColor,
+    this.labelBuilder,
   });
 
   final List<TrafficBarPoint> points;
@@ -66,6 +73,7 @@ class _BarPainter extends CustomPainter {
   final Color uploadColor;
   final Color gridColor;
   final Color labelColor;
+  final String Function(DateTime)? labelBuilder;
 
   static const _left = 46.0;
   static const _bottom = 22.0;
@@ -128,7 +136,7 @@ class _BarPainter extends CustomPainter {
       if (i % math.max(1, points.length ~/ 4) == 0) {
         _drawText(
           canvas,
-          '${p.hour.hour}',
+          labelBuilder?.call(p.hour) ?? '${p.hour.hour}',
           Offset(cx - 8, _top + plotH + 5),
           TextStyle(fontSize: 10, color: labelColor),
         );

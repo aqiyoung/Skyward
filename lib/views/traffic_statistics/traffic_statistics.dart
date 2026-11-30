@@ -62,6 +62,7 @@ class _TrafficStatisticsViewState extends ConsumerState<TrafficStatisticsView> {
         const SizedBox(height: 12),
         _TrendCard(
           data: data,
+          period: _period,
           downloadColor: cs.primary,
           uploadColor: cs.tertiary,
         ),
@@ -121,6 +122,13 @@ class _TrafficStatisticsViewState extends ConsumerState<TrafficStatisticsView> {
               onChanged: (v) {
                 ref.read(trafficRangeProvider.notifier).setPeriod(v);
                 setState(() => _period = v);
+              },
+              // Show the selected week's Monday as a small second line so the
+              // "周" tab carries a date hint without crowding the main label.
+              subLabel: (p) {
+                if (p != TrafficPeriod.week) return null;
+                final monday = startOfTrafficPeriod(p, range);
+                return '(${monday.month}/${monday.day})';
               },
             ),
             const SizedBox(height: 12),
@@ -403,11 +411,13 @@ class _SplitBar extends StatelessWidget {
 class _TrendCard extends StatelessWidget {
   const _TrendCard({
     required this.data,
+    required this.period,
     required this.downloadColor,
     required this.uploadColor,
   });
 
   final TrafficStatistics data;
+  final TrafficPeriod period;
   final Color downloadColor;
   final Color uploadColor;
 
@@ -454,10 +464,17 @@ class _TrendCard extends StatelessWidget {
           if (hasData) ...[
             const SizedBox(height: 4),
             Text(
-              context.appLocalizations.trafficPeakLine(
-                peak.hour.hour,
-                (peak.download + peak.upload).traffic.show,
-              ),
+              // Day peaks read "20:00"; week/month peaks are a day, so show
+              // the date instead of an hour that repeats across the chart.
+              period == TrafficPeriod.day
+                  ? context.appLocalizations.trafficPeakLine(
+                      peak.hour.hour,
+                      (peak.download + peak.upload).traffic.show,
+                    )
+                  : context.appLocalizations.trafficPeakDateLine(
+                      '${peak.hour.month}/${peak.hour.day}',
+                      (peak.download + peak.upload).traffic.show,
+                    ),
               style: AppTextStyle.caption2
                   .of(context)
                   .copyWith(color: cs.onSurfaceVariant),
@@ -474,6 +491,9 @@ class _TrendCard extends StatelessWidget {
               uploadColor: uploadColor,
               gridColor: cs.onSurfaceVariant.withValues(alpha: 0.16),
               labelColor: cs.onSurfaceVariant.withValues(alpha: 0.85),
+              labelBuilder: period == TrafficPeriod.day
+                  ? null
+                  : (time) => '${time.month}/${time.day}',
               height: 150,
             )
           else

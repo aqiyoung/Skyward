@@ -405,22 +405,24 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m159(value) => "Пик ${value}";
 
-  static String m160(hour, value) => "Пик ${hour}:00 · ${value}";
+  static String m160(date, value) => "Пик ${date} · ${value}";
 
-  static String m161(value) => "Всего ${value}";
+  static String m161(hour, value) => "Пик ${hour}:00 · ${value}";
 
-  static String m162(transport) => "Заголовки ${transport}";
+  static String m162(value) => "Всего ${value}";
 
-  static String m163(label) => "Значение «${label}» должно быть URL";
+  static String m163(transport) => "Заголовки ${transport}";
 
-  static String m164(week, year) => "${year} год, неделя ${week}";
+  static String m164(label) => "Значение «${label}» должно быть URL";
 
-  static String m165(month, day) => "Неделя с ${month}/${day}";
+  static String m165(week, year) => "${year} год, неделя ${week}";
 
-  static String m166(count) =>
-      "${Intl.plural(count, one: '${count} год назад', few: '${count} года назад', many: '${count} лет назад', other: '${count} года назад')}";
+  static String m166(month, day) => "Неделя с ${month}/${day}";
 
   static String m167(count) =>
+      "${Intl.plural(count, one: '${count} год назад', few: '${count} года назад', many: '${count} лет назад', other: '${count} года назад')}";
+
+  static String m168(count) =>
       "${Intl.plural(count, one: '${count} г. назад', few: '${count} г. назад', many: '${count} л. назад', other: '${count} г. назад')}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -2951,13 +2953,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "traffic": MessageLookupByLibrary.simpleMessage("Трафик"),
     "trafficOverview": MessageLookupByLibrary.simpleMessage("Обзор трафика"),
     "trafficPeak": m159,
-    "trafficPeakLine": m160,
+    "trafficPeakDateLine": m160,
+    "trafficPeakLine": m161,
     "trafficRanking": MessageLookupByLibrary.simpleMessage("Рейтинг трафика"),
-    "trafficTotal": m161,
+    "trafficTotal": m162,
     "trafficTrend": MessageLookupByLibrary.simpleMessage("Динамика трафика"),
     "trafficUsage": MessageLookupByLibrary.simpleMessage("Статистика трафика"),
     "transport": MessageLookupByLibrary.simpleMessage("Транспорт"),
-    "transportHeaders": m162,
+    "transportHeaders": m163,
     "tun": MessageLookupByLibrary.simpleMessage("TUN"),
     "tunAuthorizationFailed": MessageLookupByLibrary.simpleMessage(
       "Не удалось получить права для TUN, поэтому он выключен.",
@@ -2999,7 +3002,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "upload": MessageLookupByLibrary.simpleMessage("Отдача"),
     "uploadBandwidth": MessageLookupByLibrary.simpleMessage("Скорость отдачи"),
     "url": MessageLookupByLibrary.simpleMessage("URL"),
-    "urlTip": m163,
+    "urlTip": m164,
     "usageDetails": MessageLookupByLibrary.simpleMessage("Подробности"),
     "usageStats": MessageLookupByLibrary.simpleMessage(
       "Статистика использования",
@@ -3078,8 +3081,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "Не удалось разрешить адрес STUN: сеть недоступна",
     ),
     "week": MessageLookupByLibrary.simpleMessage("Неделя"),
-    "weekOfYear": m164,
-    "weeklyRange": m165,
+    "weekOfYear": m165,
+    "weeklyRange": m166,
     "whitelistMode": MessageLookupByLibrary.simpleMessage(
       "Режим белого списка",
     ),
@@ -3089,8 +3092,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "writeToSystemDesc": MessageLookupByLibrary.simpleMessage(
       "«Записывать в систему» также устанавливает системные часы; Android это игнорирует.",
     ),
-    "yearsAgo": m166,
-    "yearsAgoShort": m167,
+    "yearsAgo": m167,
+    "yearsAgoShort": m168,
     "yes": MessageLookupByLibrary.simpleMessage("Да"),
     "zhCN": MessageLookupByLibrary.simpleMessage("Упрощённый китайский"),
   };

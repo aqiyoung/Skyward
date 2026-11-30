@@ -22,15 +22,17 @@ typedef TrafficHourSample = ({
 });
 
 /// Aggregates connection samples and hourly deltas off the UI isolate.
-/// [kind] is the TrafficRankKind index.
+/// [kind] is the TrafficRankKind index; [period] decides how the trend chart
+/// buckets hours: day = one point per hour, week/month = one point per day.
 Future<TrafficStatistics> aggregateTrafficTask(
   List<TrafficSample> samples,
   List<TrafficHourSample> hours,
   int kind, {
   List<int>? connectionCounts,
+  TrafficPeriod period = TrafficPeriod.day,
 }) => compute<_AggregateArgs, TrafficStatistics>(
   _aggregate,
-  _AggregateArgs(samples, hours, kind, connectionCounts),
+  _AggregateArgs(samples, hours, kind, connectionCounts, period),
 );
 
 class _AggregateArgs {
@@ -39,12 +41,14 @@ class _AggregateArgs {
     this.hours,
     this.kind,
     this.connectionCounts,
+    this.period,
   );
 
   final List<TrafficSample> samples;
   final List<TrafficHourSample> hours;
   final int kind;
   final List<int>? connectionCounts;
+  final TrafficPeriod period;
 }
 
 TrafficStatistics _aggregate(_AggregateArgs args) {
@@ -91,7 +95,16 @@ TrafficStatistics _aggregate(_AggregateArgs args) {
     } else {
       directBytes += h.bytes;
     }
-    final key = h.hour.millisecondsSinceEpoch;
+    // Day keeps one bar per hour. Week and month roll hours up to their
+    // calendar day so the chart shows 7 / ~30 daily bars instead of cramming
+    // 168 / 744 hourly bars into the same 150 dp — which made week and month
+    // look identical to the "today" hourly table.
+    final bucketTime = switch (args.period) {
+      TrafficPeriod.day => h.hour,
+      TrafficPeriod.week || TrafficPeriod.month =>
+        DateTime(h.hour.year, h.hour.month, h.hour.day),
+    };
+    final key = bucketTime.millisecondsSinceEpoch;
     final bucket = byHour[key] ?? (up: 0, down: 0);
     byHour[key] = h.direction == 1
         ? (up: bucket.up + h.bytes, down: bucket.down)

@@ -420,22 +420,24 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m159(value) => "Pic ${value}";
 
-  static String m160(hour, value) => "Pic ${hour}:00 · ${value}";
+  static String m160(date, value) => "Pic ${date} · ${value}";
 
-  static String m161(value) => "Total ${value}";
+  static String m161(hour, value) => "Pic ${hour}:00 · ${value}";
 
-  static String m162(transport) => "En-têtes ${transport}";
+  static String m162(value) => "Total ${value}";
 
-  static String m163(label) => "${label} doit être une URL";
+  static String m163(transport) => "En-têtes ${transport}";
 
-  static String m164(week, year) => "Semaine ${week} de ${year}";
+  static String m164(label) => "${label} doit être une URL";
 
-  static String m165(month, day) => "Semaine du ${month}/${day}";
+  static String m165(week, year) => "Semaine ${week} de ${year}";
 
-  static String m166(count) =>
-      "${Intl.plural(count, one: 'il y a 1 an', other: 'il y a ${count} ans')}";
+  static String m166(month, day) => "Semaine du ${month}/${day}";
 
   static String m167(count) =>
+      "${Intl.plural(count, one: 'il y a 1 an', other: 'il y a ${count} ans')}";
+
+  static String m168(count) =>
       "${Intl.plural(count, other: 'il y a ${count} a')}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -3066,15 +3068,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "traffic": MessageLookupByLibrary.simpleMessage("Trafic"),
     "trafficOverview": MessageLookupByLibrary.simpleMessage("Aperçu du trafic"),
     "trafficPeak": m159,
-    "trafficPeakLine": m160,
+    "trafficPeakDateLine": m160,
+    "trafficPeakLine": m161,
     "trafficRanking": MessageLookupByLibrary.simpleMessage(
       "Classement du trafic",
     ),
-    "trafficTotal": m161,
+    "trafficTotal": m162,
     "trafficTrend": MessageLookupByLibrary.simpleMessage("Tendance du trafic"),
     "trafficUsage": MessageLookupByLibrary.simpleMessage("Trafic utilisé"),
     "transport": MessageLookupByLibrary.simpleMessage("Transport"),
-    "transportHeaders": m162,
+    "transportHeaders": m163,
     "tun": MessageLookupByLibrary.simpleMessage("TUN"),
     "tunAuthorizationFailed": MessageLookupByLibrary.simpleMessage(
       "TUN n’a pas pu être autorisé et a donc été désactivé.",
@@ -3118,7 +3121,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Bande passante d’envoi",
     ),
     "url": MessageLookupByLibrary.simpleMessage("URL"),
-    "urlTip": m163,
+    "urlTip": m164,
     "usageDetails": MessageLookupByLibrary.simpleMessage(
       "Détails d’utilisation",
     ),
@@ -3203,8 +3206,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "Hôte STUN introuvable : réseau indisponible",
     ),
     "week": MessageLookupByLibrary.simpleMessage("Semaine"),
-    "weekOfYear": m164,
-    "weeklyRange": m165,
+    "weekOfYear": m165,
+    "weeklyRange": m166,
     "whitelistMode": MessageLookupByLibrary.simpleMessage("Mode liste blanche"),
     "writeToSystem": MessageLookupByLibrary.simpleMessage(
       "Écrire dans le système",
@@ -3212,8 +3215,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "writeToSystemDesc": MessageLookupByLibrary.simpleMessage(
       "Écrire dans le système règle aussi l’horloge système ; Android l’ignore.",
     ),
-    "yearsAgo": m166,
-    "yearsAgoShort": m167,
+    "yearsAgo": m167,
+    "yearsAgoShort": m168,
     "yes": MessageLookupByLibrary.simpleMessage("Oui"),
     "zhCN": MessageLookupByLibrary.simpleMessage("Chinois simplifié"),
   };

@@ -1117,6 +1117,7 @@
   "durationHours": "{hours}시간 {minutes}분",
   "durationDays": "{days}일 {hours}시간",
   "trafficPeakLine": "피크 {hour}:00 · {value}",
+  "trafficPeakDateLine": "최고 {date} · {value}",
   "ruleHitShare": "히트 트래픽의 {percent} · {count}",
   "ruleHitCount": "{count}개 규칙에 히트",
   "ruleHitDetail": "{count} · ↑ {upload} ↓ {download}",

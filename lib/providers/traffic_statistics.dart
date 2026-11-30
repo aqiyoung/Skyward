@@ -340,6 +340,7 @@ Future<TrafficStatistics> trafficStatistics(
           ),
     ],
     kind.index,
+    period: period,
     connectionCounts: [
       for (final _ in records) 1,
       for (final r in native.where((r) => !r.bucketId.startsWith('runtime/')))

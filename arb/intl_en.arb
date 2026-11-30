@@ -1117,6 +1117,7 @@
   "durationHours": "{hours} h {minutes} min",
   "durationDays": "{days} d {hours} h",
   "trafficPeakLine": "Peak {hour}:00 · {value}",
+  "trafficPeakDateLine": "Peak {date} · {value}",
   "ruleHitShare": "{percent} of hit traffic · {count}",
   "ruleHitCount": "{count} rules hit",
   "ruleHitDetail": "{count} · ↑ {upload} ↓ {download}",

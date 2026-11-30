@@ -1117,6 +1117,7 @@
   "durationHours": "{hours} ч {minutes} мин",
   "durationDays": "{days} д {hours} ч",
   "trafficPeakLine": "Пик {hour}:00 · {value}",
+  "trafficPeakDateLine": "Пик {date} · {value}",
   "ruleHitShare": "{percent} трафика срабатываний · {count}",
   "ruleHitCount": "сработало правил: {count}",
   "ruleHitDetail": "{count} · ↑ {upload} ↓ {download}",

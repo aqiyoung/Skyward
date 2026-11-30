@@ -9347,6 +9347,16 @@ class AppLocalizations {
     );
   }
 
+  /// `Peak {date} · {value}`
+  String trafficPeakDateLine(Object date, Object value) {
+    return Intl.message(
+      'Peak $date · $value',
+      name: 'trafficPeakDateLine',
+      desc: '',
+      args: [date, value],
+    );
+  }
+
   /// `{percent} of hit traffic · {count}`
   String ruleHitShare(Object percent, Object count) {
     return Intl.message(

@@ -368,21 +368,23 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m159(value) => "최고 ${value}";
 
-  static String m160(hour, value) => "피크 ${hour}:00 · ${value}";
+  static String m160(date, value) => "최고 ${date} · ${value}";
 
-  static String m161(value) => "합계 ${value}";
+  static String m161(hour, value) => "피크 ${hour}:00 · ${value}";
 
-  static String m162(transport) => "${transport} 요청 헤더";
+  static String m162(value) => "합계 ${value}";
 
-  static String m163(label) => "${label}은(는) URL이어야 합니다";
+  static String m163(transport) => "${transport} 요청 헤더";
 
-  static String m164(week, year) => "${year}년 ${week}주차";
+  static String m164(label) => "${label}은(는) URL이어야 합니다";
 
-  static String m165(month, day) => "${month}/${day} 주간";
+  static String m165(week, year) => "${year}년 ${week}주차";
 
-  static String m166(count) => "${Intl.plural(count, other: '${count}년 전')}";
+  static String m166(month, day) => "${month}/${day} 주간";
 
   static String m167(count) => "${Intl.plural(count, other: '${count}년 전')}";
+
+  static String m168(count) => "${Intl.plural(count, other: '${count}년 전')}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -2424,13 +2426,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "traffic": MessageLookupByLibrary.simpleMessage("트래픽"),
     "trafficOverview": MessageLookupByLibrary.simpleMessage("트래픽 개요"),
     "trafficPeak": m159,
-    "trafficPeakLine": m160,
+    "trafficPeakDateLine": m160,
+    "trafficPeakLine": m161,
     "trafficRanking": MessageLookupByLibrary.simpleMessage("트래픽 순위"),
-    "trafficTotal": m161,
+    "trafficTotal": m162,
     "trafficTrend": MessageLookupByLibrary.simpleMessage("트래픽 추이"),
     "trafficUsage": MessageLookupByLibrary.simpleMessage("트래픽 사용량"),
     "transport": MessageLookupByLibrary.simpleMessage("전송"),
-    "transportHeaders": m162,
+    "transportHeaders": m163,
     "tun": MessageLookupByLibrary.simpleMessage("TUN"),
     "tunAuthorizationFailed": MessageLookupByLibrary.simpleMessage(
       "TUN 권한을 얻지 못해 끄기로 되돌렸습니다.",
@@ -2468,7 +2471,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "upload": MessageLookupByLibrary.simpleMessage("업로드"),
     "uploadBandwidth": MessageLookupByLibrary.simpleMessage("업로드 대역폭"),
     "url": MessageLookupByLibrary.simpleMessage("URL"),
-    "urlTip": m163,
+    "urlTip": m164,
     "usageDetails": MessageLookupByLibrary.simpleMessage("사용 상세"),
     "usageStats": MessageLookupByLibrary.simpleMessage("사용 통계"),
     "useHosts": MessageLookupByLibrary.simpleMessage("hosts 사용"),
@@ -2531,15 +2534,15 @@ class MessageLookup extends MessageLookupByLibrary {
       "STUN 호스트를 해석할 수 없습니다. 네트워크를 사용할 수 없습니다",
     ),
     "week": MessageLookupByLibrary.simpleMessage("주"),
-    "weekOfYear": m164,
-    "weeklyRange": m165,
+    "weekOfYear": m165,
+    "weeklyRange": m166,
     "whitelistMode": MessageLookupByLibrary.simpleMessage("화이트리스트 모드"),
     "writeToSystem": MessageLookupByLibrary.simpleMessage("시스템에 기록"),
     "writeToSystemDesc": MessageLookupByLibrary.simpleMessage(
       "시스템에 기록하면 시스템 시계도 설정합니다. Android에서는 무시됩니다.",
     ),
-    "yearsAgo": m166,
-    "yearsAgoShort": m167,
+    "yearsAgo": m167,
+    "yearsAgoShort": m168,
     "yes": MessageLookupByLibrary.simpleMessage("예"),
     "zhCN": MessageLookupByLibrary.simpleMessage("중국어 간체"),
   };
