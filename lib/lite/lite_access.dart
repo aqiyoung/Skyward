@@ -418,7 +418,7 @@ class _LitePerAppViewState extends ConsumerState<LitePerAppView> {
                           children: [
                             Icon(
                               Icons.info_outline_rounded,
-                              color: palette.warning,
+                              color: palette.muted,
                             ),
                             const SizedBox(width: 10),
                             Expanded(

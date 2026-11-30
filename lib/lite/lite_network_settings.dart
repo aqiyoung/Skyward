@@ -82,7 +82,6 @@ class LiteNetworkSettingsView extends ConsumerWidget {
                     label: vpnEnabled
                         ? localizations.enabled
                         : localizations.disabled,
-                    color: vpnEnabled ? palette.good : palette.muted,
                     icon: vpnEnabled
                         ? Icons.shield_rounded
                         : Icons.shield_outlined,

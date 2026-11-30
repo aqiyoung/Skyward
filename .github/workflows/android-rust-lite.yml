@@ -206,9 +206,13 @@ jobs:
             lib/lite/lite_access.dart \
             lib/lite/lite_dashboard.dart \
             lib/lite/lite_groups.dart \
+            lib/lite/lite_network_settings.dart \
+            lib/lite/lite_preferences.dart \
             lib/lite/lite_root.dart \
             lib/lite/lite_style.dart \
+            lib/lite/lite_subscriptions.dart \
             lib/lite/lite_access_selection.dart \
+            test/lite/lite_theme_test.dart \
             test/lite/lite_subpage_screenshots_test.dart \
             test/lite/lite_geo_assets_test.dart \
             test/lite/lite_geo_assets_runtime_test.dart \

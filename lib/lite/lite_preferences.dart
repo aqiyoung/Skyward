@@ -84,7 +84,6 @@ class LitePreferencesView extends ConsumerWidget {
                     label: isDark
                         ? liteCopy(context, 'Dark · System', '深色 · 系统')
                         : liteCopy(context, 'Light · System', '浅色 · 系统'),
-                    color: isDark ? palette.accent : palette.good,
                     icon: isDark
                         ? Icons.dark_mode_rounded
                         : Icons.light_mode_rounded,

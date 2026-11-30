@@ -210,7 +210,6 @@ class _LiteCurrentSubscriptionCard extends StatelessWidget {
                 label: remote
                     ? liteCopy(context, 'REMOTE', '远程')
                     : liteCopy(context, 'LOCAL', '本地'),
-                color: remote ? palette.accentInk : palette.muted,
                 icon: remote ? Icons.cloud_done_rounded : Icons.folder_rounded,
               ),
             ],
@@ -246,7 +245,7 @@ class _LiteCurrentSubscriptionCard extends StatelessWidget {
                 value: usage,
                 minHeight: 8,
                 backgroundColor: palette.surfaceRaised,
-                color: usage >= .9 ? palette.warning : palette.accent,
+                color: palette.accent,
               ),
             ),
           ],

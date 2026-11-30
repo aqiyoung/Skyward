@@ -167,37 +167,24 @@ class _LiteDockItem extends StatelessWidget {
           duration: const Duration(milliseconds: 180),
           decoration: ShapeDecoration(
             shape: shape,
-            gradient: selected
-                ? LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: palette.isDark
-                        ? [
-                            const Color(0xFF33464D).withOpacity(.96),
-                            palette.accent.withOpacity(.18),
-                            const Color(0xFF1D292F).withOpacity(.92),
-                          ]
-                        : [
-                            Colors.white.withOpacity(.98),
-                            const Color(0xFFFFF2EC).withOpacity(.94),
-                            palette.accent.withOpacity(.10),
-                          ],
-                  )
-                : null,
-            color: selected ? null : Colors.transparent,
+            color: selected
+                ? palette.surfaceRaised.withOpacity(palette.isDark ? .92 : .88)
+                : Colors.transparent,
             shadows: selected
                 ? [
                     BoxShadow(
-                      color: palette.accent.withOpacity(.14),
-                      blurRadius: 14,
+                      color: Colors.black.withOpacity(
+                        palette.isDark ? .18 : .08,
+                      ),
+                      blurRadius: 10,
                       offset: const Offset(0, 3),
                     ),
                     BoxShadow(
-                      color: Colors.black.withOpacity(
-                        palette.isDark ? .16 : .04,
+                      color: Colors.white.withOpacity(
+                        palette.isDark ? .08 : .64,
                       ),
-                      blurRadius: 7,
-                      offset: const Offset(0, 3),
+                      blurRadius: 1,
+                      offset: const Offset(0, -1),
                     ),
                   ]
                 : const [],

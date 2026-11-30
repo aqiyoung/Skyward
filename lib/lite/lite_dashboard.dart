@@ -8,15 +8,7 @@ import 'package:skyward/lite/lite_style.dart';
 import 'package:skyward/ui/shape.dart';
 
 class LiteHomeColors {
-  static const background = Color(0xFFF8F5F4);
-  static const ink = Color(0xFF2B2828);
-  static const muted = Color(0xFF797273);
   static const accent = Color(0xFFF04B28);
-  static const accentDeep = Color(0xFFE23425);
-  static const orange = Color(0xFFFF922F);
-  static const green = Color(0xFF17894D);
-  static const amber = Color(0xFFB67B19);
-  static const glassBorder = Color(0xDFFFFFFF);
 
   static Color inkOf(BuildContext context) => LitePalette.of(context).text;
   static Color mutedOf(BuildContext context) => LitePalette.of(context).muted;
@@ -66,12 +58,12 @@ class LiteDashboardView extends ConsumerWidget {
           ),
         );
 
-    final statusColor = isRunning
-        ? LiteHomeColors.green
-        : coreStatus == CoreStatus.connecting
-        ? LiteHomeColors.amber
-        : LiteHomeColors.mutedOf(context);
     final isConnecting = coreStatus == CoreStatus.connecting;
+    final statusIcon = isRunning
+        ? Icons.check_circle_outline_rounded
+        : isConnecting
+        ? Icons.sync_rounded
+        : Icons.power_settings_new_rounded;
     final statusLabel = isRunning
         ? '代理已连接'
         : coreStatus == CoreStatus.connecting
@@ -94,7 +86,7 @@ class LiteDashboardView extends ConsumerWidget {
           const SizedBox(height: 24),
           _ConnectionHeading(
             status: statusLabel,
-            statusColor: statusColor,
+            statusIcon: statusIcon,
             headline: headline,
           ),
           const SizedBox(height: 16),
@@ -102,7 +94,6 @@ class LiteDashboardView extends ConsumerWidget {
             child: _PowerButton(
               busy: connectionBusy || isConnecting,
               isRunning: isRunning,
-              isConnecting: isConnecting,
               onTap: () => unawaited(onToggleProxy()),
             ),
           ),
@@ -231,37 +222,24 @@ class _HeaderAction extends StatelessWidget {
 class _ConnectionHeading extends StatelessWidget {
   const _ConnectionHeading({
     required this.status,
-    required this.statusColor,
+    required this.statusIcon,
     required this.headline,
   });
 
   final String status;
-  final Color statusColor;
+  final IconData statusIcon;
   final String headline;
 
   @override
   Widget build(BuildContext context) {
     final palette = LitePalette.of(context);
+    final statusColor = palette.muted;
     return Column(
       children: [
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Container(
-              width: 9,
-              height: 9,
-              decoration: BoxDecoration(
-                color: statusColor,
-                shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: statusColor.withOpacity(.25),
-                    blurRadius: 9,
-                    spreadRadius: 1,
-                  ),
-                ],
-              ),
-            ),
+            Icon(statusIcon, size: 16, color: statusColor),
             const SizedBox(width: 8),
             Text(
               status,
@@ -294,64 +272,37 @@ class _PowerButton extends StatelessWidget {
   const _PowerButton({
     required this.busy,
     required this.isRunning,
-    required this.isConnecting,
     required this.onTap,
   });
 
   final bool busy;
   final bool isRunning;
-  final bool isConnecting;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final palette = LitePalette.of(context);
-    final stateColor = isRunning
-        ? LiteHomeColors.green
-        : isConnecting
-        ? LiteHomeColors.amber
-        : LiteHomeColors.accent;
-    final gradientColors = isRunning
-        ? const [Color(0xFF55C77D), LiteHomeColors.green, Color(0xFF11633B)]
-        : isConnecting
-        ? const [Color(0xFFFFC65E), LiteHomeColors.amber, Color(0xFF8D5E16)]
-        : const [
-            LiteHomeColors.orange,
-            LiteHomeColors.accent,
-            LiteHomeColors.accentDeep,
-          ];
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 360),
-      curve: Curves.easeOutCubic,
+    return Container(
       width: 164,
       height: 164,
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            Colors.white.withOpacity(palette.isDark ? .30 : .92),
-            palette.surface.withOpacity(palette.isDark ? .62 : .38),
-            const Color(0xFFFFE6DD).withOpacity(palette.isDark ? .22 : .72),
-          ],
-        ),
+        color: palette.surface.withOpacity(palette.isDark ? .60 : .58),
         border: Border.all(
-          color: Colors.white.withOpacity(palette.isDark ? .24 : .88),
+          color: Colors.white.withOpacity(palette.isDark ? .18 : .82),
           width: 1.2,
         ),
         boxShadow: [
           BoxShadow(
-            color: stateColor.withOpacity(.22),
-            blurRadius: 34,
-            spreadRadius: 3,
+            color: Colors.black.withOpacity(palette.isDark ? .28 : .10),
+            blurRadius: 28,
             offset: const Offset(0, 10),
           ),
           BoxShadow(
-            color: const Color(0xFF7D5145).withOpacity(.12),
-            blurRadius: 22,
-            offset: const Offset(0, 8),
+            color: Colors.white.withOpacity(palette.isDark ? .10 : .64),
+            blurRadius: 1,
+            offset: const Offset(0, -1),
           ),
         ],
       ),
@@ -359,31 +310,22 @@ class _PowerButton extends StatelessWidget {
         color: Colors.transparent,
         shape: const CircleBorder(),
         child: Ink(
-          decoration: BoxDecoration(
+          decoration: const BoxDecoration(
             shape: BoxShape.circle,
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: gradientColors,
-            ),
+            color: LiteHomeColors.accent,
           ),
           child: Stack(
             children: [
-              Positioned.fill(
+              Positioned(
+                top: 15,
+                left: 38,
                 child: IgnorePointer(
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: RadialGradient(
-                        center: const Alignment(-.42, -.56),
-                        radius: 1.12,
-                        colors: [
-                          Colors.white.withOpacity(palette.isDark ? .24 : .38),
-                          Colors.white.withOpacity(.06),
-                          Colors.transparent,
-                        ],
-                        stops: const [0, .34, 1],
-                      ),
+                  child: Container(
+                    width: 38,
+                    height: 3,
+                    decoration: ShapeDecoration(
+                      color: Colors.white.withOpacity(.42),
+                      shape: AppShape.full,
                     ),
                   ),
                 ),
@@ -497,13 +439,7 @@ class _StrategyPanel extends StatelessWidget {
         : currentDelay == null
         ? '— ms'
         : '$currentDelay ms';
-    final delayColor = currentDelay == null
-        ? palette.muted
-        : currentDelay < 250
-        ? LiteHomeColors.green
-        : currentDelay < 650
-        ? LiteHomeColors.amber
-        : LiteHomeColors.accentDeep;
+    final delayColor = palette.muted;
 
     return _GlassPanel(
       padding: const EdgeInsets.fromLTRB(17, 15, 16, 14),
@@ -570,13 +506,12 @@ class _StrategyPanel extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
-                        Container(
-                          width: 8,
-                          height: 8,
-                          decoration: const BoxDecoration(
-                            color: LiteHomeColors.green,
-                            shape: BoxShape.circle,
-                          ),
+                        Icon(
+                          selectedName.isEmpty
+                              ? Icons.radio_button_unchecked_rounded
+                              : Icons.check_circle_outline_rounded,
+                          color: palette.muted,
+                          size: 15,
                         ),
                         const SizedBox(width: 7),
                         Flexible(

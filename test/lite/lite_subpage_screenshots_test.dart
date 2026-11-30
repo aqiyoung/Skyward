@@ -195,11 +195,38 @@ void main() {
     await _capture(tester, 'dashboard', const LiteRoot());
   });
 
+  testWidgets('captures Lite dashboard following dark system appearance', (
+    tester,
+  ) async {
+    await _capture(
+      tester,
+      'dashboard-dark',
+      const LiteRoot(),
+      brightness: Brightness.dark,
+    );
+  });
+
   testWidgets('captures Lite nodes and strategy groups', (tester) async {
     await _capture(
       tester,
       'nodes',
       const LiteRoot(),
+      prepare: (tester) async {
+        await tester.tap(find.text('节点').last);
+        await tester.pump();
+        expect(find.text('节点与策略组'), findsOneWidget);
+      },
+    );
+  });
+
+  testWidgets('captures Lite nodes following dark system appearance', (
+    tester,
+  ) async {
+    await _capture(
+      tester,
+      'nodes-dark',
+      const LiteRoot(),
+      brightness: Brightness.dark,
       prepare: (tester) async {
         await tester.tap(find.text('节点').last);
         await tester.pump();

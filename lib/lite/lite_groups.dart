@@ -218,13 +218,7 @@ class _StrategyGroupCard extends ConsumerWidget {
       delayTestingGroupsProvider.select((state) => state.contains(group.name)),
     );
     final manual = group.type == GroupType.Selector;
-    final delayColor = delay == null
-        ? palette.muted
-        : delay < 250
-        ? palette.good
-        : delay < 650
-        ? palette.warning
-        : Theme.of(context).colorScheme.error;
+    final delayColor = palette.muted;
     return LitePanel(
       padding: const EdgeInsets.fromLTRB(16, 15, 14, 14),
       blurSigma: 14,
@@ -283,10 +277,7 @@ class _StrategyGroupCard extends ConsumerWidget {
                         color: palette.muted,
                       )
                     else
-                      LiteStatusPill(
-                        label: liteCopy(context, 'CORE', '核心'),
-                        color: palette.muted,
-                      ),
+                      LiteStatusPill(label: liteCopy(context, 'CORE', '核心')),
                   ],
                 ),
                 const SizedBox(height: 13),
@@ -390,7 +381,6 @@ class _StrategyGroupCard extends ConsumerWidget {
                     : delay == null
                     ? liteCopy(context, 'NOT TESTED', '未测速')
                     : '$delay ms',
-                color: testing || phase != null ? palette.warning : delayColor,
                 icon: Icons.speed_rounded,
               ),
               const Spacer(),
@@ -455,13 +445,7 @@ class _ProxyPickerSheet extends ConsumerWidget {
                     color: Colors.white.withOpacity(palette.isDark ? .22 : .88),
                   ),
                 ),
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: palette.isDark
-                      ? [const Color(0xEE243239), const Color(0xE811191F)]
-                      : [const Color(0xEFFFFFFF), const Color(0xDEF7F2F0)],
-                ),
+                color: palette.surface.withOpacity(palette.isDark ? .90 : .86),
               ),
               child: Column(
                 children: [
@@ -572,13 +556,7 @@ class _ProxyRouteTile extends ConsumerWidget {
     final phase = ref.watch(
       delayTestPhaseProvider(proxyName: proxy.name, testUrl: testUrl),
     );
-    final delayColor = delay == null
-        ? palette.muted
-        : delay < 250
-        ? palette.good
-        : delay < 650
-        ? palette.warning
-        : Theme.of(context).colorScheme.error;
+    final delayColor = palette.muted;
 
     final shape = AppShape.all(17).copyWith(
       side: BorderSide(
@@ -641,7 +619,7 @@ class _ProxyRouteTile extends ConsumerWidget {
                   height: 14,
                   child: CircularProgressIndicator(
                     strokeWidth: 2,
-                    color: palette.warning,
+                    color: palette.muted,
                   ),
                 )
               else

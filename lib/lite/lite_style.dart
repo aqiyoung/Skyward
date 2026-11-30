@@ -11,23 +11,19 @@ class LitePalette {
 
   final bool isDark;
 
-  Color get page => isDark ? const Color(0xFF0C1218) : const Color(0xFFF8F5F4);
-  Color get surface => isDark ? const Color(0xFF151E25) : Colors.white;
+  Color get page => isDark ? const Color(0xFF111111) : const Color(0xFFF5F5F5);
+  Color get surface => isDark ? const Color(0xFF1C1C1C) : Colors.white;
   Color get surfaceRaised =>
-      isDark ? const Color(0xFF1B272E) : const Color(0xFFFDFBFA);
-  Color get text => isDark ? const Color(0xFFF0F6F4) : const Color(0xFF2B2828);
-  Color get muted => isDark ? const Color(0xFF93A5A8) : const Color(0xFF797273);
+      isDark ? const Color(0xFF262626) : const Color(0xFFEFEFEF);
+  Color get text => isDark ? const Color(0xFFF5F5F5) : const Color(0xFF202020);
+  Color get muted => isDark ? const Color(0xFFA0A0A0) : const Color(0xFF737373);
   Color get border =>
-      isDark ? const Color(0xFF35454B) : const Color(0xFFDCD7D5);
+      isDark ? const Color(0xFF3A3A3A) : const Color(0xFFD8D8D8);
   Color get accent => const Color(0xFFF04B28);
-  Color get accentInk => const Color(0xFFE23425);
+  Color get accentInk => accent;
   Color get accentSoft =>
-      isDark ? const Color(0xFF3A2825) : const Color(0xFFFFEEE8);
-  Color get good => const Color(0xFF17894D);
-  Color get warning => const Color(0xFFB67B19);
-  Color get dock => isDark ? const Color(0xE91A252C) : const Color(0xDFFFFFFF);
-  Color get heroStart => const Color(0xFF12232B);
-  Color get heroEnd => const Color(0xFF1B3936);
+      isDark ? const Color(0xFF2D2D2D) : const Color(0xFFECECEC);
+  Color get dock => isDark ? const Color(0xE91C1C1C) : const Color(0xDFFFFFFF);
 }
 
 String liteCopy(BuildContext context, String english, String chinese) {
@@ -36,7 +32,7 @@ String liteCopy(BuildContext context, String english, String chinese) {
       : english;
 }
 
-/// The softly lit atmosphere shared by the Lite tabs and pushed settings pages.
+/// A neutral, softly blurred atmosphere shared by Lite pages.
 class LiteAtmosphere extends StatelessWidget {
   const LiteAtmosphere({super.key});
 
@@ -46,55 +42,21 @@ class LiteAtmosphere extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
-        DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: palette.isDark
-                  ? const [
-                      Color(0xFF10171D),
-                      Color(0xFF151E24),
-                      Color(0xFF0D1319),
-                    ]
-                  : const [
-                      Color(0xFFFCFBFA),
-                      Color(0xFFF7F3F1),
-                      Color(0xFFF1F3F4),
-                    ],
-            ),
-          ),
-        ),
+        ColoredBox(color: palette.page),
         Positioned(
-          top: -120,
-          right: -108,
+          top: -130,
+          right: -110,
           child: _LiteGlowOrb(
             size: 310,
-            color: palette.accent.withOpacity(palette.isDark ? .20 : .14),
+            color: Colors.white.withOpacity(palette.isDark ? .035 : .72),
           ),
         ),
         Positioned(
-          top: 310,
-          left: -150,
+          bottom: 70,
+          left: -145,
           child: _LiteGlowOrb(
-            size: 330,
-            color:
-                (palette.isDark
-                        ? const Color(0xFF466E82)
-                        : const Color(0xFFDFE9F0))
-                    .withOpacity(palette.isDark ? .20 : .46),
-          ),
-        ),
-        Positioned(
-          bottom: 8,
-          right: -125,
-          child: _LiteGlowOrb(
-            size: 270,
-            color:
-                (palette.isDark
-                        ? const Color(0xFF9B573E)
-                        : const Color(0xFFF04B28))
-                    .withOpacity(palette.isDark ? .14 : .09),
+            size: 300,
+            color: Colors.black.withOpacity(palette.isDark ? .12 : .035),
           ),
         ),
       ],
@@ -115,13 +77,7 @@ class _LiteGlowOrb extends StatelessWidget {
       child: Container(
         width: size,
         height: size,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          gradient: RadialGradient(
-            colors: [color, color.withOpacity(.08), Colors.transparent],
-            stops: const [0, .55, 1],
-          ),
-        ),
+        decoration: BoxDecoration(color: color, shape: BoxShape.circle),
       ),
     );
   }
@@ -148,26 +104,13 @@ class LitePanel extends StatelessWidget {
     final palette = LitePalette.of(context);
     final fill = color ?? palette.surface;
     final shape = AppShape.all(radius);
-    final borderColor = Colors.white.withOpacity(palette.isDark ? .24 : .88);
-    final gradient = LinearGradient(
-      begin: Alignment.topLeft,
-      end: Alignment.bottomRight,
-      colors: [
-        Colors.white.withOpacity(palette.isDark ? .12 : .58),
-        fill.withOpacity(palette.isDark ? .58 : .34),
-        (palette.isDark ? const Color(0xFF344A52) : const Color(0xFFFFEDE5))
-            .withOpacity(palette.isDark ? .24 : .24),
-      ],
-      stops: const [0, .48, 1],
-    );
+    final borderColor = Colors.white.withOpacity(palette.isDark ? .16 : .76);
     return DecoratedBox(
       decoration: ShapeDecoration(
         shape: shape,
         shadows: [
           BoxShadow(
-            color: palette.isDark
-                ? Colors.black.withOpacity(.28)
-                : const Color(0xFF614E47).withOpacity(.13),
+            color: Colors.black.withOpacity(palette.isDark ? .30 : .10),
             blurRadius: 25,
             offset: const Offset(0, 9),
           ),
@@ -186,24 +129,23 @@ class LitePanel extends StatelessWidget {
             children: [
               Positioned.fill(
                 child: DecoratedBox(
-                  decoration: ShapeDecoration(shape: shape, gradient: gradient),
+                  decoration: ShapeDecoration(
+                    shape: shape,
+                    color: fill.withOpacity(palette.isDark ? .62 : .42),
+                  ),
                 ),
               ),
               Positioned(
                 top: 0,
                 left: 0,
                 right: 0,
-                height: 62,
+                height: 1,
                 child: IgnorePointer(
                   child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          Colors.white.withOpacity(palette.isDark ? .08 : .22),
-                          Colors.white.withOpacity(0),
-                        ],
+                    decoration: ShapeDecoration(
+                      shape: shape,
+                      color: Colors.white.withOpacity(
+                        palette.isDark ? .12 : .72,
                       ),
                     ),
                   ),
@@ -219,13 +161,8 @@ class LitePanel extends StatelessWidget {
                     height: 1.2,
                     decoration: ShapeDecoration(
                       shape: AppShape.full,
-                      gradient: LinearGradient(
-                        colors: [
-                          Colors.transparent,
-                          Colors.white.withOpacity(palette.isDark ? .42 : .98),
-                          Colors.white.withOpacity(palette.isDark ? .20 : .70),
-                          Colors.transparent,
-                        ],
+                      color: Colors.white.withOpacity(
+                        palette.isDark ? .38 : .92,
                       ),
                     ),
                   ),
@@ -562,7 +499,7 @@ class LiteActionRow extends StatelessWidget {
             width: 40,
             height: 40,
             decoration: ShapeDecoration(
-              color: palette.accentSoft,
+              color: palette.surfaceRaised.withOpacity(.72),
               shape: AppShape.md.copyWith(
                 side: BorderSide(color: Colors.white.withOpacity(.55)),
               ),
@@ -651,19 +588,14 @@ class LiteSectionTitle extends StatelessWidget {
 }
 
 class LiteStatusPill extends StatelessWidget {
-  const LiteStatusPill({
-    super.key,
-    required this.label,
-    required this.color,
-    this.icon,
-  });
+  const LiteStatusPill({super.key, required this.label, this.icon});
 
   final String label;
-  final Color color;
   final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
+    final color = LitePalette.of(context).muted;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
       decoration: ShapeDecoration(
