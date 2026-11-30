@@ -5,15 +5,8 @@ name: android-rust
 #
 # The App's Kotlin bridge (Core.kt -> com.follow.clash.core.mobile.Mobile) is
 # unchanged; Gradle is switched to the hand-written JNI classes + prebuilt
-# libskyward_core.so via -PrustCore. A fixed test keystore (GitHub secrets) is
-# used so every build has the SAME signature and installs over the previous
-# one; its signature differs from the Go release and applicationId is
-# `com.threely.skyward.rust`, so both can be installed side by side.
+# Rust builds use a separate package ID so they can coexist with the Go app.
 #
-# Three distribution channels, chosen at dispatch time: `release` publishes a
-# GitHub Release and pushes the APK to the Telegram subscription channel;
-# `test` sends the APK to the Bot private chat; `artifact` uploads only the
-# Actions artifact. Test and artifact builds use a -test.<run> version.
 
 on:
   workflow_dispatch:
@@ -48,7 +41,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: android-rust-${{ github.ref }}
+  group: android-rust-${{ github.ref }}-${{ inputs.core_ref || 'default' }}
   cancel-in-progress: true
 
 env:
@@ -94,7 +87,7 @@ jobs:
           RAW_VERSION: ${{ inputs.version }}
         run: |
           set -euo pipefail
-          if [ "$CHANNEL" = "test" ] || [ "$CHANNEL" = "artifact" ]; then
+          if [ "$CHANNEL" = "test" ]; then
             base="${RAW_VERSION:-1.0.0.99-rust}"
             base="${base%-rust}"
             resolved="${base}-test.${{ github.run_number }}"
@@ -177,7 +170,38 @@ jobs:
           echo "Built skyward-core $actual_ref ($(stat -c%s "$SO") bytes)"
           echo "Rust core: $actual_ref" >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Install formal Release keystore
+        if: inputs.channel != 'test'
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE }}
+          STORE_PW: ${{ secrets.STORE_PASSWORD }}
+          KEY_PW: ${{ secrets.KEY_PASSWORD }}
+          KEYSTORE_PW: ${{ secrets.KEYSTORE_PASS }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          pw="${STORE_PW:-${KEY_PW:-${KEYSTORE_PW:-}}}"
+          alias="${KEY_ALIAS:-flclash}"
+          if [ -z "${KEYSTORE_B64:-}" ]; then
+            echo "::error::official Release keystore secret missing"; exit 1
+          fi
+          if [ -z "$pw" ]; then
+            echo "::error::official Release keystore password missing"; exit 1
+          fi
+          echo "$KEYSTORE_B64" | base64 -d > /tmp/keystore.p12
+          keytool -importkeystore \
+            -srckeystore /tmp/keystore.p12 -srcstoretype PKCS12 -srcstorepass "$pw" \
+            -destkeystore android/app/keystore.jks -deststoretype JKS \
+            -deststorepass "$pw" -destkeypass "$pw" -noprompt
+          {
+            echo "storePassword=$pw"
+            echo "keyAlias=$alias"
+            echo "keyPassword=$pw"
+          } >> android/local.properties
+          echo "installed formal Release keystore for artifact/release build"
+
       - name: Install fixed test keystore (stable signature)
+        if: inputs.channel == 'test'
         env:
           KEYSTORE_B64: ${{ secrets.KEYSTORE_RUST_TEST }}
           STORE_PASS: ${{ secrets.KEYSTORE_RUST_PASS }}
@@ -222,16 +246,20 @@ jobs:
 
       - name: Verify APK
         env:
-          EXPECTED_CERT: 618247c29a1519d757287f7f3c10fb288afa2d369bfe36bc3b4d4d6b2ec6820a
+          CHANNEL: ${{ inputs.channel }}
         run: |
           set -euo pipefail
+          if [ "$CHANNEL" = "test" ]; then
+            EXPECTED_CERT=618247c29a1519d757287f7f3c10fb288afa2d369bfe36bc3b4d4d6b2ec6820a
+          else
+            EXPECTED_CERT=65379ed725abfd2330bc2134aaa276ba59a50d5e606f443818003f362c593570
+          fi
           APK=$(find build/app/outputs dist -name '*.apk' 2>/dev/null | head -1)
           echo "APK=$APK"
           test -n "$APK"
           mkdir -p dist && cp "$APK" dist/skyward-rust-core-arm64.apk
           "$ANDROID_HOME"/build-tools/35.0.0/apksigner verify --verbose dist/skyward-rust-core-arm64.apk | head -8
           echo "size: $(stat -c%s dist/skyward-rust-core-arm64.apk) bytes"
-          # Confirm the signature is the fixed test key (stable across builds).
           CERT=$("$ANDROID_HOME"/build-tools/35.0.0/apksigner verify --print-certs dist/skyward-rust-core-arm64.apk \
             | grep -i 'SHA-256' | head -1 | sed 's/.*: //' | tr -d ' ' | tr 'A-Z' 'a-z')
           echo "signer cert sha256: $CERT"
