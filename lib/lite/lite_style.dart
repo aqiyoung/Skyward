@@ -1,6 +1,7 @@
 import 'dart:ui' show ImageFilter;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:skyward/ui/shape.dart';
 
 class LitePalette {
   const LitePalette._(this.isDark);
@@ -133,83 +134,119 @@ class LitePanel extends StatelessWidget {
     this.padding = const EdgeInsets.all(18),
     this.color,
     this.radius = 24,
+    this.blurSigma = 18,
   });
 
   final Widget child;
   final EdgeInsetsGeometry padding;
   final Color? color;
   final double radius;
+  final double blurSigma;
 
   @override
   Widget build(BuildContext context) {
     final palette = LitePalette.of(context);
-    final opacity = palette.isDark ? .80 : .62;
     final fill = color ?? palette.surface;
+    final shape = AppShape.all(radius);
+    final borderColor = Colors.white.withOpacity(palette.isDark ? .24 : .88);
     final gradient = LinearGradient(
       begin: Alignment.topLeft,
       end: Alignment.bottomRight,
       colors: [
-        Colors.white.withOpacity(palette.isDark ? .13 : .88),
-        fill.withOpacity(opacity),
-        (palette.isDark ? const Color(0xFF89989A) : const Color(0xFFFFF2EC))
-            .withOpacity(palette.isDark ? .06 : .42),
+        Colors.white.withOpacity(palette.isDark ? .12 : .58),
+        fill.withOpacity(palette.isDark ? .58 : .34),
+        (palette.isDark ? const Color(0xFF344A52) : const Color(0xFFFFEDE5))
+            .withOpacity(palette.isDark ? .24 : .24),
       ],
-      stops: const [0, .42, 1],
+      stops: const [0, .48, 1],
     );
-    Widget surface = Container(
-      decoration: BoxDecoration(
-        color: null,
-        gradient: gradient,
-        borderRadius: BorderRadius.circular(radius),
-        border: Border.all(
-          color: palette.isDark
-              ? Colors.white.withOpacity(.22)
-              : Colors.white.withOpacity(.96),
-          width: 1.15,
-        ),
-        boxShadow: [
+    return DecoratedBox(
+      decoration: ShapeDecoration(
+        shape: shape,
+        shadows: [
           BoxShadow(
             color: palette.isDark
-                ? Colors.black.withOpacity(.25)
-                : const Color(0xFF614E47).withOpacity(.12),
-            blurRadius: 21,
-            offset: const Offset(0, 8),
+                ? Colors.black.withOpacity(.28)
+                : const Color(0xFF614E47).withOpacity(.13),
+            blurRadius: 25,
+            offset: const Offset(0, 9),
+          ),
+          BoxShadow(
+            color: Colors.white.withOpacity(palette.isDark ? .08 : .44),
+            blurRadius: 1,
+            offset: const Offset(0, -1),
           ),
         ],
       ),
-      child: Stack(
-        children: [
-          Padding(padding: padding, child: child),
-          Positioned(
-            top: 0,
-            left: radius * .7,
-            right: radius * .7,
-            child: IgnorePointer(
-              child: Container(
-                height: 1,
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [
-                      Colors.transparent,
-                      Colors.white.withOpacity(palette.isDark ? .34 : .98),
-                      Colors.white.withOpacity(palette.isDark ? .14 : .64),
-                      Colors.transparent,
-                    ],
+      child: ClipRSuperellipse(
+        borderRadius: BorderRadius.circular(radius),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: blurSigma, sigmaY: blurSigma),
+          child: Stack(
+            children: [
+              Positioned.fill(
+                child: DecoratedBox(
+                  decoration: ShapeDecoration(shape: shape, gradient: gradient),
+                ),
+              ),
+              Positioned(
+                top: 0,
+                left: 0,
+                right: 0,
+                height: 62,
+                child: IgnorePointer(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          Colors.white.withOpacity(palette.isDark ? .08 : .22),
+                          Colors.white.withOpacity(0),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
               ),
-            ),
+              Padding(padding: padding, child: child),
+              Positioned(
+                top: 0,
+                left: radius * .72,
+                right: radius * .72,
+                child: IgnorePointer(
+                  child: Container(
+                    height: 1.2,
+                    decoration: ShapeDecoration(
+                      shape: AppShape.full,
+                      gradient: LinearGradient(
+                        colors: [
+                          Colors.transparent,
+                          Colors.white.withOpacity(palette.isDark ? .42 : .98),
+                          Colors.white.withOpacity(palette.isDark ? .20 : .70),
+                          Colors.transparent,
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: DecoratedBox(
+                    decoration: ShapeDecoration(
+                      color: Colors.transparent,
+                      shape: shape.copyWith(
+                        side: BorderSide(color: borderColor, width: 1),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
-    );
-    surface = BackdropFilter(
-      filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
-      child: surface,
-    );
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(radius),
-      child: surface,
     );
   }
 }
@@ -236,7 +273,7 @@ class LitePageHeading extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          ClipRRect(
+          ClipRSuperellipse(
             borderRadius: BorderRadius.circular(16),
             child: Image.asset(
               'assets/images/icon.png',
@@ -351,11 +388,12 @@ class LiteSubpageScaffold extends StatelessWidget {
                       Container(
                         width: 40,
                         height: 40,
-                        decoration: BoxDecoration(
+                        decoration: ShapeDecoration(
                           color: palette.accentSoft,
-                          borderRadius: BorderRadius.circular(14),
-                          border: Border.all(
-                            color: Colors.white.withOpacity(.72),
+                          shape: AppShape.md.copyWith(
+                            side: BorderSide(
+                              color: Colors.white.withOpacity(.72),
+                            ),
                           ),
                         ),
                         child: Icon(icon, color: palette.accent, size: 21),
@@ -523,10 +561,11 @@ class LiteActionRow extends StatelessWidget {
           Container(
             width: 40,
             height: 40,
-            decoration: BoxDecoration(
+            decoration: ShapeDecoration(
               color: palette.accentSoft,
-              borderRadius: BorderRadius.circular(13),
-              border: Border.all(color: Colors.white.withOpacity(.55)),
+              shape: AppShape.md.copyWith(
+                side: BorderSide(color: Colors.white.withOpacity(.55)),
+              ),
             ),
             child: Icon(icon, color: palette.accent, size: 21),
           ),
@@ -563,11 +602,7 @@ class LiteActionRow extends StatelessWidget {
     if (onTap == null) return row;
     return Material(
       color: Colors.transparent,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(16),
-        onTap: onTap,
-        child: row,
-      ),
+      child: InkWell(customBorder: AppShape.md, onTap: onTap, child: row),
     );
   }
 }
@@ -631,10 +666,11 @@ class LiteStatusPill extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
-      decoration: BoxDecoration(
+      decoration: ShapeDecoration(
         color: color.withOpacity(.13),
-        border: Border.all(color: color.withOpacity(.15)),
-        borderRadius: BorderRadius.circular(20),
+        shape: AppShape.full.copyWith(
+          side: BorderSide(color: color.withOpacity(.15)),
+        ),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

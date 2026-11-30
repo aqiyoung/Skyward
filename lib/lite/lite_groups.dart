@@ -1,10 +1,12 @@
 import 'dart:async';
+import 'dart:ui' show ImageFilter;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:skyward/enum/enum.dart';
 import 'package:skyward/models/models.dart';
 import 'package:skyward/providers/providers.dart';
+import 'package:skyward/ui/shape.dart';
 
 import 'lite_style.dart';
 
@@ -159,9 +161,11 @@ class _GroupCountBadge extends StatelessWidget {
     final palette = LitePalette.of(context);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
+      decoration: ShapeDecoration(
         color: palette.accentSoft,
-        borderRadius: BorderRadius.circular(14),
+        shape: AppShape.full.copyWith(
+          side: BorderSide(color: Colors.white.withOpacity(.58)),
+        ),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -223,10 +227,11 @@ class _StrategyGroupCard extends ConsumerWidget {
         : Theme.of(context).colorScheme.error;
     return LitePanel(
       padding: const EdgeInsets.fromLTRB(16, 15, 14, 14),
+      blurSigma: 14,
       child: Column(
         children: [
           InkWell(
-            borderRadius: BorderRadius.circular(16),
+            customBorder: AppShape.md,
             onTap: onTap,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -236,9 +241,9 @@ class _StrategyGroupCard extends ConsumerWidget {
                     Container(
                       width: 36,
                       height: 36,
-                      decoration: BoxDecoration(
+                      decoration: ShapeDecoration(
                         color: palette.accentSoft,
-                        borderRadius: BorderRadius.circular(13),
+                        shape: AppShape.md,
                       ),
                       child: Icon(
                         Icons.alt_route_rounded,
@@ -290,9 +295,15 @@ class _StrategyGroupCard extends ConsumerWidget {
                     horizontal: 12,
                     vertical: 10,
                   ),
-                  decoration: BoxDecoration(
-                    color: palette.surfaceRaised,
-                    borderRadius: BorderRadius.circular(15),
+                  decoration: ShapeDecoration(
+                    color: palette.surfaceRaised.withOpacity(.68),
+                    shape: AppShape.all(15).copyWith(
+                      side: BorderSide(
+                        color: Colors.white.withOpacity(
+                          palette.isDark ? .12 : .48,
+                        ),
+                      ),
+                    ),
                   ),
                   child: Row(
                     children: [
@@ -433,89 +444,105 @@ class _ProxyPickerSheet extends ConsumerWidget {
       top: false,
       child: FractionallySizedBox(
         heightFactor: .82,
-        child: Container(
-          decoration: BoxDecoration(
-            color: palette.page,
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
-            border: Border.all(color: palette.border),
-          ),
-          child: Column(
-            children: [
-              const SizedBox(height: 9),
-              Container(
-                width: 38,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: palette.muted.withOpacity(.45),
-                  borderRadius: BorderRadius.circular(8),
+        child: ClipRSuperellipse(
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+          child: BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+            child: DecoratedBox(
+              decoration: ShapeDecoration(
+                shape: AppShape.top(28).copyWith(
+                  side: BorderSide(
+                    color: Colors.white.withOpacity(palette.isDark ? .22 : .88),
+                  ),
+                ),
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: palette.isDark
+                      ? [const Color(0xEE243239), const Color(0xE811191F)]
+                      : [const Color(0xEFFFFFFF), const Color(0xDEF7F2F0)],
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 18, 16, 13),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            group.name,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              color: palette.text,
-                              fontSize: 18,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            '${group.all.length} ${liteCopy(context, 'available routes', '条可用线路')}',
-                            style: TextStyle(
-                              color: palette.muted,
-                              fontSize: 12,
-                            ),
-                          ),
-                        ],
-                      ),
+              child: Column(
+                children: [
+                  const SizedBox(height: 9),
+                  Container(
+                    width: 38,
+                    height: 4,
+                    decoration: ShapeDecoration(
+                      color: palette.muted.withOpacity(.45),
+                      shape: AppShape.full,
                     ),
-                    IconButton(
-                      onPressed: () => Navigator.of(context).pop(),
-                      icon: Icon(Icons.close_rounded, color: palette.muted),
-                    ),
-                  ],
-                ),
-              ),
-              Divider(height: 1, color: palette.border),
-              Expanded(
-                child: group.all.isEmpty
-                    ? Center(
-                        child: Text(
-                          liteCopy(
-                            context,
-                            'No routes in this group.',
-                            '此策略组暂无线路。',
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 18, 16, 13),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                group.name,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  color: palette.text,
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                '${group.all.length} ${liteCopy(context, 'available routes', '条可用线路')}',
+                                style: TextStyle(
+                                  color: palette.muted,
+                                  fontSize: 12,
+                                ),
+                              ),
+                            ],
                           ),
-                          style: TextStyle(color: palette.muted),
                         ),
-                      )
-                    : ListView.separated(
-                        padding: const EdgeInsets.fromLTRB(16, 10, 16, 24),
-                        itemCount: group.all.length,
-                        separatorBuilder: (_, _) => const SizedBox(height: 7),
-                        itemBuilder: (context, index) {
-                          final proxy = group.all[index];
-                          final selected = proxy.name == selectedName;
-                          return _ProxyRouteTile(
-                            proxy: proxy,
-                            selected: selected,
-                            testUrl: group.testUrl,
-                            onTap: () => onSelected(proxy.name),
-                          );
-                        },
-                      ),
+                        IconButton(
+                          onPressed: () => Navigator.of(context).pop(),
+                          icon: Icon(Icons.close_rounded, color: palette.muted),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Divider(height: 1, color: palette.border),
+                  Expanded(
+                    child: group.all.isEmpty
+                        ? Center(
+                            child: Text(
+                              liteCopy(
+                                context,
+                                'No routes in this group.',
+                                '此策略组暂无线路。',
+                              ),
+                              style: TextStyle(color: palette.muted),
+                            ),
+                          )
+                        : ListView.separated(
+                            padding: const EdgeInsets.fromLTRB(16, 10, 16, 24),
+                            itemCount: group.all.length,
+                            separatorBuilder: (_, _) =>
+                                const SizedBox(height: 7),
+                            itemBuilder: (context, index) {
+                              final proxy = group.all[index];
+                              final selected = proxy.name == selectedName;
+                              return _ProxyRouteTile(
+                                proxy: proxy,
+                                selected: selected,
+                                testUrl: group.testUrl,
+                                onTap: () => onSelected(proxy.name),
+                              );
+                            },
+                          ),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
         ),
       ),
@@ -553,11 +580,21 @@ class _ProxyRouteTile extends ConsumerWidget {
         ? palette.warning
         : Theme.of(context).colorScheme.error;
 
+    final shape = AppShape.all(17).copyWith(
+      side: BorderSide(
+        color: selected
+            ? palette.accent.withOpacity(.40)
+            : Colors.white.withOpacity(palette.isDark ? .12 : .66),
+      ),
+    );
     return Material(
-      color: selected ? palette.accentSoft : palette.surface,
-      borderRadius: BorderRadius.circular(17),
+      color: selected
+          ? palette.accentSoft.withOpacity(.88)
+          : palette.surface.withOpacity(.46),
+      shape: shape,
+      clipBehavior: Clip.antiAlias,
       child: InkWell(
-        borderRadius: BorderRadius.circular(17),
+        customBorder: shape,
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),

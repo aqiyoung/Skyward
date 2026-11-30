@@ -5,6 +5,7 @@ import 'package:skyward/enum/enum.dart';
 import 'package:skyward/models/models.dart';
 import 'package:skyward/providers/providers.dart';
 import 'package:skyward/lite/lite_style.dart';
+import 'package:skyward/ui/shape.dart';
 
 class LiteHomeColors {
   static const background = Color(0xFFF8F5F4);
@@ -158,7 +159,7 @@ class _BrandHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        ClipRRect(
+        ClipRSuperellipse(
           borderRadius: BorderRadius.circular(12),
           child: Image.asset(
             'assets/images/icon.png',
@@ -327,7 +328,15 @@ class _PowerButton extends StatelessWidget {
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: palette.surface.withOpacity(palette.isDark ? .76 : .52),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            Colors.white.withOpacity(palette.isDark ? .30 : .92),
+            palette.surface.withOpacity(palette.isDark ? .62 : .38),
+            const Color(0xFFFFE6DD).withOpacity(palette.isDark ? .22 : .72),
+          ],
+        ),
         border: Border.all(
           color: Colors.white.withOpacity(palette.isDark ? .24 : .88),
           width: 1.2,
@@ -358,31 +367,54 @@ class _PowerButton extends StatelessWidget {
               colors: gradientColors,
             ),
           ),
-          child: InkWell(
-            customBorder: const CircleBorder(),
-            onTap: busy ? null : onTap,
-            child: Center(
-              child: busy
-                  ? const SizedBox(
-                      width: 34,
-                      height: 34,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 3,
-                        color: Colors.white,
-                      ),
-                    )
-                  : AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 220),
-                      child: Icon(
-                        isRunning
-                            ? Icons.check_rounded
-                            : Icons.power_settings_new_rounded,
-                        key: ValueKey(isRunning),
-                        color: Colors.white,
-                        size: 58,
+          child: Stack(
+            children: [
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: RadialGradient(
+                        center: const Alignment(-.42, -.56),
+                        radius: 1.12,
+                        colors: [
+                          Colors.white.withOpacity(palette.isDark ? .24 : .38),
+                          Colors.white.withOpacity(.06),
+                          Colors.transparent,
+                        ],
+                        stops: const [0, .34, 1],
                       ),
                     ),
-            ),
+                  ),
+                ),
+              ),
+              InkWell(
+                customBorder: const CircleBorder(),
+                onTap: busy ? null : onTap,
+                child: Center(
+                  child: busy
+                      ? const SizedBox(
+                          width: 34,
+                          height: 34,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 3,
+                            color: Colors.white,
+                          ),
+                        )
+                      : AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 220),
+                          child: Icon(
+                            isRunning
+                                ? Icons.check_rounded
+                                : Icons.power_settings_new_rounded,
+                            key: ValueKey(isRunning),
+                            color: Colors.white,
+                            size: 58,
+                          ),
+                        ),
+                ),
+              ),
+            ],
           ),
         ),
       ),
@@ -512,10 +544,11 @@ class _StrategyPanel extends StatelessWidget {
                         horizontal: 9,
                         vertical: 4,
                       ),
-                      decoration: BoxDecoration(
-                        color: palette.surface.withOpacity(.72),
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: palette.border),
+                      decoration: ShapeDecoration(
+                        color: palette.surface.withOpacity(.52),
+                        shape: AppShape.full.copyWith(
+                          side: BorderSide(color: palette.border),
+                        ),
                       ),
                       child: Text(
                         '当前策略组',
@@ -582,7 +615,7 @@ class _StrategyPanel extends StatelessWidget {
           Row(
             children: [
               InkWell(
-                borderRadius: BorderRadius.circular(12),
+                customBorder: AppShape.md,
                 onTap: onManageGroups,
                 child: Padding(
                   padding: EdgeInsets.symmetric(vertical: 6, horizontal: 1),

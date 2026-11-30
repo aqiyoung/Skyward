@@ -7,6 +7,7 @@ import 'package:skyward/lite/lite_style.dart';
 import 'package:skyward/lite/lite_subscriptions.dart';
 import 'package:skyward/providers/providers.dart';
 import 'package:skyward/ui/navigator.dart';
+import 'package:skyward/ui/shape.dart';
 
 class LiteRoot extends ConsumerStatefulWidget {
   const LiteRoot({super.key});
@@ -100,10 +101,11 @@ class _LiteDock extends StatelessWidget {
       liteCopy(context, 'Settings', '设置'),
     ];
     final dock = LitePanel(
-      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 6),
-      radius: 38,
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
+      radius: 36,
+      blurSigma: 16,
       child: SizedBox(
-        height: 66,
+        height: 68,
         child: Row(
           children: [
             for (var index = 0; index < labels.length; index++)
@@ -122,11 +124,11 @@ class _LiteDock extends StatelessWidget {
     );
     return SafeArea(
       top: false,
-      minimum: const EdgeInsets.fromLTRB(18, 0, 18, 8),
+      minimum: const EdgeInsets.fromLTRB(18, 0, 18, 10),
       child: Align(
         alignment: Alignment.bottomCenter,
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 330),
+          constraints: const BoxConstraints(maxWidth: 360),
           child: dock,
         ),
       ),
@@ -151,20 +153,56 @@ class _LiteDockItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final shape = AppShape.all(25).copyWith(
+      side: BorderSide(
+        color: Colors.white.withOpacity(palette.isDark ? .20 : .94),
+      ),
+    );
     return Material(
       color: Colors.transparent,
       child: InkWell(
-        borderRadius: BorderRadius.circular(21),
+        customBorder: shape,
         onTap: onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 180),
-          decoration: BoxDecoration(
-            color: selected
-                ? palette.accent.withOpacity(palette.isDark ? .18 : .12)
-                : Colors.transparent,
-            borderRadius: BorderRadius.circular(21),
+          decoration: ShapeDecoration(
+            shape: shape,
+            gradient: selected
+                ? LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: palette.isDark
+                        ? [
+                            const Color(0xFF33464D).withOpacity(.96),
+                            palette.accent.withOpacity(.18),
+                            const Color(0xFF1D292F).withOpacity(.92),
+                          ]
+                        : [
+                            Colors.white.withOpacity(.98),
+                            const Color(0xFFFFF2EC).withOpacity(.94),
+                            palette.accent.withOpacity(.10),
+                          ],
+                  )
+                : null,
+            color: selected ? null : Colors.transparent,
+            shadows: selected
+                ? [
+                    BoxShadow(
+                      color: palette.accent.withOpacity(.14),
+                      blurRadius: 14,
+                      offset: const Offset(0, 3),
+                    ),
+                    BoxShadow(
+                      color: Colors.black.withOpacity(
+                        palette.isDark ? .16 : .04,
+                      ),
+                      blurRadius: 7,
+                      offset: const Offset(0, 3),
+                    ),
+                  ]
+                : const [],
           ),
-          padding: const EdgeInsets.symmetric(vertical: 5),
+          padding: const EdgeInsets.symmetric(vertical: 7),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             mainAxisSize: MainAxisSize.min,

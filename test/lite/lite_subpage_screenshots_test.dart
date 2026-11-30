@@ -191,6 +191,23 @@ void main() {
   }
   setUpAll(_loadScreenshotFonts);
 
+  testWidgets('captures Lite dashboard', (tester) async {
+    await _capture(tester, 'dashboard', const LiteRoot());
+  });
+
+  testWidgets('captures Lite nodes and strategy groups', (tester) async {
+    await _capture(
+      tester,
+      'nodes',
+      const LiteRoot(),
+      prepare: (tester) async {
+        await tester.tap(find.text('节点').last);
+        await tester.pump();
+        expect(find.text('节点与策略组'), findsOneWidget);
+      },
+    );
+  });
+
   testWidgets('captures Lite settings root', (tester) async {
     await _capture(
       tester,
