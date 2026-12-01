@@ -80,7 +80,8 @@ void main() {
         Duration(days: today.weekday - DateTime.monday),
       );
       expect(weekStart, expectedMonday);
-      expect(weekStart.isBefore(monthStart), isFalse);
+      // The week containing the 1st often starts in the previous month, so
+      // there is no useful ordering guarantee against monthStart here.
     },
   );
 
