@@ -144,6 +144,7 @@ jobs:
         id: changelog
         env:
           GH_TOKEN: ${{ github.token }}
+          CHANNEL: ${{ inputs.channel }}
         run: |
           set -euo pipefail
           # Deepen so the range contains every commit since the last release.
@@ -173,6 +174,26 @@ jobs:
                 | grep -viE '^(Merge|ci\(|build\(|test\(|codegen\(|core-check\(|docs\()' \
                 | sed 's/^[0-9a-f]* /- /' \
                 | awk 'NF' | tail -12 || true)"
+            fi
+          fi
+          if [ -z "$entries" ] && [ "$CHANNEL" != "test" ]; then
+            # A formal release right after a test build has no new commits
+            # since that test tag. Fall back to the previous *formal* tag so
+            # the release still lists everything shipped since the last one.
+            formal="$(git tag --sort=-creatordate \
+              | grep -E '^v[0-9].*-rust$' \
+              | grep -v -- '-test' \
+              | grep -v -x -F "$this_b" \
+              | head -1 || true)"
+            if [ -n "$formal" ] && git cat-file -e "${formal}^{commit}" 2>/dev/null; then
+              base="$(git rev-parse "${formal}^{commit}")"
+              if [ "$base" != "$commit" ]; then
+                entries="$(git log --reverse --format='%h %s' "${base}..${commit}" \
+                  | grep -viE '^(Merge|ci\(|build\(|test\(|codegen\(|core-check\(|docs\()' \
+                  | sed 's/^[0-9a-f]* /- /' \
+                  | awk 'NF' | tail -12 || true)"
+                echo "formal fallback baseline: ${formal}"
+              fi
             fi
           fi
           {
