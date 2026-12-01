@@ -319,6 +319,90 @@ void main() {
     expect(probe.calls, hasLength(3));
   });
 
+  test(
+    'resuming replaces a probe that was pending in the background',
+    () async {
+      final container = build();
+      final probe = container.read(_probeProvider.notifier);
+      probe.watch('a');
+      await pumpEventQueue();
+
+      container.read(appVisibleProvider.notifier).value = false;
+      await pumpEventQueue();
+      container.read(appVisibleProvider.notifier).value = true;
+      trackerOf(container).markResumed();
+      await pumpEventQueue();
+      expect(probe.calls, ['a', 'a']);
+
+      probe.answer({'a': const ProbeAnswer(value: 'old')});
+      await pumpEventQueue();
+      expect(container.read(_probeProvider).isLoading('a'), isTrue);
+
+      probe.answer({
+        'a': _ok(['HK-01', 'Proxy']),
+      });
+      await pumpEventQueue();
+      expect(container.read(_probeProvider).valueOf('a'), 'ok');
+      expect(
+        container.read(_probeProvider).entryOf('a').phase,
+        ProbePhase.fresh,
+      );
+    },
+  );
+
+  test(
+    'resuming does not restart a probe launched after becoming visible',
+    () async {
+      final container = build();
+      final probe = container.read(_probeProvider.notifier);
+      probe.watch('a');
+      await pumpEventQueue();
+      probe.answer({
+        'a': _ok(['HK-01', 'Proxy']),
+      });
+      await pumpEventQueue();
+
+      container.read(appVisibleProvider.notifier).value = false;
+      trackerOf(container).bumpHostEpoch();
+      await pumpEventQueue();
+      container.read(appVisibleProvider.notifier).value = true;
+      await pumpEventQueue();
+      expect(probe.calls, ['a', 'a']);
+
+      trackerOf(container).markResumed();
+      await pumpEventQueue();
+      expect(probe.calls, ['a', 'a']);
+      probe.answer({
+        'a': _ok(['HK-01', 'Proxy']),
+      });
+      await pumpEventQueue();
+      expect(
+        container.read(_probeProvider).entryOf('a').phase,
+        ProbePhase.fresh,
+      );
+    },
+  );
+
+  test('resuming keeps a successful cached answer', () async {
+    final container = build();
+    final probe = container.read(_probeProvider.notifier);
+    probe.watch('a');
+    await pumpEventQueue();
+    probe.answer({
+      'a': _ok(['HK-01', 'Proxy']),
+    });
+    await pumpEventQueue();
+
+    container.read(appVisibleProvider.notifier).value = false;
+    await pumpEventQueue();
+    container.read(appVisibleProvider.notifier).value = true;
+    trackerOf(container).markResumed();
+    await pumpEventQueue();
+
+    expect(probe.calls, ['a']);
+    expect(container.read(_probeProvider).valueOf('a'), 'ok');
+  });
+
   test('coming back to a failed target asks again', () async {
     final container = build();
     final probe = container.read(_probeProvider.notifier);

@@ -78,6 +78,7 @@ mixin RoutedProbe<K, V>
   final Map<K, int> _watchers = {};
   final Map<K, _Due> _due = {};
   final Map<K, int> _inFlight = {};
+  final Map<K, int> _pausedRuns = {};
   int _runs = 0;
   final Map<K, RouteState> _staleUnder = {};
   bool _scheduled = false;
@@ -108,7 +109,11 @@ mixin RoutedProbe<K, V>
     _route = ref.read(routeTrackerProvider);
     ref.listen(routeTrackerProvider, _onRoute);
     ref.listen(appVisibleProvider, (_, visible) {
-      if (visible && _due.isNotEmpty) {
+      if (!visible) {
+        _pausedRuns
+          ..clear()
+          ..addAll(_inFlight);
+      } else if (_due.isNotEmpty) {
         _schedule();
       }
     });
@@ -323,8 +328,8 @@ mixin RoutedProbe<K, V>
             next.proxied != previous.proxied);
     for (final MapEntry(key: target, value: entry) in state.entries.entries) {
       if (_inFlight.containsKey(target)) {
-        if (moved) {
-          _invalidate(target, entries, moved: true);
+        if (moved || (resumed && _pausedRuns[target] == _inFlight[target])) {
+          _invalidate(target, entries, moved: moved);
         }
         continue;
       }
@@ -344,6 +349,9 @@ mixin RoutedProbe<K, V>
           settle: false,
         );
       }
+    }
+    if (resumed) {
+      _pausedRuns.clear();
     }
     if (moved && _settle != null) {
       _settleWithin(moveSettleDuration);
