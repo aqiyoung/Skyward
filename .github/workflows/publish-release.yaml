@@ -193,6 +193,16 @@ jobs:
             origin="上游 dev 的最新代码"
           fi
 
+          platform_icon() {
+            case "$1" in
+              *-android-*|*.apk) printf 'android' ;;
+              *-windows-*) printf 'windows' ;;
+              *-macos-*) printf 'apple' ;;
+              *-linux-*) printf 'linux' ;;
+              *) printf 'package' ;;
+            esac
+          }
+
           {
             echo "本仓库自编译的 Skyward（基于上游 FlClash）：\`${BRANCH}\` 分支 = ${origin} + 我们自己的改动。"
             echo
@@ -215,7 +225,8 @@ jobs:
             for f in dist/*; do
               name="$(basename "$f")"
               [ "$name" = SHA256SUMS ] && continue
-              echo "| \`${name}\` | [download](https://github.com/${GITHUB_REPOSITORY}/releases/download/${tag}/${name}) |"
+              icon="$(platform_icon "$name")"
+              echo "| \`${name}\` | [<img src=\"https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/assets/platform/${icon}.svg\" width=\"20\" height=\"20\" alt=\"${icon}\">](https://github.com/${GITHUB_REPOSITORY}/releases/download/${tag}/${name}) |"
             done
           } > release-notes.md
 
