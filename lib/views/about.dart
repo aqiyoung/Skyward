@@ -59,15 +59,16 @@ class _AboutViewState extends ConsumerState<AboutView> {
     required String title,
     required String url,
     required String label,
+    double size = 36,
   }) {
     return ListItem(
       // Do not clip the logo to a rounded square: the FlClash mark's
       // top bar reaches into the image's top-right corner, and a 16 dp
-      // corner on a 36 dp box cuts that tip off. The mark already has
+      // corner on a small box cuts that tip off. The mark already has
       // its own rounded ends and a transparent background, so it is
       // shown unclipped.
       leading: SizedBox.square(
-        dimension: 36,
+        dimension: size,
         child: Image.asset(asset, fit: BoxFit.contain),
       ),
       title: Text(title),
@@ -79,23 +80,31 @@ class _AboutViewState extends ConsumerState<AboutView> {
     );
   }
 
-  /// The two icon designers side by side, split down the middle by a hairline.
-  /// Each half is laid out like the rows above it — portrait, name, the role
-  /// under the name — so the pair needs no header of its own to be read, and
-  /// the role is said again for the second person rather than shared.
+  /// The two icon designers share one role heading instead of repeating it
+  /// under every name. The portraits still sit side by side on a hairline, so
+  /// the row keeps the rhythm of the links above it without a second header.
   Widget _buildContributors(String role) {
     return ListItem(
-      title: Row(
+      title: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          for (var index = 0; index < _contributors.length; index++) ...[
-            if (index > 0) const _ContributorDivider(),
-            Expanded(
-              child: _ContributorChip(
-                contributor: _contributors[index],
-                role: role,
-              ),
-            ),
-          ],
+          Text(
+            role,
+            style: AppTextStyle.caption1
+                .of(context)
+                .copyWith(color: context.colorScheme.onSurfaceVariant),
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              for (var index = 0; index < _contributors.length; index++) ...[
+                if (index > 0) const _ContributorDivider(),
+                Expanded(
+                  child: _ContributorChip(contributor: _contributors[index]),
+                ),
+              ],
+            ],
+          ),
         ],
       ),
     );
@@ -107,7 +116,8 @@ class _AboutViewState extends ConsumerState<AboutView> {
     // The Rust build ships a from-scratch Rust core, not mihomo: its
     // description and credits must not name ClashMeta. Same package-name
     // check the update flow uses to keep Go tags off a Rust app.
-    final isRustCore = globalState.hasPackageInfo &&
+    final isRustCore =
+        globalState.hasPackageInfo &&
         globalState.packageInfo.packageName.endsWith('.rust');
     // A pushed page reached from Settings: it carries a back button, so it
     // keeps the ordinary inline bar title beside that button (← 关于 Skyward)
@@ -193,8 +203,9 @@ class _AboutViewState extends ConsumerState<AboutView> {
             _buildLogoLinkItem(
               asset: 'assets/images/avatar/flclash.png',
               title: 'FlClash',
-              url: 'https://github.com/chen08209/FlClash',
-              label: 'github.com/chen08209/FlClash',
+              size: 44,
+              url: 'https://github.com/concord-net/FlClash',
+              label: 'github.com/concord-net/FlClash',
             ),
             if (!isRustCore)
               _buildLinkItem(
@@ -216,14 +227,12 @@ class _AboutViewState extends ConsumerState<AboutView> {
   }
 }
 
-/// One contributor: the portrait, then the name and the role under it — the
-/// same arrangement a row of the list above has, so the pair does not read as
-/// a different kind of thing.
+/// One contributor: the portrait and the name beside it. The role is shared
+/// by the heading above the pair, so it is not repeated here.
 class _ContributorChip extends StatelessWidget {
   final Contributor contributor;
-  final String role;
 
-  const _ContributorChip({required this.contributor, required this.role});
+  const _ContributorChip({required this.contributor});
 
   @override
   Widget build(BuildContext context) {
@@ -246,18 +255,6 @@ class _ContributorChip extends StatelessWidget {
               Text(
                 contributor.name,
                 style: context.listTitleStyle,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-              const SizedBox(height: 2),
-              Text(
-                role,
-                // A step under the list's own subtitle: half the row's width
-                // is the whole budget here, and the role is the same two words
-                // on both sides.
-                style: AppTextStyle.caption1
-                    .of(context)
-                    .copyWith(color: context.colorScheme.onSurfaceVariant),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -289,7 +286,10 @@ class _AboutHero extends StatelessWidget {
   final bool isRustCore;
   final VoidCallback onEnterDeveloperMode;
 
-  const _AboutHero({required this.isRustCore, required this.onEnterDeveloperMode});
+  const _AboutHero({
+    required this.isRustCore,
+    required this.onEnterDeveloperMode,
+  });
 
   static const _logoSize = 96.0;
 
