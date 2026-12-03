@@ -18,7 +18,7 @@ on:
       core_ref:
         description: 'Full skyward-core commit SHA to build when so_url is empty'
         required: false
-        default: '3ec7a09e1721a4965265ef1a06f0db34293f56a7'
+        default: 'ef9b39e20f5171309968e0c16d947dc19eebf5ba'
       version:
         description: 'App version; test/artifact channels append -test.<run>, release uses the value as-is'
         required: false
