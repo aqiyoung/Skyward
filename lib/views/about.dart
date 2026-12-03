@@ -191,15 +191,16 @@ class _AboutViewState extends ConsumerState<AboutView> {
               title: Text(appLocalizations.privacyPolicy),
               widget: const PrivacyPolicyView(),
             ),
+            // The app's own icon and the people who drew it belong with the
+            // project, not in the upstream credit at the foot of the page.
+            _buildContributors(appLocalizations.appIconDesign),
           ],
         ),
         generateSection(
           title: appLocalizations.acknowledgments,
           items: [
-            // FlClash is the upstream this build forked from; mihomo is the
-            // core the Go build runs on and has no place in the Rust build's
-            // credits. The icon designers close the section: one credit
-            // block for everything Skyward stands on and the people behind it.
+            // One credit, one tap target: the upstream mark itself carries the
+            // link, so the section stays a single quiet line at the bottom.
             _buildLogoLinkItem(
               asset: 'assets/images/avatar/flclash.png',
               title: 'FlClash',
@@ -207,14 +208,6 @@ class _AboutViewState extends ConsumerState<AboutView> {
               url: 'https://github.com/concord-net/FlClash',
               label: 'github.com/concord-net/FlClash',
             ),
-            if (!isRustCore)
-              _buildLinkItem(
-                glyph: AppGlyphs.cpu,
-                title: 'mihomo (Clash.Meta)',
-                url: 'https://github.com/MetaCubeX/mihomo',
-                label: 'github.com/MetaCubeX/mihomo',
-              ),
-            _buildContributors(appLocalizations.appIconDesign),
           ],
         ),
       ],
