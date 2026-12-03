@@ -187,8 +187,8 @@ class _AboutViewState extends ConsumerState<AboutView> {
             _buildLogoLinkItem(
               asset: 'assets/images/avatar/flclash.png',
               title: 'FlClash',
-              url: 'https://github.com/chen08209/FlClash',
-              label: 'github.com/chen08209/FlClash',
+              url: 'https://github.com/concord-net/FlClash',
+              label: 'github.com/concord-net/FlClash',
             ),
             _buildLinkItem(
               glyph: AppGlyphs.cpu,
