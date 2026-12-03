@@ -12,14 +12,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'disclaimer.dart';
 import 'privacy_policy.dart';
 
-@immutable
-class Contributor {
-  final String avatar;
-  final String name;
-
-  const Contributor({required this.avatar, required this.name});
-}
-
 class AboutView extends ConsumerStatefulWidget {
   const AboutView({super.key});
 
@@ -28,15 +20,6 @@ class AboutView extends ConsumerStatefulWidget {
 }
 
 class _AboutViewState extends ConsumerState<AboutView> {
-  // Moved here from AboutView in the PR #31 fix: the contributors row
-  // is built by this state, and a bare _contributors in state code
-  // does not resolve to the widget class's static list — that was
-  // the preview build failure (about.dart:143/147).
-  static const _contributors = [
-    Contributor(avatar: 'assets/images/avatar/june2.jpg', name: 'June2'),
-    Contributor(avatar: 'assets/images/avatar/arue.jpg', name: 'Arue'),
-  ];
-
   Widget _buildLinkItem({
     required Glyph glyph,
     required String title,
@@ -77,36 +60,6 @@ class _AboutViewState extends ConsumerState<AboutView> {
       onTap: () {
         dialogs.openUrl(url);
       },
-    );
-  }
-
-  /// The two icon designers share one role heading instead of repeating it
-  /// under every name. The portraits still sit side by side on a hairline, so
-  /// the row keeps the rhythm of the links above it without a second header.
-  Widget _buildContributors(String role) {
-    return ListItem(
-      title: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            role,
-            style: AppTextStyle.caption1
-                .of(context)
-                .copyWith(color: context.colorScheme.onSurfaceVariant),
-          ),
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              for (var index = 0; index < _contributors.length; index++) ...[
-                if (index > 0) const _ContributorDivider(),
-                Expanded(
-                  child: _ContributorChip(contributor: _contributors[index]),
-                ),
-              ],
-            ],
-          ),
-        ],
-      ),
     );
   }
 
@@ -191,9 +144,6 @@ class _AboutViewState extends ConsumerState<AboutView> {
               title: Text(appLocalizations.privacyPolicy),
               widget: const PrivacyPolicyView(),
             ),
-            // The app's own icon and the people who drew it belong with the
-            // project, not in the upstream credit at the foot of the page.
-            _buildContributors(appLocalizations.appIconDesign),
           ],
         ),
         generateSection(
@@ -216,61 +166,6 @@ class _AboutViewState extends ConsumerState<AboutView> {
       rowSeparators: false,
       title: '${appLocalizations.about} $appName',
       body: body,
-    );
-  }
-}
-
-/// One contributor: the portrait and the name beside it. The role is shared
-/// by the heading above the pair, so it is not repeated here.
-class _ContributorChip extends StatelessWidget {
-  final Contributor contributor;
-
-  const _ContributorChip({required this.contributor});
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      // The list puts this much between a row's leading and its title.
-      spacing: 16,
-      children: [
-        CircleAvatar(
-          radius: 18,
-          foregroundImage: AssetImage(contributor.avatar),
-          // Under the portrait while it loads, and left in its place if the
-          // asset cannot be read.
-          child: Text(contributor.name[0]),
-        ),
-        Expanded(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                contributor.name,
-                style: context.listTitleStyle,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-/// A hairline between the two contributors, at the weight the list draws its
-/// own row separators with.
-class _ContributorDivider extends StatelessWidget {
-  const _ContributorDivider();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 0.5,
-      height: 40,
-      margin: const EdgeInsets.symmetric(horizontal: 12),
-      color: context.colorScheme.outlineVariant,
     );
   }
 }
