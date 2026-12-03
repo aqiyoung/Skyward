@@ -5,3 +5,4 @@ export 'glyph.dart';
 export 'glyph_icon.dart';
 export 'glyph_painter.dart';
 export 'icon_well.dart';
+export 'material_menu_icon.dart';

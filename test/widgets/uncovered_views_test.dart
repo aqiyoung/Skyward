@@ -19,7 +19,6 @@ import 'package:skyward/views/config/scripts.dart';
 import 'package:skyward/views/profiles/extend/standard.dart';
 import 'package:skyward/views/proxies/proxies.dart';
 import 'package:skyward/views/tools.dart';
-import 'package:skyward/views/update_sheet.dart';
 import 'package:skyward/widgets/widgets.dart';
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
@@ -275,18 +274,6 @@ void main() {
       }
     }
     expect(tester.takeException(), null);
-
-    // The two icon designers sit side by side, split by a hairline: each name
-    // belongs to the portrait on its left, and each carries the role under it.
-    final june2 = tester.getRect(find.text('June2'));
-    final arue = tester.getRect(find.text('Arue'));
-    expect(june2.top, closeTo(arue.top, 0.5));
-    final portraits = find.byType(CircleAvatar);
-    expect(portraits, findsNWidgets(2));
-    expect(tester.getRect(portraits.at(0)).right, lessThan(june2.left));
-    expect(june2.right, lessThan(tester.getRect(portraits.at(1)).left));
-    expect(tester.getRect(portraits.at(1)).right, lessThan(arue.left));
-    expect(find.text(AppLocalizations.current.appIconDesign), findsNWidgets(2));
   });
 
   // The update check lives on the row that names the build, not on a page of

@@ -24,6 +24,20 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 /// short table of contents, not a dump of the whole config.
 const int _maxProxyHits = 8;
 
+MenuTone _toneOf(PageLabel label) => switch (label) {
+  PageLabel.dashboard => MenuTone.dashboard,
+  PageLabel.proxies => MenuTone.proxies,
+  PageLabel.profiles => MenuTone.config,
+  PageLabel.tools => MenuTone.settings,
+  PageLabel.logs => MenuTone.logs,
+  PageLabel.requests => MenuTone.requests,
+  PageLabel.resources => MenuTone.resources,
+  PageLabel.connections => MenuTone.connections,
+  PageLabel.dns => MenuTone.dns,
+  PageLabel.mine => MenuTone.mine,
+  PageLabel.search => MenuTone.search,
+};
+
 class GlobalSearchView extends ConsumerStatefulWidget {
   const GlobalSearchView({super.key});
 
@@ -56,7 +70,7 @@ class _GlobalSearchViewState extends ConsumerState<GlobalSearchView> {
             _keywordsOf(item.label),
           ],
           (context) => ListItem(
-            leading: IconWell(item.glyph),
+            leading: MaterialMenuWell(_toneOf(item.label)),
             title: Text(item.label.label),
             subtitle: Text(appLocalizations.pagesLabel),
             arrow: true,
@@ -83,7 +97,7 @@ class _GlobalSearchViewState extends ConsumerState<GlobalSearchView> {
               _keywordsOf(item.label),
             ],
             (context) => ListItem.open(
-              leading: IconWell(item.glyph),
+              leading: MaterialMenuWell(_toneOf(item.label)),
               title: Text(item.label.label),
               subtitle: Text(appLocalizations.toolEntries),
               widget: item.builder(context),
@@ -97,7 +111,7 @@ class _GlobalSearchViewState extends ConsumerState<GlobalSearchView> {
         _Hit(
           [...entry.fieldsOf(appLocalizations), appLocalizations.settings],
           (context) => ListItem.open(
-            leading: const IconWell(AppGlyphs.settings),
+            leading: const MaterialMenuWell(MenuTone.settings),
             title: Text(entry.title(appLocalizations)),
             subtitle: Text(entry.page(appLocalizations)),
             widget: entry.view(context),
@@ -127,7 +141,7 @@ class _GlobalSearchViewState extends ConsumerState<GlobalSearchView> {
           if (!_query.matches([proxy.name, proxy.type, group.name])) continue;
           matched.add(
             ListItem(
-              leading: const IconWell(AppGlyphs.proxies),
+              leading: const MaterialMenuWell(MenuTone.node),
               title: Text(proxy.name),
               subtitle: Text(group.name),
               arrow: true,

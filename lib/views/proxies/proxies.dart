@@ -47,7 +47,7 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
     final appLocalizations = context.appLocalizations;
     return [
       _optionsMenuItem(
-        glyph: AppGlyphs.appsList,
+        icon: const MaterialMenuIcon(MenuTone.style),
         label: appLocalizations.style,
         section: const CommonPopupMenuSection(),
         options: ProxiesType.values,
@@ -57,7 +57,7 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
             _updateStyle((state) => state.copyWith(type: type)),
       ),
       _optionsMenuItem(
-        glyph: AppGlyphs.sort,
+        icon: const MaterialMenuIcon(MenuTone.sort),
         label: appLocalizations.sort,
         options: ProxiesSortType.values,
         value: style.sortType,
@@ -70,7 +70,7 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
             _updateStyle((state) => state.copyWith(sortType: type)),
       ),
       _optionsMenuItem(
-        glyph: AppGlyphs.dashboard,
+        icon: const MaterialMenuIcon(MenuTone.layout),
         label: appLocalizations.layout,
         options: ProxiesLayout.values,
         value: style.layout,
@@ -83,7 +83,7 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
             _updateStyle((state) => state.copyWith(layout: layout)),
       ),
       _optionsMenuItem(
-        glyph: AppGlyphs.textSize,
+        icon: const MaterialMenuIcon(MenuTone.size),
         label: appLocalizations.size,
         options: ProxyCardType.values,
         value: style.cardType,
@@ -93,7 +93,7 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
       ),
       if (style.type == ProxiesType.list)
         _optionsMenuItem(
-          glyph: AppGlyphs.iconTile,
+          icon: const MaterialMenuIcon(MenuTone.iconStyle),
           label: appLocalizations.iconStyle,
           options: ProxiesIconStyle.values,
           value: style.iconStyle,
@@ -106,7 +106,7 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
               _updateStyle((state) => state.copyWith(iconStyle: iconStyle)),
         ),
       CommonPopupMenuItem(
-        glyph: AppGlyphs.eyeOff,
+        icon: const MaterialMenuIcon(MenuTone.hideTimeout),
         label: appLocalizations.hideTimeoutProxies,
         checked: style.hideTimeoutProxies,
         section: const CommonPopupMenuSection(),
@@ -117,7 +117,7 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
       ),
       if (ref.watch(canScriptGroupsProvider))
         CommonPopupMenuItem(
-          glyph: AppGlyphs.layers,
+          icon: const MaterialMenuIcon(MenuTone.group),
           label: appLocalizations.rcxAddGroup,
           section: const CommonPopupMenuSection(),
           onPressed: () => unawaited(showNewStrategyGroup(context)),
@@ -312,7 +312,7 @@ class _QueryChip extends StatelessWidget {
 }
 
 CommonPopupMenuItem _optionsMenuItem<T>({
-  required Glyph glyph,
+  required Widget icon,
   required String label,
   required List<T> options,
   required T value,
@@ -321,7 +321,7 @@ CommonPopupMenuItem _optionsMenuItem<T>({
   CommonPopupMenuSection? section,
 }) {
   return CommonPopupMenuItem(
-    glyph: glyph,
+    icon: icon,
     label: label,
     section: section,
     subItems: [

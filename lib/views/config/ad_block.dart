@@ -102,22 +102,54 @@ class AdBlockView extends ConsumerWidget {
           ),
           generateSection(
             items: [
-              ListItem(
+              ListItem.open(
                 title: Text(appLocalizations.rules),
-                subtitle: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    for (final raw in adBlockRules)
-                      Text(
-                        raw,
-                        style: AppTextStyle.footnote
-                            .of(context)
-                            .toJetBrainsMono
-                            .copyWith(color: context.colorScheme.tertiary),
-                      ),
-                  ],
+                subtitle: Text(
+                  appLocalizations.rulesCount(
+                    adBlockRules.length,
+                    '${adBlockRules.length}',
+                  ),
                 ),
+                widget: const AdBlockRulesView(),
               ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The rules behind the switch, on their own page so the ad-block settings
+/// stay a settings screen rather than turning into a wall of raw rules.
+class AdBlockRulesView extends StatelessWidget {
+  const AdBlockRulesView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final appLocalizations = context.appLocalizations;
+    return CommonScaffold(
+      title: appLocalizations.rules,
+      titleDetail: '${adBlockRules.length}',
+      body: ListView(
+        padding: const EdgeInsets.symmetric(horizontal: 16).copyWith(
+          top: context.cardTopPadding,
+          bottom: 16 + context.bottomInset,
+        ),
+        children: [
+          generateSection(
+            leadingGap: false,
+            items: [
+              for (final raw in adBlockRules)
+                ListItem(
+                  title: Text(
+                    raw,
+                    style: AppTextStyle.footnote
+                        .of(context)
+                        .toJetBrainsMono
+                        .copyWith(color: context.colorScheme.tertiary),
+                  ),
+                ),
             ],
           ),
         ],

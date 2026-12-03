@@ -359,9 +359,8 @@ class CommonPopupRoute<T> extends PopupRoute<T> {
               surface: _surface,
               sourceColor: sourceColor,
               sourceImage: sourceImage,
-              surfaceColor: SurfaceLevel.floatingOf(
-                colorScheme,
-              ).colorOf(colorScheme),
+              surfaceColor: SurfaceLevel.floatingOf(colorScheme)
+                  .colorOf(colorScheme),
               shadows: menuShadows(colorScheme),
               glass: glass
                   ? (
@@ -1539,6 +1538,7 @@ class CommonPopupMenuItem {
     required this.label,
     this.subtitle,
     this.glyph,
+    this.icon,
     this.onPressed,
     this.danger = false,
     this.checked,
@@ -1550,6 +1550,10 @@ class CommonPopupMenuItem {
   final String label;
   final String? subtitle;
   final Glyph? glyph;
+
+  /// A coloured mark used instead of [glyph] where a menu carries a Material
+  /// symbol, laid out in the same leading slot.
+  final Widget? icon;
   final VoidCallback? onPressed;
   final bool danger;
   final bool? checked;
@@ -1735,9 +1739,8 @@ class _CommonPopupMenuState extends State<CommonPopupMenu>
     // Whole rows above, not centring, keep the half row a label cut at the foot.
     final visible = _maxVisibleItems;
     final alignment = (visible ~/ 2) / (visible - 0.5);
-    Scrollable.maybeOf(
-      row,
-    )?.position.ensureVisible(row.findRenderObject()!, alignment: alignment);
+    Scrollable.maybeOf(row)?.position
+        .ensureVisible(row.findRenderObject()!, alignment: alignment);
   }
 
   double _rowExtentOf(BuildContext context) =>
@@ -1773,7 +1776,7 @@ class _CommonPopupMenuState extends State<CommonPopupMenu>
       final checked = item.checked == true;
       final row =
           (checked ? _itemArrowPadding : _itemPadding).horizontal +
-          (item.glyph != null ? _itemIconSize + 12 : 0) +
+          (item.glyph != null || item.icon != null ? _itemIconSize + 12 : 0) +
           label +
           (checked ? 8 + _submenuArrowSize : 0);
       width = math.max(width, row);
@@ -2115,7 +2118,10 @@ class _CommonPopupMenuState extends State<CommonPopupMenu>
           padding: arrow != null ? _itemArrowPadding : _itemPadding,
           child: Row(
             children: [
-              if (item.glyph case final glyph?) ...[
+              if (item.icon case final icon?) ...[
+                icon,
+                const SizedBox(width: 12),
+              ] else if (item.glyph case final glyph?) ...[
                 GlyphIcon(glyph, size: _itemIconSize, color: foregroundColor),
                 const SizedBox(width: 12),
               ],
