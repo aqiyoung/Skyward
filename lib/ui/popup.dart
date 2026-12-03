@@ -2081,12 +2081,16 @@ class _CommonPopupMenuState extends State<CommonPopupMenu>
     // alert's destructive button does rather than the form error's.
     final color = item.danger ? colorScheme.destructive : colorScheme.onSurface;
     final foregroundColor = enabled ? color : color.opacity30;
+    final glyphColor = item.danger
+        ? colorScheme.destructive
+        : colorScheme.primary;
+    final glyphForegroundColor = enabled ? glyphColor : glyphColor.opacity30;
     Widget? arrow;
     if (item.subItems.isNotEmpty) {
       arrow = GlyphIcon(
         AppGlyphs.chevronForward,
         size: _submenuArrowSize,
-        color: foregroundColor,
+        color: glyphForegroundColor,
       );
       if (arrowTurns != null) {
         arrow = RotationTransition(turns: arrowTurns, child: arrow);
@@ -2095,7 +2099,7 @@ class _CommonPopupMenuState extends State<CommonPopupMenu>
       arrow = GlyphIcon(
         AppGlyphs.check,
         size: _submenuArrowSize,
-        color: foregroundColor,
+        color: glyphForegroundColor,
       );
     }
     // A press is the menu's to follow across the rows, so the row's own ink
@@ -2116,7 +2120,11 @@ class _CommonPopupMenuState extends State<CommonPopupMenu>
           child: Row(
             children: [
               if (item.glyph case final glyph?) ...[
-                GlyphIcon(glyph, size: _itemIconSize, color: foregroundColor),
+                GlyphIcon(
+                  glyph,
+                  size: _itemIconSize,
+                  color: glyphForegroundColor,
+                ),
                 const SizedBox(width: 12),
               ],
               Expanded(

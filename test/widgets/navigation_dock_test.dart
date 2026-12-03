@@ -758,46 +758,87 @@ void main() {
     },
   );
 
-  testWidgets(
-    'without glass a tab switch never tints a neighbour',
-    (tester) async {
-      // Glass off draws one copy of each destination (LensPart.both). The
-      // lens used to tint, clip and magnify whichever neighbour its edges
-      // swept past on the way to the new tab, so both sides flashed once.
-      // The selected accent is now a steady property of the item itself.
-      final container = await _pumpHome(tester);
-      final bar = find.byType(FloatingNavigationBar);
-      final glyphs = find.descendant(
-        of: bar,
-        matching: find.byType(GlyphIcon),
-      );
-      expect(glyphs, findsNWidgets(3));
-      Color colorAt(int index) =>
-          tester.widget<GlyphIcon>(glyphs.at(index)).color!;
+  testWidgets('without glass a tab switch never tints a neighbour', (
+    tester,
+  ) async {
+    // The glass-off lens animation crosses adjacent destinations.
+    final container = await _pumpHome(tester);
+    final bar = find.byType(FloatingNavigationBar);
+    final glyphs = find.descendant(of: bar, matching: find.byType(GlyphIcon));
+    expect(glyphs, findsNWidgets(3));
+    Color colorAt(int index) =>
+        tester.widget<GlyphIcon>(glyphs.at(index)).color!;
 
-      final idle = colorAt(1);
-      expect(colorAt(2), idle, reason: 'unselected destinations share a colour');
+    final idle = colorAt(1);
+    expect(colorAt(2), idle, reason: 'unselected destinations share a colour');
+    expect(
+      colorAt(0),
+      isNot(idle),
+      reason: 'the selected destination wears the accent outright',
+    );
+
+    container.read(currentPageLabelProvider.notifier).toPage(PageLabel.tools);
+    for (var frame = 0; frame < 40; frame++) {
+      await tester.pump(const Duration(milliseconds: 16));
       expect(
-        colorAt(0),
-        isNot(idle),
-        reason: 'the selected destination wears the accent outright',
+        colorAt(1),
+        idle,
+        reason: 'neighbour was tinted on frame $frame of the switch',
       );
+    }
+    await tester.pumpAndSettle();
 
-      container
-          .read(currentPageLabelProvider.notifier)
-          .toPage(PageLabel.tools);
-      for (var frame = 0; frame < 40; frame++) {
-        await tester.pump(const Duration(milliseconds: 16));
-        expect(
-          colorAt(1),
-          idle,
-          reason: 'neighbour was tinted on frame $frame of the switch',
-        );
-      }
+    expect(colorAt(2), isNot(idle), reason: 'tools is now selected');
+    expect(colorAt(0), idle, reason: 'dashboard is no longer selected');
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    'the capsule keeps inactive glyphs neutral and accents the active one',
+    (tester) async {
+      await tester.pumpWidget(
+        TestApp(
+          child: Scaffold(
+            body: Align(
+              alignment: Alignment.bottomCenter,
+              child: CapsuleNavigationDock(
+                destinations: const [
+                  NavigationDockDestination(
+                    glyph: AppGlyphs.dashboard,
+                    label: 'Home',
+                  ),
+                  NavigationDockDestination(
+                    glyph: AppGlyphs.profiles,
+                    label: 'Profiles',
+                  ),
+                  NavigationDockDestination(
+                    glyph: AppGlyphs.moreHorizontal,
+                    label: 'Tools',
+                  ),
+                ],
+                selectedIndex: 1,
+                onSelected: (_) {},
+              ),
+            ),
+          ),
+        ),
+      );
       await tester.pumpAndSettle();
 
-      expect(colorAt(2), isNot(idle), reason: 'tools is now selected');
-      expect(colorAt(0), idle, reason: 'dashboard is no longer selected');
+      final colorScheme = Theme.of(
+        tester.element(find.byType(CapsuleNavigationDock)),
+      ).colorScheme;
+      final colors = find
+          .descendant(
+            of: find.byType(CapsuleNavigationDock),
+            matching: find.byType(GlyphIcon),
+          )
+          .evaluate()
+          .map((element) => IconTheme.of(element).color)
+          .toList();
+
+      expect(colors, contains(colorScheme.primary));
+      expect(colors, contains(colorScheme.onSurfaceVariant));
       expect(tester.takeException(), isNull);
     },
   );

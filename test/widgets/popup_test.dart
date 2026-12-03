@@ -426,6 +426,41 @@ void main() {
     expect(find.byGlyph(AppGlyphs.check), findsOneWidget);
   });
 
+  testWidgets('menu glyphs use the app accent while danger stays semantic', (
+    tester,
+  ) async {
+    final open = await pumpMenu(tester, [
+      CommonPopupMenuItem(
+        label: 'Sort',
+        glyph: AppGlyphs.sort,
+        onPressed: () {},
+      ),
+      CommonPopupMenuItem(
+        label: 'Layout',
+        glyph: AppGlyphs.dashboard,
+        onPressed: () {},
+      ),
+      CommonPopupMenuItem(
+        label: 'Hide',
+        glyph: AppGlyphs.eyeOff,
+        danger: true,
+        onPressed: () {},
+      ),
+    ]);
+    open();
+    await tester.pumpAndSettle();
+
+    final colorScheme = Theme.of(
+      tester.element(find.byType(CommonPopupMenu)),
+    ).colorScheme;
+    Color glyphColor(Glyph glyph) =>
+        tester.widget<GlyphIcon>(find.byGlyph(glyph)).color!;
+
+    expect(glyphColor(AppGlyphs.sort), colorScheme.primary);
+    expect(glyphColor(AppGlyphs.dashboard), colorScheme.primary);
+    expect(glyphColor(AppGlyphs.eyeOff), colorScheme.destructive);
+  });
+
   testWidgets('a subtitle stands under its label, capped menu or not', (
     tester,
   ) async {

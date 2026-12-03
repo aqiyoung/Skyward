@@ -387,7 +387,7 @@ class _Destination extends StatelessWidget {
                 IconTheme(
                   data: IconThemeData(
                     color: selected
-                        ? colorScheme.onSurface
+                        ? colorScheme.primary
                         : colorScheme.onSurfaceVariant,
                     size: _iconSize * s,
                   ),
