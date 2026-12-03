@@ -370,6 +370,7 @@ void main() {
       mobile.map((item) => item.label),
       containsAll([PageLabel.dashboard, PageLabel.profiles, PageLabel.mine]),
     );
+    expect(mobile.map((item) => item.label), isNot(contains(PageLabel.search)));
     expect(
       mobile.map((item) => item.label),
       isNot(contains(PageLabel.connections)),
