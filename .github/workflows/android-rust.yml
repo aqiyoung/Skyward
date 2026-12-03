@@ -20,11 +20,11 @@ on:
         required: false
         default: '3ec7a09e1721a4965265ef1a06f0db34293f56a7'
       version:
-        description: 'Version shown in the app (test/artifact channels append -test.<run>)'
+        description: 'App version; test/artifact channels append -test.<run>, release uses the value as-is'
         required: false
         default: '1.0.0.99-rust'
       channel:
-        description: 'release = release + subscription channel; test = Bot private chat; artifact = Actions artifact only'
+        description: 'release = formal Release key + subscription; test = fixed test key + Bot private chat; artifact = fixed test key + Actions artifact only'
         required: false
         type: choice
         options:
@@ -87,7 +87,7 @@ jobs:
           RAW_VERSION: ${{ inputs.version }}
         run: |
           set -euo pipefail
-          if [ "$CHANNEL" = "test" ]; then
+          if [ "$CHANNEL" = "test" ] || [ "$CHANNEL" = "artifact" ]; then
             base="${RAW_VERSION:-1.0.0.99-rust}"
             base="${base%-rust}"
             resolved="${base}-test.${{ github.run_number }}"
@@ -171,7 +171,7 @@ jobs:
           echo "Rust core: $actual_ref" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Install formal Release keystore
-        if: inputs.channel != 'test'
+        if: inputs.channel == 'release'
         env:
           KEYSTORE_B64: ${{ secrets.KEYSTORE }}
           STORE_PW: ${{ secrets.STORE_PASSWORD }}
@@ -198,10 +198,10 @@ jobs:
             echo "keyAlias=$alias"
             echo "keyPassword=$pw"
           } >> android/local.properties
-          echo "installed formal Release keystore for artifact/release build"
+          echo "installed formal Release keystore for release build"
 
       - name: Install fixed test keystore (stable signature)
-        if: inputs.channel == 'test'
+        if: inputs.channel != 'release'
         env:
           KEYSTORE_B64: ${{ secrets.KEYSTORE_RUST_TEST }}
           STORE_PASS: ${{ secrets.KEYSTORE_RUST_PASS }}
@@ -249,10 +249,10 @@ jobs:
           CHANNEL: ${{ inputs.channel }}
         run: |
           set -euo pipefail
-          if [ "$CHANNEL" = "test" ]; then
-            EXPECTED_CERT=618247c29a1519d757287f7f3c10fb288afa2d369bfe36bc3b4d4d6b2ec6820a
-          else
+          if [ "$CHANNEL" = "release" ]; then
             EXPECTED_CERT=65379ed725abfd2330bc2134aaa276ba59a50d5e606f443818003f362c593570
+          else
+            EXPECTED_CERT=618247c29a1519d757287f7f3c10fb288afa2d369bfe36bc3b4d4d6b2ec6820a
           fi
           APK=$(find build/app/outputs dist -name '*.apk' 2>/dev/null | head -1)
           echo "APK=$APK"
