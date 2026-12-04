@@ -77,21 +77,21 @@ enum MenuTone {
 extension MenuToneStyle on MenuTone {
   String get asset => switch (this) {
     MenuTone.dashboard => 'dashboard',
-    MenuTone.proxies => 'globe',
-    MenuTone.config => 'description',
+    MenuTone.proxies => 'route',
+    MenuTone.config => 'tune',
     MenuTone.search => 'search',
     MenuTone.mine => 'person',
-    MenuTone.requests => 'schedule',
-    MenuTone.connections => 'monitoring',
+    MenuTone.requests => 'history',
+    MenuTone.connections => 'hub',
     MenuTone.dns => 'dns',
     MenuTone.resources => 'resources',
-    MenuTone.logs => 'logs',
+    MenuTone.logs => 'list_alt',
     MenuTone.settings => 'settings',
     MenuTone.node => 'public',
     MenuTone.style => 'palette',
     MenuTone.sort => 'sort',
     MenuTone.layout => 'grid_view',
-    MenuTone.size => 'text_fields',
+    MenuTone.size => 'format_size',
     MenuTone.iconStyle => 'image',
     MenuTone.hideTimeout => 'visibility_off',
     MenuTone.group => 'layers',
@@ -143,8 +143,8 @@ class MaterialMenuWell extends StatelessWidget {
   const MaterialMenuWell(
     this.tone, {
     super.key,
-    this.side = 40,
-    this.size = 22,
+    this.side = 44,
+    this.size = 26,
   });
 
   final MenuTone tone;
