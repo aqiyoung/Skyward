@@ -432,6 +432,14 @@ String _formatBackupTime(DateTime time) =>
     '${time.hour.toString().padLeft(2, '0')}:'
     '${time.minute.toString().padLeft(2, '0')}';
 
+/// Compact stamp for the overview figure, which only has a third of the card
+/// width. The full timestamp is kept in the history rows.
+String _formatOverviewTime(DateTime time) =>
+    '${time.month.toString().padLeft(2, '0')}-'
+    '${time.day.toString().padLeft(2, '0')} '
+    '${time.hour.toString().padLeft(2, '0')}:'
+    '${time.minute.toString().padLeft(2, '0')}';
+
 class _OverviewCard extends StatelessWidget {
   const _OverviewCard({required this.history});
 
@@ -449,65 +457,76 @@ class _OverviewCard extends StatelessWidget {
         color: SurfaceLevel.card.colorOf(colorScheme),
         shape: AppShape.xl,
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              const IconWell(AppGlyphs.resources),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      l.dataBackupCenter,
-                      style: AppTextStyle.headline.of(context),
-                    ),
-                    Text(
-                      l.manageYourData,
-                      style: AppTextStyle.caption1
-                          .of(context)
-                          .copyWith(color: colorScheme.onSurfaceVariant),
-                    ),
-                  ],
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: ShapeDecoration(
+          color: SurfaceLevel.block.colorOf(colorScheme),
+          shape: AppShape.lg,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                const IconWell(AppGlyphs.resources),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l.dataBackupCenter,
+                        style: AppTextStyle.headline.of(context),
+                      ),
+                      Text(
+                        l.manageYourData,
+                        style: AppTextStyle.caption1
+                            .of(context)
+                            .copyWith(color: colorScheme.onSurfaceVariant),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                decoration: ShapeDecoration(
-                  color: const Color(0xFF16A34A).withValues(alpha: 0.12),
-                  shape: AppShape.full,
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  decoration: ShapeDecoration(
+                    color: const Color(0xFF16A34A).withValues(alpha: 0.12),
+                    shape: AppShape.full,
+                  ),
+                  child: Text(
+                    l.localStorage,
+                    style: AppTextStyle.caption2
+                        .of(context)
+                        .copyWith(color: const Color(0xFF16A34A)),
+                  ),
                 ),
-                child: Text(
-                  l.localStorage,
-                  style: AppTextStyle.caption2
-                      .of(context)
-                      .copyWith(color: const Color(0xFF16A34A)),
+              ],
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 16),
+              child: Divider(height: 1, color: colorScheme.outlineVariant),
+            ),
+            Row(
+              children: [
+                _Stat(
+                  value: '${history.length}',
+                  label: l.backupCount,
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          Row(
-            children: [
-              _Stat(
-                value: '${history.length}',
-                label: l.backupCount,
-              ),
-              _Stat(
-                value: latest == null
-                    ? '--'
-                    : _formatBackupTime(latest.createdAt),
-                label: l.recentBackup,
-              ),
-              _Stat(
-                value: total == 0 ? '--' : total.traffic.show,
-                label: l.backupSize,
-              ),
-            ],
-          ),
-        ],
+                _Stat(
+                  value: latest == null
+                      ? '--'
+                      : _formatOverviewTime(latest.createdAt),
+                  label: l.recentBackup,
+                ),
+                _Stat(
+                  value: total == 0 ? '--' : total.traffic.show,
+                  label: l.backupSize,
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -521,26 +540,31 @@ class _Stat extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Scale the figure down rather than letting it wrap: a long size or
+    // timestamp used to break into two lines and lose its visual boundary.
     return Expanded(
-      child: Container(
-        margin: const EdgeInsets.only(right: 8),
-        padding: const EdgeInsets.symmetric(vertical: 12),
-        decoration: ShapeDecoration(
-          color: SurfaceLevel.page.colorOf(context.colorScheme),
-          shape: AppShape.md,
-        ),
-        child: Column(
-          children: [
-            Text(value, style: AppTextStyle.title1.of(context)),
-            const SizedBox(height: 3),
-            Text(
-              label,
-              style: AppTextStyle.caption2
-                  .of(context)
-                  .copyWith(color: context.colorScheme.onSurfaceVariant),
+      child: Column(
+        children: [
+          SizedBox(
+            width: double.infinity,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                value,
+                maxLines: 1,
+                style: AppTextStyle.title2.of(context),
+              ),
             ),
-          ],
-        ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            label,
+            textAlign: TextAlign.center,
+            style: AppTextStyle.caption1
+                .of(context)
+                .copyWith(color: context.colorScheme.onSurfaceVariant),
+          ),
+        ],
       ),
     );
   }
@@ -814,6 +838,8 @@ class _RecordTile extends StatelessWidget {
                     Expanded(
                       child: Text(
                         record.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: AppTextStyle.body.of(context),
                       ),
                     ),
@@ -849,6 +875,8 @@ class _RecordTile extends StatelessWidget {
                         Expanded(
                           child: Text(
                             value,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
                             style: AppTextStyle.caption1.of(context),
                           ),
                         ),
