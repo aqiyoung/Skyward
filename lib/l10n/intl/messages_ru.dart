@@ -598,11 +598,18 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "backupName": MessageLookupByLibrary.simpleMessage("Imya kopii"),
     "backupRecords": MessageLookupByLibrary.simpleMessage("Zapisi kopiy"),
+    "backupScopeAll": MessageLookupByLibrary.simpleMessage("Vse dannyye"),
+    "backupScopeAllDesc": MessageLookupByLibrary.simpleMessage(
+      "Eta versiya vsegda kopiruet nastroiki, profili, podpiski, pravila i bazu dannykh.",
+    ),
     "backupScopeConfig": MessageLookupByLibrary.simpleMessage(
       "Nastroyki prilozheniya",
     ),
     "backupScopeConfigDesc": MessageLookupByLibrary.simpleMessage(
       "Predpochteniya i parametry konfiguratsii",
+    ),
+    "backupScopeCurrent": MessageLookupByLibrary.simpleMessage(
+      "Oblast' kopirovaniya",
     ),
     "backupScopeDatabase": MessageLookupByLibrary.simpleMessage(
       "Osnovnaya baza dannykh",
@@ -1099,6 +1106,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "download": MessageLookupByLibrary.simpleMessage("Загрузка"),
     "downloadBandwidth": MessageLookupByLibrary.simpleMessage(
       "Скорость загрузки",
+    ),
+    "downloadRestore": MessageLookupByLibrary.simpleMessage(
+      "Skachat' i vosstanovit'",
     ),
     "duration": MessageLookupByLibrary.simpleMessage("Длительность"),
     "durationDays": m28,
@@ -2566,6 +2576,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "restoreBackupDesc": MessageLookupByLibrary.simpleMessage(
       "Importirovat' vse dannykh iz lokal'nogo fayla",
     ),
+    "restoreConfirmDesc": MessageLookupByLibrary.simpleMessage(
+      "Vosstanovleniye perezapyshtekushchiye dannyye i ne mozhet byt' otmeneno. Snabdiye backupom.",
+    ),
+    "restoreConfirmTitle": MessageLookupByLibrary.simpleMessage(
+      "Podtverdit' vosstanovleniye",
+    ),
     "restoreFullDesc": MessageLookupByLibrary.simpleMessage(
       "Importirovat polnye dannye iz lokalnogo fayla",
     ),
@@ -3157,8 +3173,21 @@ class MessageLookup extends MessageLookupByLibrary {
     "webdavBoundDesc": MessageLookupByLibrary.simpleMessage(
       "Posle podklyucheniya zagruzhayte kopii i vosstanavlivayte iz udalennykh failov.",
     ),
+    "webdavBoundDescShort": MessageLookupByLibrary.simpleMessage(
+      "Svyazan. Zagruzhayte i skachivayte kopii v ruchnom rezhime.",
+    ),
+    "webdavConnectFailed": MessageLookupByLibrary.simpleMessage(
+      "Oshibka podklyucheniya",
+    ),
+    "webdavConnectFailedDesc": MessageLookupByLibrary.simpleMessage(
+      "Ne udayotsya podklyuchitsya k serveru. Prover'te adres i set', zatem povtorite.",
+    ),
     "webdavDesc": MessageLookupByLibrary.simpleMessage(
       "Khranit rezervnye kopii na svoem servere WebDAV, vruchnuyu zagruzhat i skachivat",
+    ),
+    "webdavNotBound": MessageLookupByLibrary.simpleMessage("Ne svyazan"),
+    "webdavNotBoundDesc": MessageLookupByLibrary.simpleMessage(
+      "Podlyuchite sobstvennyy WebDAV-server dlya zagruzki kopiy, prosmotra udalennykh faylov i vosstanovleniya.",
     ),
     "webrtcGuard": MessageLookupByLibrary.simpleMessage("WebRTC"),
     "webrtcGuardBlock": MessageLookupByLibrary.simpleMessage("Блокировать"),

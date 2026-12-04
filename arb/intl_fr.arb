@@ -2358,5 +2358,16 @@
   "deleteBackupConfirm": "Supprimer cet historique ? Le fichier local ne sera pas supprimé.",
   "exportOrUpload": "Exporter / téléverser",
   "recordOnlyMetadata": "Cet historique ne contient que des métadonnées ; restaurez depuis le fichier d'origine.",
-  "restoreSettings": "Paramètres de restauration"
+  "restoreSettings": "Paramètres de restauration",
+  "webdavNotBound": "Non lié",
+  "webdavNotBoundDesc": "Liez votre propre serveur WebDAV pour téléverser des sauvegardes, parcourir les fichiers distants et restaurer.",
+  "webdavConnectFailed": "Échec de connexion",
+  "webdavConnectFailedDesc": "Serveur inaccessible. Vérifiez l'adresse et le réseau, puis réessayez.",
+  "webdavBoundDescShort": "Lié. Téléversez et téléchargez des sauvegardes manuellement.",
+  "downloadRestore": "Télécharger et restaurer",
+  "backupScopeCurrent": "Portée de la sauvegarde",
+  "backupScopeAll": "Toutes les données",
+  "backupScopeAllDesc": "Cette version sauvegarde toujours les réglages, profils, abonnements, règles et la base de données.",
+  "restoreConfirmTitle": "Confirmer la restauration",
+  "restoreConfirmDesc": "La restauration écrase les données actuelles et ne peut pas être annulée. Assurez-vous d'avoir une sauvegarde."
 }

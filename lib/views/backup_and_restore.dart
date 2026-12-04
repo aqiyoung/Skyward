@@ -169,6 +169,19 @@ class _BackupAndRestoreState extends ConsumerState<BackupAndRestore> {
     );
   }
 
+  /// Restoring overwrites live data. Ask once, in plain language, before the
+  /// strategy sheet and the file picker appear.
+  Future<bool> _confirmRestore() async {
+    final l = context.appLocalizations;
+    final ok = await dialogs.showMessage(
+      title: l.restoreConfirmTitle,
+      message: TextSpan(text: l.restoreConfirmDesc),
+      confirmText: l.restore,
+      destructive: true,
+    );
+    return ok == true;
+  }
+
   Future<void> _backupOnWebDAV() async {
     final l = context.appLocalizations;
     final client = _davConnection.client;
@@ -186,6 +199,7 @@ class _BackupAndRestoreState extends ConsumerState<BackupAndRestore> {
   Future<void> _restoreOnWebDAV() async {
     final client = _davConnection.client;
     if (client == null) return;
+    if (!await _confirmRestore() || !mounted) return;
     final option = await _pickRestoreOption();
     if (option == null || !mounted) return;
     await _restore(option, (downloadPath) async {
@@ -210,6 +224,7 @@ class _BackupAndRestoreState extends ConsumerState<BackupAndRestore> {
   }
 
   Future<void> _restoreOnLocal() async {
+    if (!await _confirmRestore() || !mounted) return;
     final option = await _pickRestoreOption();
     if (option == null || !mounted) return;
     final file = await picker.pickerFile();
@@ -297,6 +312,7 @@ class _BackupAndRestoreState extends ConsumerState<BackupAndRestore> {
       await _restoreOnLocal();
       return;
     }
+    if (!await _confirmRestore() || !mounted) return;
     final option = await _pickRestoreOption();
     if (option == null || !mounted) return;
     await _restore(option, (_) async => record.path!);
@@ -370,7 +386,7 @@ class _BackupAndRestoreState extends ConsumerState<BackupAndRestore> {
             const SizedBox(height: 16),
             _WebDavCard(
               dav: dav,
-              connected: _davConnection.value == true,
+              connectivity: _davConnection.value,
               onBind: () => _showAddWebDAV(dav),
               onTest: _updateDAVClient,
               onUpload: () => _showCreateBackup(webdav: true),
@@ -416,6 +432,20 @@ class _BackupAndRestoreState extends ConsumerState<BackupAndRestore> {
                       .update(
                         (state) => state.copyWith(restoreStrategy: value),
                       ),
+                ),
+                // The archive task always collects every category; there is
+                // no partial-scope setting in this version. Show the fixed
+                // scope as a read-only row rather than a fake switch.
+                ListItem(
+                  leading: const IconWell(AppGlyphs.resources),
+                  title: Text(l.backupScopeCurrent),
+                  subtitle: Text(l.backupScopeAllDesc),
+                  trailing: Text(
+                    l.backupScopeAll,
+                    style: AppTextStyle.caption1
+                        .of(context)
+                        .copyWith(color: context.colorScheme.onSurfaceVariant),
+                  ),
                 ),
               ],
             ),
@@ -570,10 +600,13 @@ class _Stat extends StatelessWidget {
   }
 }
 
+/// WebDAV has four real states: not bound, probing, connected and failed.
+/// The old page collapsed "failed" into "not bound", so a broken server
+/// looked the same as never having configured one.
 class _WebDavCard extends StatelessWidget {
   const _WebDavCard({
     required this.dav,
-    required this.connected,
+    required this.connectivity,
     required this.onBind,
     required this.onTest,
     required this.onUpload,
@@ -582,7 +615,7 @@ class _WebDavCard extends StatelessWidget {
   });
 
   final DAVProps? dav;
-  final bool connected;
+  final bool? connectivity;
   final VoidCallback onBind;
   final VoidCallback onTest;
   final VoidCallback onUpload;
@@ -592,11 +625,23 @@ class _WebDavCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.appLocalizations;
+    final colorScheme = context.colorScheme;
     final bound = dav != null;
+    final probing = bound && connectivity == null;
+    final ok = bound && connectivity == true;
+    final failed = bound && connectivity == false;
+
+    final (String label, Color color) = switch ((bound, connectivity)) {
+      (false, _) => (l.webdavNotBound, colorScheme.onSurfaceVariant),
+      (true, null) => (l.connecting, colorScheme.onSurfaceVariant),
+      (true, true) => (l.connected, const Color(0xFF16A34A)),
+      (true, false) => (l.webdavConnectFailed, colorScheme.destructive),
+    };
+
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: ShapeDecoration(
-        color: SurfaceLevel.card.colorOf(context.colorScheme),
+        color: SurfaceLevel.card.colorOf(colorScheme),
         shape: AppShape.xl,
       ),
       child: Column(
@@ -604,73 +649,120 @@ class _WebDavCard extends StatelessWidget {
         children: [
           Row(
             children: [
+              const IconWell(AppGlyphs.cloudSync),
+              const SizedBox(width: 12),
               Expanded(
                 child: Text(l.remote, style: AppTextStyle.headline.of(context)),
               ),
-              Text(
-                bound ? (connected ? l.connectivity : l.noInfo) : l.noInfo,
-                style: AppTextStyle.caption1
-                    .of(context)
-                    .copyWith(
-                      color: bound && connected
-                          ? const Color(0xFF16A34A)
-                          : context.colorScheme.onSurfaceVariant,
-                    ),
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                decoration: ShapeDecoration(
+                  color: color.withValues(alpha: 0.12),
+                  shape: AppShape.full,
+                ),
+                child: Text(
+                  label,
+                  style: AppTextStyle.caption2
+                      .of(context)
+                      .copyWith(color: color),
+                ),
               ),
             ],
           ),
-          const SizedBox(height: 8),
-          Text(
-            l.webdavDesc,
-            style: AppTextStyle.body
-                .of(context)
-                .copyWith(color: context.colorScheme.onSurfaceVariant),
-          ),
           const SizedBox(height: 12),
           if (!bound) ...[
+            Text(
+              l.webdavNotBoundDesc,
+              style: AppTextStyle.body
+                  .of(context)
+                  .copyWith(color: colorScheme.onSurfaceVariant),
+            ),
+            const SizedBox(height: 12),
             SizedBox(
               width: double.infinity,
               child: TonalButton(label: l.bindWebDAV, onPressed: onBind),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              l.webdavBoundDesc,
-              style: AppTextStyle.caption1
-                  .of(context)
-                  .copyWith(color: context.colorScheme.onSurfaceVariant),
             ),
           ] else ...[
             ListItem(
               leading: const IconWell(AppGlyphs.cloudSync),
               title: Text(dav!.user),
-              subtitle: Text('${l.serverAddress}: ${dav!.uri}'),
+              subtitle: Text(
+                '${l.serverAddress}: ${_maskUri(dav!.uri)}',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
               trailing: TonalButton(label: l.edit, onPressed: onBind),
             ),
+            if (failed)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: Text(
+                  l.webdavConnectFailedDesc,
+                  style: AppTextStyle.caption1
+                      .of(context)
+                      .copyWith(color: colorScheme.destructive),
+                ),
+              )
+            else if (ok)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: Text(
+                  l.webdavBoundDescShort,
+                  style: AppTextStyle.caption1
+                      .of(context)
+                      .copyWith(color: colorScheme.onSurfaceVariant),
+                ),
+              ),
             Row(
               children: [
                 Expanded(
-                  child: TonalButton(label: l.testConnection, onPressed: onTest),
+                  child: TonalButton(
+                    label: l.testConnection,
+                    onPressed: probing ? null : onTest,
+                  ),
                 ),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: TonalButton(label: l.uploadBackup, onPressed: onUpload),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: TonalButton(label: l.browseRemote, onPressed: onBrowse),
+                  child: TonalButton(
+                    label: l.uploadBackup,
+                    onPressed: probing ? null : onUpload,
+                  ),
                 ),
               ],
             ),
             const SizedBox(height: 8),
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: TonalButton(label: l.unbind, onPressed: onUnbind),
+            Row(
+              children: [
+                Expanded(
+                  child: TonalButton(
+                    label: l.downloadRestore,
+                    onPressed: probing ? null : onBrowse,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: TonalButton(label: l.unbind, onPressed: onUnbind),
+                ),
+              ],
             ),
           ],
         ],
       ),
     );
   }
+}
+
+/// Show only scheme and host: the URI may carry a path or credentials that
+/// should not sit in a screenshot or a shoulder-surfed screen.
+String _maskUri(String uri) {
+  final parsed = Uri.tryParse(uri);
+  if (parsed == null || !parsed.hasHost) return uri;
+  final scheme = parsed.scheme.isEmpty ? '' : '${parsed.scheme}://';
+  final host = parsed.host;
+  return parsed.port == 0 || parsed.port == 80 || parsed.port == 443
+      ? '$scheme$host'
+      : '$scheme$host:${parsed.port}';
 }
 
 class _LocalCard extends StatelessWidget {
@@ -813,8 +905,9 @@ class _RecordTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.appLocalizations;
     final colorScheme = context.colorScheme;
+    // The file name is the tile title; repeating it as the first field made
+    // every row read the same line twice. Metadata only lives down here.
     final fields = <(String, String)>[
-      (l.backupName, record.name),
       (l.backupTime, _formatBackupTime(record.createdAt)),
       (l.backupSize, record.size.traffic.show),
       (l.backupType, record.type),

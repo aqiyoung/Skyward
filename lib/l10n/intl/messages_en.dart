@@ -583,10 +583,15 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "backupName": MessageLookupByLibrary.simpleMessage("Backup name"),
     "backupRecords": MessageLookupByLibrary.simpleMessage("Backup records"),
+    "backupScopeAll": MessageLookupByLibrary.simpleMessage("All data"),
+    "backupScopeAllDesc": MessageLookupByLibrary.simpleMessage(
+      "This version always backs up settings, profiles, subscriptions, rules and the database.",
+    ),
     "backupScopeConfig": MessageLookupByLibrary.simpleMessage("App settings"),
     "backupScopeConfigDesc": MessageLookupByLibrary.simpleMessage(
       "Preferences and configuration parameters",
     ),
+    "backupScopeCurrent": MessageLookupByLibrary.simpleMessage("Backup scope"),
     "backupScopeDatabase": MessageLookupByLibrary.simpleMessage(
       "Core database",
     ),
@@ -1064,6 +1069,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "download": MessageLookupByLibrary.simpleMessage("Download"),
     "downloadBandwidth": MessageLookupByLibrary.simpleMessage(
       "Download bandwidth",
+    ),
+    "downloadRestore": MessageLookupByLibrary.simpleMessage(
+      "Download & restore",
     ),
     "duration": MessageLookupByLibrary.simpleMessage("Duration"),
     "durationDays": m28,
@@ -2465,6 +2473,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "restoreBackupDesc": MessageLookupByLibrary.simpleMessage(
       "Import full data from a local file",
     ),
+    "restoreConfirmDesc": MessageLookupByLibrary.simpleMessage(
+      "Restore overwrites current data and cannot be undone automatically. Make sure you have a backup first.",
+    ),
+    "restoreConfirmTitle": MessageLookupByLibrary.simpleMessage(
+      "Confirm restore",
+    ),
     "restoreFullDesc": MessageLookupByLibrary.simpleMessage(
       "Import full data from a local file",
     ),
@@ -3014,8 +3028,21 @@ class MessageLookup extends MessageLookupByLibrary {
     "webdavBoundDesc": MessageLookupByLibrary.simpleMessage(
       "Once bound, upload backups and browse remote files to restore.",
     ),
+    "webdavBoundDescShort": MessageLookupByLibrary.simpleMessage(
+      "Bound. Upload and download backups manually.",
+    ),
+    "webdavConnectFailed": MessageLookupByLibrary.simpleMessage(
+      "Connection failed",
+    ),
+    "webdavConnectFailedDesc": MessageLookupByLibrary.simpleMessage(
+      "Cannot reach the server. Check the address and your connection, then retry.",
+    ),
     "webdavDesc": MessageLookupByLibrary.simpleMessage(
       "Store backups on your own WebDAV server, upload and download manually",
+    ),
+    "webdavNotBound": MessageLookupByLibrary.simpleMessage("Not bound"),
+    "webdavNotBoundDesc": MessageLookupByLibrary.simpleMessage(
+      "Bind your own WebDAV server to upload backups, browse remote files and restore from them.",
     ),
     "webrtcGuard": MessageLookupByLibrary.simpleMessage("WebRTC"),
     "webrtcGuardBlock": MessageLookupByLibrary.simpleMessage("Block"),

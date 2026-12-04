@@ -2358,5 +2358,16 @@
   "deleteBackupConfirm": "删除这条备份记录？本地备份文件不会被删除。",
   "exportOrUpload": "导出 / 上传",
   "recordOnlyMetadata": "此记录仅保存元数据，备份文件已随任务清理；恢复请使用原始备份文件。",
-  "restoreSettings": "恢复设置"
+  "restoreSettings": "恢复设置",
+  "webdavNotBound": "尚未绑定",
+  "webdavNotBoundDesc": "绑定你自己的 WebDAV 服务器，即可手动上传备份、浏览远程文件并下载恢复。",
+  "webdavConnectFailed": "连接失败",
+  "webdavConnectFailedDesc": "无法连接到服务器，请检查地址和网络后重试。",
+  "webdavBoundDescShort": "已绑定，可手动上传与下载备份。",
+  "downloadRestore": "下载恢复",
+  "backupScopeCurrent": "备份范围",
+  "backupScopeAll": "全部数据",
+  "backupScopeAllDesc": "当前版本固定备份配置、节点、订阅、规则及数据库。",
+  "restoreConfirmTitle": "确认恢复",
+  "restoreConfirmDesc": "恢复会覆盖当前数据，且无法自动撤销。请确认已备份当前配置。"
 }

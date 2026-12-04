@@ -29,8 +29,10 @@ const _existing = DAVProps(
 class _FakeDAVClient extends DAVClient {
   _FakeDAVClient(super.dav);
 
+  bool fail = false;
+
   @override
-  Future<bool> ping() async => true;
+  Future<bool> ping() async => !fail;
 }
 
 DAVConnectionController _offlineController() =>
@@ -171,9 +173,10 @@ void main() {
       await pumpPage(tester);
 
       expect(find.text('Bind WebDAV'), findsOneWidget);
+      expect(find.text('Not bound'), findsOneWidget);
       expect(
         find.text(
-          'Once bound, upload backups and browse remote files to restore.',
+          'Bind your own WebDAV server to upload backups, browse remote files and restore from them.',
         ),
         findsOneWidget,
       );
@@ -195,11 +198,43 @@ void main() {
       expect(find.text('custom.zip'), findsOneWidget);
       expect(find.text('Test connection'), findsOneWidget);
       expect(find.text('Upload backup'), findsOneWidget);
-      expect(find.text('Browse remote backups'), findsOneWidget);
+      expect(find.text('Download & restore'), findsOneWidget);
       expect(find.text('Unbind'), findsOneWidget);
+      // The URI is masked to scheme + host; a path or credentials must not
+      // appear on screen even when bound.
+      expect(find.textContaining('dav.example.com'), findsOneWidget);
       // The local card keeps both directions independent of the server.
       expect(find.text('Create full backup'), findsOneWidget);
       expect(find.text('Restore backup'), findsOneWidget);
+    });
+
+    testWidgets('shows a failed connection distinctly from unbound', (
+      tester,
+    ) async {
+      container.read(davSettingProvider.notifier).update((_) => _existing);
+      sizeView(tester);
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: TestApp(
+            child: BackupAndRestore(
+              connection: DAVConnectionController(
+                createClient: (dav) => _FakeDAVClient(dav)..fail = true,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Connection failed'), findsOneWidget);
+      expect(
+        find.text(
+          'Cannot reach the server. Check the address and your connection, then retry.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('Not bound'), findsNothing);
     });
 
     testWidgets('create full backup opens the scope confirmation sheet', (

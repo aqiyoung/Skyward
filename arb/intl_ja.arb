@@ -2358,5 +2358,16 @@
   "deleteBackupConfirm": "この記録を削除しますか？ローカルファイルは削除されません。",
   "exportOrUpload": "書き出し / アップロード",
   "recordOnlyMetadata": "この記録はメタデータのみです。元のファイルから復元してください。",
-  "restoreSettings": "復元設定"
+  "restoreSettings": "復元設定",
+  "webdavNotBound": "未バインド",
+  "webdavNotBoundDesc": "自分の WebDAV サーバーをバインドすると、バックアップのアップロード、リモートファイルの閲覧、復元ができます。",
+  "webdavConnectFailed": "接続失敗",
+  "webdavConnectFailedDesc": "サーバーに接続できません。アドレスとネットワークを確認して再試行してください。",
+  "webdavBoundDescShort": "バインド済み。バックアップを手動でアップロード・ダウンロードできます。",
+  "downloadRestore": "ダウンロードして復元",
+  "backupScopeCurrent": "バックアップ範囲",
+  "backupScopeAll": "すべてのデータ",
+  "backupScopeAllDesc": "このバージョンでは、設定、ノード、購読、ルール、データベースを常にバックアップします。",
+  "restoreConfirmTitle": "復元の確認",
+  "restoreConfirmDesc": "復元すると現在のデータが上書きされ、自動的に元に戻せません。事前にバックアップしてください。"
 }

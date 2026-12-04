@@ -511,10 +511,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "backupIntent": MessageLookupByLibrary.simpleMessage("다음 데이터를 묶어 저장합니다."),
     "backupName": MessageLookupByLibrary.simpleMessage("백업 이름"),
     "backupRecords": MessageLookupByLibrary.simpleMessage("백업 기록"),
+    "backupScopeAll": MessageLookupByLibrary.simpleMessage("전체 데이터"),
+    "backupScopeAllDesc": MessageLookupByLibrary.simpleMessage(
+      "이 버전은 설정, 노드, 구독, 규칙 및 데이터베이스를 항상 백업합니다.",
+    ),
     "backupScopeConfig": MessageLookupByLibrary.simpleMessage("앱 설정"),
     "backupScopeConfigDesc": MessageLookupByLibrary.simpleMessage(
       "환경 설정 및 구성 매개변수",
     ),
+    "backupScopeCurrent": MessageLookupByLibrary.simpleMessage("백업 범위"),
     "backupScopeDatabase": MessageLookupByLibrary.simpleMessage("핵심 데이터베이스"),
     "backupScopeDatabaseDesc": MessageLookupByLibrary.simpleMessage(
       "앱 영구 데이터베이스",
@@ -911,6 +916,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "done": MessageLookupByLibrary.simpleMessage("완료"),
     "download": MessageLookupByLibrary.simpleMessage("다운로드"),
     "downloadBandwidth": MessageLookupByLibrary.simpleMessage("다운로드 대역폭"),
+    "downloadRestore": MessageLookupByLibrary.simpleMessage("다운로드 및 복원"),
     "duration": MessageLookupByLibrary.simpleMessage("소요 시간"),
     "durationDays": m28,
     "durationHours": m29,
@@ -2101,6 +2107,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "restoreBackupDesc": MessageLookupByLibrary.simpleMessage(
       "로컬 파일에서 전체 데이터 가져오기",
     ),
+    "restoreConfirmDesc": MessageLookupByLibrary.simpleMessage(
+      "복원하면 현재 데이터가 덮어써지며 자동으로 되돌릴 수 없습니다. 먼저 백업하세요.",
+    ),
+    "restoreConfirmTitle": MessageLookupByLibrary.simpleMessage("복원 확인"),
     "restoreFullDesc": MessageLookupByLibrary.simpleMessage(
       "로컬 파일에서 전체 데이터 가져오기",
     ),
@@ -2580,8 +2590,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "webdavBoundDesc": MessageLookupByLibrary.simpleMessage(
       "연결하면 백업을 업로드하고 원격 파일에서 복원할 수 있습니다.",
     ),
+    "webdavBoundDescShort": MessageLookupByLibrary.simpleMessage(
+      "연결됨. 백업을 수동으로 업로드하고 다운로드할 수 있습니다.",
+    ),
+    "webdavConnectFailed": MessageLookupByLibrary.simpleMessage("연결 실패"),
+    "webdavConnectFailedDesc": MessageLookupByLibrary.simpleMessage(
+      "서버에 연결할 수 없습니다. 주소와 네트워크를 확인한 후 다시 시도하세요.",
+    ),
     "webdavDesc": MessageLookupByLibrary.simpleMessage(
       "내 WebDAV 서버에 백업을 저장하고 수동으로 업로드/다운로드",
+    ),
+    "webdavNotBound": MessageLookupByLibrary.simpleMessage("바인딩되지 않음"),
+    "webdavNotBoundDesc": MessageLookupByLibrary.simpleMessage(
+      "자신의 WebDAV 서버를 연결하면 백업 업로드, 원격 파일 탐색 및 복원을 할 수 있습니다.",
     ),
     "webrtcGuard": MessageLookupByLibrary.simpleMessage("WebRTC"),
     "webrtcGuardBlock": MessageLookupByLibrary.simpleMessage("차단"),

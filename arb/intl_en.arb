@@ -2358,5 +2358,16 @@
   "deleteBackupConfirm": "Delete this backup record? The local backup file is not deleted.",
   "exportOrUpload": "Export / upload",
   "recordOnlyMetadata": "This record keeps metadata only; the archive was cleaned up. Restore from the original file.",
-  "restoreSettings": "Restore settings"
+  "restoreSettings": "Restore settings",
+  "webdavNotBound": "Not bound",
+  "webdavNotBoundDesc": "Bind your own WebDAV server to upload backups, browse remote files and restore from them.",
+  "webdavConnectFailed": "Connection failed",
+  "webdavConnectFailedDesc": "Cannot reach the server. Check the address and your connection, then retry.",
+  "webdavBoundDescShort": "Bound. Upload and download backups manually.",
+  "downloadRestore": "Download & restore",
+  "backupScopeCurrent": "Backup scope",
+  "backupScopeAll": "All data",
+  "backupScopeAllDesc": "This version always backs up settings, profiles, subscriptions, rules and the database.",
+  "restoreConfirmTitle": "Confirm restore",
+  "restoreConfirmDesc": "Restore overwrites current data and cannot be undone automatically. Make sure you have a backup first."
 }

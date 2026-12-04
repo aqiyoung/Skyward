@@ -13268,6 +13268,111 @@ class AppLocalizations {
       args: [],
     );
   }
+
+  /// `Not bound`
+  String get webdavNotBound {
+    return Intl.message(
+      'Not bound',
+      name: 'webdavNotBound',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bind your own WebDAV server to upload backups, browse remote files and restore from them.`
+  String get webdavNotBoundDesc {
+    return Intl.message(
+      'Bind your own WebDAV server to upload backups, browse remote files and restore from them.',
+      name: 'webdavNotBoundDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Connection failed`
+  String get webdavConnectFailed {
+    return Intl.message(
+      'Connection failed',
+      name: 'webdavConnectFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cannot reach the server. Check the address and your connection, then retry.`
+  String get webdavConnectFailedDesc {
+    return Intl.message(
+      'Cannot reach the server. Check the address and your connection, then retry.',
+      name: 'webdavConnectFailedDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bound. Upload and download backups manually.`
+  String get webdavBoundDescShort {
+    return Intl.message(
+      'Bound. Upload and download backups manually.',
+      name: 'webdavBoundDescShort',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Download & restore`
+  String get downloadRestore {
+    return Intl.message(
+      'Download & restore',
+      name: 'downloadRestore',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Backup scope`
+  String get backupScopeCurrent {
+    return Intl.message(
+      'Backup scope',
+      name: 'backupScopeCurrent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `All data`
+  String get backupScopeAll {
+    return Intl.message('All data', name: 'backupScopeAll', desc: '', args: []);
+  }
+
+  /// `This version always backs up settings, profiles, subscriptions, rules and the database.`
+  String get backupScopeAllDesc {
+    return Intl.message(
+      'This version always backs up settings, profiles, subscriptions, rules and the database.',
+      name: 'backupScopeAllDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Confirm restore`
+  String get restoreConfirmTitle {
+    return Intl.message(
+      'Confirm restore',
+      name: 'restoreConfirmTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Restore overwrites current data and cannot be undone automatically. Make sure you have a backup first.`
+  String get restoreConfirmDesc {
+    return Intl.message(
+      'Restore overwrites current data and cannot be undone automatically. Make sure you have a backup first.',
+      name: 'restoreConfirmDesc',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<AppLocalizations> {

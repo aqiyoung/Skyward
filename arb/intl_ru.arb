@@ -2358,5 +2358,16 @@
   "deleteBackupConfirm": "Udalit' zapis'? Lokal'nyy fayl ne budet udalen.",
   "exportOrUpload": "Eksport / zagruzka",
   "recordOnlyMetadata": "Etot zapis' soderzhit tol'ko metadannyye; vosstanavlivayte iz iskhodnogo fayla.",
-  "restoreSettings": "Nastroyki vosstanovleniya"
+  "restoreSettings": "Nastroyki vosstanovleniya",
+  "webdavNotBound": "Ne svyazan",
+  "webdavNotBoundDesc": "Podlyuchite sobstvennyy WebDAV-server dlya zagruzki kopiy, prosmotra udalennykh faylov i vosstanovleniya.",
+  "webdavConnectFailed": "Oshibka podklyucheniya",
+  "webdavConnectFailedDesc": "Ne udayotsya podklyuchitsya k serveru. Prover'te adres i set', zatem povtorite.",
+  "webdavBoundDescShort": "Svyazan. Zagruzhayte i skachivayte kopii v ruchnom rezhime.",
+  "downloadRestore": "Skachat' i vosstanovit'",
+  "backupScopeCurrent": "Oblast' kopirovaniya",
+  "backupScopeAll": "Vse dannyye",
+  "backupScopeAllDesc": "Eta versiya vsegda kopiruet nastroiki, profili, podpiski, pravila i bazu dannykh.",
+  "restoreConfirmTitle": "Podtverdit' vosstanovleniye",
+  "restoreConfirmDesc": "Vosstanovleniye perezapyshtekushchiye dannyye i ne mozhet byt' otmeneno. Snabdiye backupom."
 }

@@ -619,11 +619,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "backupRecords": MessageLookupByLibrary.simpleMessage(
       "Historique des sauvegardes",
     ),
+    "backupScopeAll": MessageLookupByLibrary.simpleMessage(
+      "Toutes les données",
+    ),
+    "backupScopeAllDesc": MessageLookupByLibrary.simpleMessage(
+      "Cette version sauvegarde toujours les réglages, profils, abonnements, règles et la base de données.",
+    ),
     "backupScopeConfig": MessageLookupByLibrary.simpleMessage(
       "Réglages de l'application",
     ),
     "backupScopeConfigDesc": MessageLookupByLibrary.simpleMessage(
       "Préférences et paramètres de configuration",
+    ),
+    "backupScopeCurrent": MessageLookupByLibrary.simpleMessage(
+      "Portée de la sauvegarde",
     ),
     "backupScopeDatabase": MessageLookupByLibrary.simpleMessage(
       "Base de données principale",
@@ -1130,6 +1139,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "download": MessageLookupByLibrary.simpleMessage("Réception"),
     "downloadBandwidth": MessageLookupByLibrary.simpleMessage(
       "Bande passante de réception",
+    ),
+    "downloadRestore": MessageLookupByLibrary.simpleMessage(
+      "Télécharger et restaurer",
     ),
     "duration": MessageLookupByLibrary.simpleMessage("Durée"),
     "durationDays": m28,
@@ -2677,6 +2689,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "restoreBackupDesc": MessageLookupByLibrary.simpleMessage(
       "Importer toutes les données depuis un fichier local",
     ),
+    "restoreConfirmDesc": MessageLookupByLibrary.simpleMessage(
+      "La restauration écrase les données actuelles et ne peut pas être annulée. Assurez-vous d'avoir une sauvegarde.",
+    ),
+    "restoreConfirmTitle": MessageLookupByLibrary.simpleMessage(
+      "Confirmer la restauration",
+    ),
     "restoreFullDesc": MessageLookupByLibrary.simpleMessage(
       "Importer les donnees completes depuis un fichier local",
     ),
@@ -3288,8 +3306,21 @@ class MessageLookup extends MessageLookupByLibrary {
     "webdavBoundDesc": MessageLookupByLibrary.simpleMessage(
       "Une fois lié, téléchargez des sauvegardes et parcourez les fichiers distants.",
     ),
+    "webdavBoundDescShort": MessageLookupByLibrary.simpleMessage(
+      "Lié. Téléversez et téléchargez des sauvegardes manuellement.",
+    ),
+    "webdavConnectFailed": MessageLookupByLibrary.simpleMessage(
+      "Échec de connexion",
+    ),
+    "webdavConnectFailedDesc": MessageLookupByLibrary.simpleMessage(
+      "Serveur inaccessible. Vérifiez l'adresse et le réseau, puis réessayez.",
+    ),
     "webdavDesc": MessageLookupByLibrary.simpleMessage(
       "Stocker les sauvegardes sur votre serveur WebDAV, upload et download manuels",
+    ),
+    "webdavNotBound": MessageLookupByLibrary.simpleMessage("Non lié"),
+    "webdavNotBoundDesc": MessageLookupByLibrary.simpleMessage(
+      "Liez votre propre serveur WebDAV pour téléverser des sauvegardes, parcourir les fichiers distants et restaurer.",
     ),
     "webrtcGuard": MessageLookupByLibrary.simpleMessage("WebRTC"),
     "webrtcGuardBlock": MessageLookupByLibrary.simpleMessage("Bloquer"),

@@ -2358,5 +2358,16 @@
   "deleteBackupConfirm": "¿Eliminar este registro? El archivo local no se eliminará.",
   "exportOrUpload": "Exportar / subir",
   "recordOnlyMetadata": "Este registro solo guarda metadatos; restaura desde el archivo original.",
-  "restoreSettings": "Ajustes de restauración"
+  "restoreSettings": "Ajustes de restauración",
+  "webdavNotBound": "Sin vincular",
+  "webdavNotBoundDesc": "Vincula tu propio servidor WebDAV para subir copias, explorar archivos remotos y restaurar.",
+  "webdavConnectFailed": "Error de conexión",
+  "webdavConnectFailedDesc": "No se puede conectar al servidor. Comprueba la dirección y la red, y vuelve a intentarlo.",
+  "webdavBoundDescShort": "Vinculado. Sube y descarga copias manualmente.",
+  "downloadRestore": "Descargar y restaurar",
+  "backupScopeCurrent": "Ámbito de copia",
+  "backupScopeAll": "Todos los datos",
+  "backupScopeAllDesc": "Esta versión siempre copia ajustes, nodos, suscripciones, reglas y la base de datos.",
+  "restoreConfirmTitle": "Confirmar restauración",
+  "restoreConfirmDesc": "La restauración sobrescribe los datos actuales y no se puede deshacer. Asegúrate de tener una copia antes."
 }

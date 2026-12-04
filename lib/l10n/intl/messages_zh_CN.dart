@@ -496,10 +496,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "backupIntent": MessageLookupByLibrary.simpleMessage("将以下数据打包保存。"),
     "backupName": MessageLookupByLibrary.simpleMessage("备份名称"),
     "backupRecords": MessageLookupByLibrary.simpleMessage("备份记录"),
+    "backupScopeAll": MessageLookupByLibrary.simpleMessage("全部数据"),
+    "backupScopeAllDesc": MessageLookupByLibrary.simpleMessage(
+      "当前版本固定备份配置、节点、订阅、规则及数据库。",
+    ),
     "backupScopeConfig": MessageLookupByLibrary.simpleMessage("应用配置"),
     "backupScopeConfigDesc": MessageLookupByLibrary.simpleMessage(
       "应用偏好设置及配置参数",
     ),
+    "backupScopeCurrent": MessageLookupByLibrary.simpleMessage("备份范围"),
     "backupScopeDatabase": MessageLookupByLibrary.simpleMessage("核心数据库"),
     "backupScopeDatabaseDesc": MessageLookupByLibrary.simpleMessage("应用持久化数据库"),
     "backupScopeOther": MessageLookupByLibrary.simpleMessage("其他持久化数据"),
@@ -852,6 +857,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "done": MessageLookupByLibrary.simpleMessage("完成"),
     "download": MessageLookupByLibrary.simpleMessage("下载"),
     "downloadBandwidth": MessageLookupByLibrary.simpleMessage("下行带宽"),
+    "downloadRestore": MessageLookupByLibrary.simpleMessage("下载恢复"),
     "duration": MessageLookupByLibrary.simpleMessage("时长"),
     "durationDays": m28,
     "durationHours": m29,
@@ -1942,6 +1948,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "restoreAllData": MessageLookupByLibrary.simpleMessage("恢复所有数据"),
     "restoreBackup": MessageLookupByLibrary.simpleMessage("恢复备份"),
     "restoreBackupDesc": MessageLookupByLibrary.simpleMessage("从本地文件导入完整数据"),
+    "restoreConfirmDesc": MessageLookupByLibrary.simpleMessage(
+      "恢复会覆盖当前数据，且无法自动撤销。请确认已备份当前配置。",
+    ),
+    "restoreConfirmTitle": MessageLookupByLibrary.simpleMessage("确认恢复"),
     "restoreFullDesc": MessageLookupByLibrary.simpleMessage("从本地文件导入完整数据"),
     "restoreOnlyConfig": MessageLookupByLibrary.simpleMessage("仅恢复配置文件"),
     "restoreSettings": MessageLookupByLibrary.simpleMessage("恢复设置"),
@@ -2377,8 +2387,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "webdavBoundDesc": MessageLookupByLibrary.simpleMessage(
       "绑定后可手动上传备份、浏览远程文件并下载恢复。",
     ),
+    "webdavBoundDescShort": MessageLookupByLibrary.simpleMessage(
+      "已绑定，可手动上传与下载备份。",
+    ),
+    "webdavConnectFailed": MessageLookupByLibrary.simpleMessage("连接失败"),
+    "webdavConnectFailedDesc": MessageLookupByLibrary.simpleMessage(
+      "无法连接到服务器，请检查地址和网络后重试。",
+    ),
     "webdavDesc": MessageLookupByLibrary.simpleMessage(
       "使用自己的 WebDAV 服务器存储备份文件，手动上传与下载",
+    ),
+    "webdavNotBound": MessageLookupByLibrary.simpleMessage("尚未绑定"),
+    "webdavNotBoundDesc": MessageLookupByLibrary.simpleMessage(
+      "绑定你自己的 WebDAV 服务器，即可手动上传备份、浏览远程文件并下载恢复。",
     ),
     "webrtcGuard": MessageLookupByLibrary.simpleMessage("WebRTC"),
     "webrtcGuardBlock": MessageLookupByLibrary.simpleMessage("拦截"),

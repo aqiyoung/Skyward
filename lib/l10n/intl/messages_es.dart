@@ -617,11 +617,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "backupRecords": MessageLookupByLibrary.simpleMessage(
       "Registros de copias",
     ),
+    "backupScopeAll": MessageLookupByLibrary.simpleMessage("Todos los datos"),
+    "backupScopeAllDesc": MessageLookupByLibrary.simpleMessage(
+      "Esta versión siempre copia ajustes, nodos, suscripciones, reglas y la base de datos.",
+    ),
     "backupScopeConfig": MessageLookupByLibrary.simpleMessage(
       "Ajustes de la app",
     ),
     "backupScopeConfigDesc": MessageLookupByLibrary.simpleMessage(
       "Preferencias y parámetros de configuración",
+    ),
+    "backupScopeCurrent": MessageLookupByLibrary.simpleMessage(
+      "Ámbito de copia",
     ),
     "backupScopeDatabase": MessageLookupByLibrary.simpleMessage(
       "Base de datos principal",
@@ -1130,6 +1137,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "download": MessageLookupByLibrary.simpleMessage("Descarga"),
     "downloadBandwidth": MessageLookupByLibrary.simpleMessage(
       "Ancho de banda de descarga",
+    ),
+    "downloadRestore": MessageLookupByLibrary.simpleMessage(
+      "Descargar y restaurar",
     ),
     "duration": MessageLookupByLibrary.simpleMessage("Duración"),
     "durationDays": m28,
@@ -2663,6 +2673,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "restoreBackupDesc": MessageLookupByLibrary.simpleMessage(
       "Importar todos los datos desde un archivo local",
     ),
+    "restoreConfirmDesc": MessageLookupByLibrary.simpleMessage(
+      "La restauración sobrescribe los datos actuales y no se puede deshacer. Asegúrate de tener una copia antes.",
+    ),
+    "restoreConfirmTitle": MessageLookupByLibrary.simpleMessage(
+      "Confirmar restauración",
+    ),
     "restoreFullDesc": MessageLookupByLibrary.simpleMessage(
       "Importar datos completos desde un archivo local",
     ),
@@ -3274,8 +3290,21 @@ class MessageLookup extends MessageLookupByLibrary {
     "webdavBoundDesc": MessageLookupByLibrary.simpleMessage(
       "Una vez vinculado, sube copias y explora archivos remotos para restaurar.",
     ),
+    "webdavBoundDescShort": MessageLookupByLibrary.simpleMessage(
+      "Vinculado. Sube y descarga copias manualmente.",
+    ),
+    "webdavConnectFailed": MessageLookupByLibrary.simpleMessage(
+      "Error de conexión",
+    ),
+    "webdavConnectFailedDesc": MessageLookupByLibrary.simpleMessage(
+      "No se puede conectar al servidor. Comprueba la dirección y la red, y vuelve a intentarlo.",
+    ),
     "webdavDesc": MessageLookupByLibrary.simpleMessage(
       "Guardar copias en tu servidor WebDAV, subir y bajar manualmente",
+    ),
+    "webdavNotBound": MessageLookupByLibrary.simpleMessage("Sin vincular"),
+    "webdavNotBoundDesc": MessageLookupByLibrary.simpleMessage(
+      "Vincula tu propio servidor WebDAV para subir copias, explorar archivos remotos y restaurar.",
     ),
     "webrtcGuard": MessageLookupByLibrary.simpleMessage("WebRTC"),
     "webrtcGuardBlock": MessageLookupByLibrary.simpleMessage("Bloquear"),

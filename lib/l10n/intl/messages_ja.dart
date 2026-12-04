@@ -509,10 +509,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "backupIntent": MessageLookupByLibrary.simpleMessage("次のデータをまとめて保存します。"),
     "backupName": MessageLookupByLibrary.simpleMessage("バックアップ名"),
     "backupRecords": MessageLookupByLibrary.simpleMessage("バックアップ記録"),
+    "backupScopeAll": MessageLookupByLibrary.simpleMessage("すべてのデータ"),
+    "backupScopeAllDesc": MessageLookupByLibrary.simpleMessage(
+      "このバージョンでは、設定、ノード、購読、ルール、データベースを常にバックアップします。",
+    ),
     "backupScopeConfig": MessageLookupByLibrary.simpleMessage("アプリ設定"),
     "backupScopeConfigDesc": MessageLookupByLibrary.simpleMessage(
       "環境設定と構成パラメーター",
     ),
+    "backupScopeCurrent": MessageLookupByLibrary.simpleMessage("バックアップ範囲"),
     "backupScopeDatabase": MessageLookupByLibrary.simpleMessage("コアデータベース"),
     "backupScopeDatabaseDesc": MessageLookupByLibrary.simpleMessage(
       "アプリの永続データベース",
@@ -919,6 +924,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "done": MessageLookupByLibrary.simpleMessage("完了"),
     "download": MessageLookupByLibrary.simpleMessage("ダウンロード"),
     "downloadBandwidth": MessageLookupByLibrary.simpleMessage("ダウンロード帯域幅"),
+    "downloadRestore": MessageLookupByLibrary.simpleMessage("ダウンロードして復元"),
     "duration": MessageLookupByLibrary.simpleMessage("経過時間"),
     "durationDays": m28,
     "durationHours": m29,
@@ -2113,6 +2119,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "restoreBackupDesc": MessageLookupByLibrary.simpleMessage(
       "ローカルファイルからすべてのデータを読み込む",
     ),
+    "restoreConfirmDesc": MessageLookupByLibrary.simpleMessage(
+      "復元すると現在のデータが上書きされ、自動的に元に戻せません。事前にバックアップしてください。",
+    ),
+    "restoreConfirmTitle": MessageLookupByLibrary.simpleMessage("復元の確認"),
     "restoreFullDesc": MessageLookupByLibrary.simpleMessage(
       "ローカルファイルから完全なデータを読み込む",
     ),
@@ -2598,8 +2608,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "webdavBoundDesc": MessageLookupByLibrary.simpleMessage(
       "接続すると、バックアップのアップロードとリモートファイルからの復元ができます。",
     ),
+    "webdavBoundDescShort": MessageLookupByLibrary.simpleMessage(
+      "バインド済み。バックアップを手動でアップロード・ダウンロードできます。",
+    ),
+    "webdavConnectFailed": MessageLookupByLibrary.simpleMessage("接続失敗"),
+    "webdavConnectFailedDesc": MessageLookupByLibrary.simpleMessage(
+      "サーバーに接続できません。アドレスとネットワークを確認して再試行してください。",
+    ),
     "webdavDesc": MessageLookupByLibrary.simpleMessage(
       "自分の WebDAV サーバーにバックアップを保存し、手動でアップロード／ダウンロード",
+    ),
+    "webdavNotBound": MessageLookupByLibrary.simpleMessage("未バインド"),
+    "webdavNotBoundDesc": MessageLookupByLibrary.simpleMessage(
+      "自分の WebDAV サーバーをバインドすると、バックアップのアップロード、リモートファイルの閲覧、復元ができます。",
     ),
     "webrtcGuard": MessageLookupByLibrary.simpleMessage("WebRTC"),
     "webrtcGuardBlock": MessageLookupByLibrary.simpleMessage("遮断"),
