@@ -1,11 +1,13 @@
 import 'package:skyward/ui/icons/app_glyphs.dart';
 import 'package:skyward/ui/icons/glyph.dart';
+import 'package:skyward/ui/shape.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-/// A thin mark with a colour of its own, one per destination. No tile behind
-/// it: the iOS 27 list keeps its rows flat and lets the mark carry the colour.
-final Map<Glyph, Color> _glyphColors = {
+/// The phone's settings lists lead every row with a white glyph on a coloured
+/// tile. Existing rows keep their [AppGlyphs] mark; this is only the tile
+/// colour that turns the same glyph into one of those tiles.
+final Map<Glyph, Color> _glyphTileColors = {
   AppGlyphs.dashboard: const Color(0xFF1565C0),
   AppGlyphs.proxies: const Color(0xFF2E7D32),
   AppGlyphs.profiles: const Color(0xFFEF6C00),
@@ -43,9 +45,13 @@ final Map<Glyph, Color> _glyphColors = {
   AppGlyphs.openExternal: const Color(0xFF757575),
 };
 
-Color? glyphColorOf(Glyph glyph) => _glyphColors[glyph];
+Color? tileColorOf(Glyph glyph) => _glyphTileColors[glyph];
 
-/// A menu mark from Google's Material Symbols set (Apache-2.0).
+/// A menu mark from Google's Material Symbols set, tinted to its own colour.
+///
+/// The set is Apache-2.0; the SVGs are kept in the app so a menu row carries no
+/// font dependency. Colour is applied at paint time, so one asset serves both
+/// themes and the row keeps a single accent rather than a picture.
 enum MenuTone {
   dashboard,
   proxies,
@@ -131,13 +137,14 @@ class MaterialMenuIcon extends StatelessWidget {
   }
 }
 
-/// The leading slot [IconWell] gives a row, with a coloured Material mark.
+/// A 40 dp tile with the menu's colour behind a white mark, the way the
+/// phone's own settings list gives every destination a coloured tile.
 class MaterialMenuWell extends StatelessWidget {
   const MaterialMenuWell(
     this.tone, {
     super.key,
-    this.side = 28,
-    this.size = 17,
+    this.side = 40,
+    this.size = 22,
   });
 
   final MenuTone tone;
@@ -146,9 +153,21 @@ class MaterialMenuWell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox.square(
-      dimension: side,
-      child: Center(child: MaterialMenuIcon(tone, size: size)),
+    return Container(
+      width: side,
+      height: side,
+      decoration: ShapeDecoration(color: tone.color, shape: AppShape.md),
+      child: Center(
+        child: SvgPicture.asset(
+          'assets/images/material_icons/${tone.asset}.svg',
+          width: size,
+          height: size,
+          colorFilter: const ColorFilter.mode(
+            Color(0xFFFFFFFF),
+            BlendMode.srcIn,
+          ),
+        ),
+      ),
     );
   }
 }
