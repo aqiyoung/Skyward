@@ -26,7 +26,7 @@ class _AboutViewState extends ConsumerState<AboutView> {
     required String label,
   }) {
     return ListItem(
-      leading: IconWell(glyph, side: 40, glyphSize: 20, shape: AppShape.md),
+      leading: IconWell(glyph),
       title: Text(title),
       subtitle: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
       trailing: const GlyphIcon(AppGlyphs.openExternal),
@@ -116,22 +116,12 @@ class _AboutViewState extends ConsumerState<AboutView> {
             // The terms are a page of their own, reached from this row: read
             // here in full, they were a scroll few ever finished.
             ListItem.open(
-              leading: const IconWell(
-                AppGlyphs.rules,
-                side: 40,
-                glyphSize: 20,
-                shape: AppShape.md,
-              ),
+              leading: const IconWell(AppGlyphs.rules),
               title: Text(appLocalizations.disclaimer),
               widget: const DisclaimerView(),
             ),
             ListItem.open(
-              leading: const IconWell(
-                AppGlyphs.info,
-                side: 40,
-                glyphSize: 20,
-                shape: AppShape.md,
-              ),
+              leading: const IconWell(AppGlyphs.info),
               title: Text(appLocalizations.privacyPolicy),
               widget: const PrivacyPolicyView(),
             ),
@@ -174,7 +164,7 @@ class _AboutHero extends StatelessWidget {
 
   const _AboutHero({required this.onEnterDeveloperMode});
 
-  static const _logoSize = 96.0;
+  static const _logoSize = 80.0;
 
   @override
   Widget build(BuildContext context) {

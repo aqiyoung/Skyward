@@ -19,6 +19,8 @@ final Map<Glyph, Color> _glyphTileColors = {
   AppGlyphs.settings: const Color(0xFF455A64),
   AppGlyphs.account: const Color(0xFF00838F),
   AppGlyphs.search: const Color(0xFF6A1B9A),
+  AppGlyphs.gavel: const Color(0xFF6D4C41),
+  AppGlyphs.speed: const Color(0xFF00ACC1),
   AppGlyphs.code: const Color(0xFF1565C0),
   AppGlyphs.cpu: const Color(0xFF2E7D32),
   AppGlyphs.status: const Color(0xFF43A047),
