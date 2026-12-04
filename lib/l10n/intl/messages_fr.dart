@@ -345,12 +345,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "addressTip": MessageLookupByLibrary.simpleMessage(
       "Veuillez saisir une adresse WebDAV valide",
     ),
+    "advanced": MessageLookupByLibrary.simpleMessage("Advanced"),
     "advancedConfig": MessageLookupByLibrary.simpleMessage(
       "Configuration avancée",
     ),
     "advancedConfigDesc": MessageLookupByLibrary.simpleMessage(
       "La configuration avancée regroupe le DNS, les règles ajoutées et les scripts.",
     ),
+    "advancedHint": MessageLookupByLibrary.simpleMessage("Advanced users only"),
     "ageEncryptedProfile": MessageLookupByLibrary.simpleMessage(
       "Profil chiffré",
     ),
@@ -388,6 +390,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "appearance": MessageLookupByLibrary.simpleMessage("Appearance"),
     "appendSystemDns": MessageLookupByLibrary.simpleMessage(
       "Ajouter le DNS du système",
+    ),
+    "applyRestartVpn": MessageLookupByLibrary.simpleMessage(
+      "Apply & restart VPN",
     ),
     "authentication": MessageLookupByLibrary.simpleMessage("Authentification"),
     "authenticationDesc": MessageLookupByLibrary.simpleMessage(
@@ -466,6 +471,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "bypassDomain": MessageLookupByLibrary.simpleMessage("Domaines contournés"),
     "bypassDomainDesc": MessageLookupByLibrary.simpleMessage(
       "Les domaines contournés ne s’appliquent que si le proxy système est activé.",
+    ),
+    "bypassDomainRequiresSystemProxy": MessageLookupByLibrary.simpleMessage(
+      "Enable system proxy first",
     ),
     "bypassPrivateRoute": MessageLookupByLibrary.simpleMessage(
       "Contourner les adresses privées",
@@ -1414,6 +1422,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Plus d\'options de thème",
     ),
     "motionSection": MessageLookupByLibrary.simpleMessage("Animation"),
+    "mtuRangeHint": MessageLookupByLibrary.simpleMessage("Suggested 1280–1500"),
     "name": MessageLookupByLibrary.simpleMessage("Nom"),
     "navigationBarStyle": MessageLookupByLibrary.simpleMessage(
       "Barre inférieure",
@@ -1586,6 +1595,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "preview": MessageLookupByLibrary.simpleMessage("Aperçu"),
     "previousMatch": MessageLookupByLibrary.simpleMessage("Résultat précédent"),
     "previousPeriod": MessageLookupByLibrary.simpleMessage("Précédent"),
+    "privacy": MessageLookupByLibrary.simpleMessage("Privacy"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("Privacy Policy"),
     "privacyPolicyContactContent": MessageLookupByLibrary.simpleMessage(
       "If you have questions about this privacy policy, please open an issue at https://github.com/aqiyoung/Skyward.",
@@ -1766,10 +1776,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "restartCoreTip": MessageLookupByLibrary.simpleMessage(
       "Voulez-vous vraiment redémarrer le cœur ?",
     ),
+    "restartPending": MessageLookupByLibrary.simpleMessage(
+      "Changes require applying and restarting VPN",
+    ),
+    "restartTag": MessageLookupByLibrary.simpleMessage("Restart VPN"),
     "restore": MessageLookupByLibrary.simpleMessage("Restaurer"),
     "restoreAllData": MessageLookupByLibrary.simpleMessage(
       "Restaurer toutes les données",
     ),
+    "restoreDefault": MessageLookupByLibrary.simpleMessage("Restore default"),
     "restoreOnlyConfig": MessageLookupByLibrary.simpleMessage(
       "Restaurer uniquement les profils",
     ),
@@ -2142,6 +2157,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Hybride : TCP via la pile noyau du système, UDP via gVisor. Redémarrez le VPN après le changement.",
     ),
     "stackMode": MessageLookupByLibrary.simpleMessage("Mode de pile"),
+    "stackModeShortDesc": MessageLookupByLibrary.simpleMessage(
+      "Network stack; usually keep default",
+    ),
     "stackSystemDesc": MessageLookupByLibrary.simpleMessage(
       "TCP est traité par la pile noyau du système, UDP est transféré par le noyau. Redémarrez le VPN après le changement.",
     ),
@@ -2239,6 +2257,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "trafficOverview": MessageLookupByLibrary.simpleMessage("Aperçu du trafic"),
     "trafficPeak": m91,
     "trafficPeakLine": m92,
+    "trafficProcessing": MessageLookupByLibrary.simpleMessage(
+      "Traffic processing",
+    ),
     "trafficRanking": MessageLookupByLibrary.simpleMessage(
       "Classement du trafic",
     ),
@@ -2336,6 +2357,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "webDAVConfiguration": MessageLookupByLibrary.simpleMessage(
       "Configuration WebDAV",
     ),
+    "webrtcBlockedSafe": MessageLookupByLibrary.simpleMessage(
+      "Safest; some calls may fail",
+    ),
+    "webrtcFollowRules": MessageLookupByLibrary.simpleMessage(
+      "Don\'t intervene; follow rules",
+    ),
     "webrtcGuard": MessageLookupByLibrary.simpleMessage("WebRTC"),
     "webrtcGuardBlock": MessageLookupByLibrary.simpleMessage("Bloquer"),
     "webrtcGuardDesc": MessageLookupByLibrary.simpleMessage(
@@ -2343,6 +2370,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "webrtcGuardOff": MessageLookupByLibrary.simpleMessage("Laisser passer"),
     "webrtcGuardProxy": MessageLookupByLibrary.simpleMessage("Via le proxy"),
+    "webrtcGuardShortDesc": MessageLookupByLibrary.simpleMessage(
+      "Controls whether browsers can bypass proxy and expose real IP",
+    ),
     "webrtcLeakAdvice": MessageLookupByLibrary.simpleMessage(
       "En mode « Bloquer », l’absence d’adresse réfléchie est normale. Pour tester une fuite réelle, passez temporairement WebRTC sur « Laisser passer » dans « Avancé → Réseau », vérifiez, puis rétablissez le réglage.",
     ),
@@ -2373,6 +2403,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "webrtcLeakStunUnresolved": MessageLookupByLibrary.simpleMessage(
       "Hôte STUN introuvable : réseau indisponible",
+    ),
+    "webrtcProxyUdp": MessageLookupByLibrary.simpleMessage(
+      "Needs UDP-capable node",
     ),
     "week": MessageLookupByLibrary.simpleMessage("Semaine"),
     "weeklyRange": m96,

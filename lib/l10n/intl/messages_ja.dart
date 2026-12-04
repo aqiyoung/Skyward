@@ -292,10 +292,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "addressTip": MessageLookupByLibrary.simpleMessage(
       "有効なWebDAVアドレスを入力してください",
     ),
+    "advanced": MessageLookupByLibrary.simpleMessage("Advanced"),
     "advancedConfig": MessageLookupByLibrary.simpleMessage("詳細設定"),
     "advancedConfigDesc": MessageLookupByLibrary.simpleMessage(
       "詳細設定には、DNS、追加ルール、スクリプトがあります。",
     ),
+    "advancedHint": MessageLookupByLibrary.simpleMessage("Advanced users only"),
     "ageEncryptedProfile": MessageLookupByLibrary.simpleMessage("暗号化されたプロファイル"),
     "ageSecretKey": MessageLookupByLibrary.simpleMessage("age 秘密鍵"),
     "ageSecretKeyRequiredTip": MessageLookupByLibrary.simpleMessage(
@@ -322,6 +324,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "appProxiesEmpty": MessageLookupByLibrary.simpleMessage("ローカルプロキシがありません"),
     "appearance": MessageLookupByLibrary.simpleMessage("Appearance"),
     "appendSystemDns": MessageLookupByLibrary.simpleMessage("システムDNSを追加"),
+    "applyRestartVpn": MessageLookupByLibrary.simpleMessage(
+      "Apply & restart VPN",
+    ),
     "authentication": MessageLookupByLibrary.simpleMessage("認証"),
     "authenticationDesc": MessageLookupByLibrary.simpleMessage(
       "認証を有効にすると、ローカルプロキシポートの利用にユーザー名とパスワードが必要になります。",
@@ -381,6 +386,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "bypassDomain": MessageLookupByLibrary.simpleMessage("除外ドメイン"),
     "bypassDomainDesc": MessageLookupByLibrary.simpleMessage(
       "除外ドメインはシステムプロキシが有効な場合のみ適用されます。",
+    ),
+    "bypassDomainRequiresSystemProxy": MessageLookupByLibrary.simpleMessage(
+      "Enable system proxy first",
     ),
     "bypassPrivateRoute": MessageLookupByLibrary.simpleMessage(
       "プライベートアドレスをバイパス",
@@ -1133,6 +1141,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "more": MessageLookupByLibrary.simpleMessage("その他"),
     "moreThemeSettings": MessageLookupByLibrary.simpleMessage("テーマの詳細設定"),
     "motionSection": MessageLookupByLibrary.simpleMessage("モーション"),
+    "mtuRangeHint": MessageLookupByLibrary.simpleMessage("Suggested 1280–1500"),
     "name": MessageLookupByLibrary.simpleMessage("名前"),
     "navigationBarStyle": MessageLookupByLibrary.simpleMessage("ボトムバー"),
     "navigationSection": MessageLookupByLibrary.simpleMessage("ナビゲーションバー"),
@@ -1263,6 +1272,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "preview": MessageLookupByLibrary.simpleMessage("プレビュー"),
     "previousMatch": MessageLookupByLibrary.simpleMessage("前の一致"),
     "previousPeriod": MessageLookupByLibrary.simpleMessage("前へ"),
+    "privacy": MessageLookupByLibrary.simpleMessage("Privacy"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("Privacy Policy"),
     "privacyPolicyContactContent": MessageLookupByLibrary.simpleMessage(
       "If you have questions about this privacy policy, please open an issue at https://github.com/aqiyoung/Skyward.",
@@ -1411,8 +1421,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "responseCode": MessageLookupByLibrary.simpleMessage("応答コード"),
     "restart": MessageLookupByLibrary.simpleMessage("再起動"),
     "restartCoreTip": MessageLookupByLibrary.simpleMessage("コアを再起動してもよろしいですか？"),
+    "restartPending": MessageLookupByLibrary.simpleMessage(
+      "Changes require applying and restarting VPN",
+    ),
+    "restartTag": MessageLookupByLibrary.simpleMessage("Restart VPN"),
     "restore": MessageLookupByLibrary.simpleMessage("復元"),
     "restoreAllData": MessageLookupByLibrary.simpleMessage("すべてのデータを復元"),
+    "restoreDefault": MessageLookupByLibrary.simpleMessage("Restore default"),
     "restoreOnlyConfig": MessageLookupByLibrary.simpleMessage("プロファイルのみ復元"),
     "restoreStrategy": MessageLookupByLibrary.simpleMessage("復元方式"),
     "restoreStrategyCompatible": MessageLookupByLibrary.simpleMessage("互換"),
@@ -1717,6 +1732,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "複合スタック。TCP はシステムのカーネルスタック、UDP は gVisor で処理します。切り替え後は VPN の再起動が必要です。",
     ),
     "stackMode": MessageLookupByLibrary.simpleMessage("スタックモード"),
+    "stackModeShortDesc": MessageLookupByLibrary.simpleMessage(
+      "Network stack; usually keep default",
+    ),
     "stackSystemDesc": MessageLookupByLibrary.simpleMessage(
       "TCP はシステムのカーネルスタック、UDP はカーネル転送で処理します。切り替え後は VPN の再起動が必要です。",
     ),
@@ -1796,6 +1814,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "trafficOverview": MessageLookupByLibrary.simpleMessage("トラフィック概要"),
     "trafficPeak": m91,
     "trafficPeakLine": m92,
+    "trafficProcessing": MessageLookupByLibrary.simpleMessage(
+      "Traffic processing",
+    ),
     "trafficRanking": MessageLookupByLibrary.simpleMessage("トラフィックランキング"),
     "trafficTotal": m93,
     "trafficTrend": MessageLookupByLibrary.simpleMessage("トラフィック傾向"),
@@ -1867,6 +1888,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "VPN は VpnService でシステムの全トラフィックを自動的にルーティングします。",
     ),
     "webDAVConfiguration": MessageLookupByLibrary.simpleMessage("WebDAV設定"),
+    "webrtcBlockedSafe": MessageLookupByLibrary.simpleMessage(
+      "Safest; some calls may fail",
+    ),
+    "webrtcFollowRules": MessageLookupByLibrary.simpleMessage(
+      "Don\'t intervene; follow rules",
+    ),
     "webrtcGuard": MessageLookupByLibrary.simpleMessage("WebRTC"),
     "webrtcGuardBlock": MessageLookupByLibrary.simpleMessage("遮断"),
     "webrtcGuardDesc": MessageLookupByLibrary.simpleMessage(
@@ -1874,6 +1901,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "webrtcGuardOff": MessageLookupByLibrary.simpleMessage("未処理"),
     "webrtcGuardProxy": MessageLookupByLibrary.simpleMessage("プロキシ経由"),
+    "webrtcGuardShortDesc": MessageLookupByLibrary.simpleMessage(
+      "Controls whether browsers can bypass proxy and expose real IP",
+    ),
     "webrtcLeakAdvice": MessageLookupByLibrary.simpleMessage(
       "「遮断」では反射アドレスが表示されないのが正常です。実際の漏れを調べるには、「詳細設定 → ネットワーク」で WebRTC を一時的に「そのまま」にし、確認後に戻してください。",
     ),
@@ -1900,6 +1930,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "webrtcLeakStunUnresolved": MessageLookupByLibrary.simpleMessage(
       "STUN ホストを解決できません。ネットワークが利用できません",
+    ),
+    "webrtcProxyUdp": MessageLookupByLibrary.simpleMessage(
+      "Needs UDP-capable node",
     ),
     "week": MessageLookupByLibrary.simpleMessage("週"),
     "weeklyRange": m96,

@@ -333,12 +333,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "addressTip": MessageLookupByLibrary.simpleMessage(
       "Введите корректный адрес WebDAV",
     ),
+    "advanced": MessageLookupByLibrary.simpleMessage("Advanced"),
     "advancedConfig": MessageLookupByLibrary.simpleMessage(
       "Расширенная конфигурация",
     ),
     "advancedConfigDesc": MessageLookupByLibrary.simpleMessage(
       "Расширенная конфигурация включает DNS, добавленные правила и скрипты.",
     ),
+    "advancedHint": MessageLookupByLibrary.simpleMessage("Advanced users only"),
     "ageEncryptedProfile": MessageLookupByLibrary.simpleMessage(
       "Зашифрованный профиль",
     ),
@@ -376,6 +378,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "appearance": MessageLookupByLibrary.simpleMessage("Appearance"),
     "appendSystemDns": MessageLookupByLibrary.simpleMessage(
       "Добавлять системный DNS",
+    ),
+    "applyRestartVpn": MessageLookupByLibrary.simpleMessage(
+      "Apply & restart VPN",
     ),
     "authentication": MessageLookupByLibrary.simpleMessage("Аутентификация"),
     "authenticationDesc": MessageLookupByLibrary.simpleMessage(
@@ -454,6 +459,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "bypassDomain": MessageLookupByLibrary.simpleMessage("Исключённые домены"),
     "bypassDomainDesc": MessageLookupByLibrary.simpleMessage(
       "Исключённые домены действуют только при включённом системном прокси.",
+    ),
+    "bypassDomainRequiresSystemProxy": MessageLookupByLibrary.simpleMessage(
+      "Enable system proxy first",
     ),
     "bypassPrivateRoute": MessageLookupByLibrary.simpleMessage(
       "Обходить частные адреса",
@@ -1374,6 +1382,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Дополнительные настройки темы",
     ),
     "motionSection": MessageLookupByLibrary.simpleMessage("Анимация"),
+    "mtuRangeHint": MessageLookupByLibrary.simpleMessage("Suggested 1280–1500"),
     "name": MessageLookupByLibrary.simpleMessage("Название"),
     "navigationBarStyle": MessageLookupByLibrary.simpleMessage("Нижняя панель"),
     "navigationSection": MessageLookupByLibrary.simpleMessage("Навигация"),
@@ -1538,6 +1547,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Предыдущее совпадение",
     ),
     "previousPeriod": MessageLookupByLibrary.simpleMessage("Назад"),
+    "privacy": MessageLookupByLibrary.simpleMessage("Privacy"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("Privacy Policy"),
     "privacyPolicyContactContent": MessageLookupByLibrary.simpleMessage(
       "If you have questions about this privacy policy, please open an issue at https://github.com/aqiyoung/Skyward.",
@@ -1704,10 +1714,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "restartCoreTip": MessageLookupByLibrary.simpleMessage(
       "Вы уверены, что хотите перезапустить ядро?",
     ),
+    "restartPending": MessageLookupByLibrary.simpleMessage(
+      "Changes require applying and restarting VPN",
+    ),
+    "restartTag": MessageLookupByLibrary.simpleMessage("Restart VPN"),
     "restore": MessageLookupByLibrary.simpleMessage("Восстановить"),
     "restoreAllData": MessageLookupByLibrary.simpleMessage(
       "Восстановить все данные",
     ),
+    "restoreDefault": MessageLookupByLibrary.simpleMessage("Restore default"),
     "restoreOnlyConfig": MessageLookupByLibrary.simpleMessage(
       "Восстановить только профили",
     ),
@@ -2072,6 +2087,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Гибрид: TCP через системный стек ядра, UDP через gVisor. После смены перезапустите VPN.",
     ),
     "stackMode": MessageLookupByLibrary.simpleMessage("Режим стека"),
+    "stackModeShortDesc": MessageLookupByLibrary.simpleMessage(
+      "Network stack; usually keep default",
+    ),
     "stackSystemDesc": MessageLookupByLibrary.simpleMessage(
       "TCP обрабатывает системный стек ядра, UDP пересылает ядро. После смены перезапустите VPN.",
     ),
@@ -2169,6 +2187,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "trafficOverview": MessageLookupByLibrary.simpleMessage("Обзор трафика"),
     "trafficPeak": m91,
     "trafficPeakLine": m92,
+    "trafficProcessing": MessageLookupByLibrary.simpleMessage(
+      "Traffic processing",
+    ),
     "trafficRanking": MessageLookupByLibrary.simpleMessage("Рейтинг трафика"),
     "trafficTotal": m93,
     "trafficTrend": MessageLookupByLibrary.simpleMessage("Динамика трафика"),
@@ -2258,6 +2279,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "webDAVConfiguration": MessageLookupByLibrary.simpleMessage(
       "Настройка WebDAV",
     ),
+    "webrtcBlockedSafe": MessageLookupByLibrary.simpleMessage(
+      "Safest; some calls may fail",
+    ),
+    "webrtcFollowRules": MessageLookupByLibrary.simpleMessage(
+      "Don\'t intervene; follow rules",
+    ),
     "webrtcGuard": MessageLookupByLibrary.simpleMessage("WebRTC"),
     "webrtcGuardBlock": MessageLookupByLibrary.simpleMessage("Блокировать"),
     "webrtcGuardDesc": MessageLookupByLibrary.simpleMessage(
@@ -2265,6 +2292,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "webrtcGuardOff": MessageLookupByLibrary.simpleMessage("Не трогать"),
     "webrtcGuardProxy": MessageLookupByLibrary.simpleMessage("Через прокси"),
+    "webrtcGuardShortDesc": MessageLookupByLibrary.simpleMessage(
+      "Controls whether browsers can bypass proxy and expose real IP",
+    ),
     "webrtcLeakAdvice": MessageLookupByLibrary.simpleMessage(
       "При «Блокировать» отсутствие отражённого адреса — норма. Чтобы проверить реальную утечку, временно включите «Не трогать» в «Дополнительно → Сеть», проверьте и верните назад.",
     ),
@@ -2293,6 +2323,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "webrtcLeakStunUnresolved": MessageLookupByLibrary.simpleMessage(
       "Не удалось разрешить адрес STUN: сеть недоступна",
+    ),
+    "webrtcProxyUdp": MessageLookupByLibrary.simpleMessage(
+      "Needs UDP-capable node",
     ),
     "week": MessageLookupByLibrary.simpleMessage("Неделя"),
     "weeklyRange": m96,

@@ -9366,6 +9366,141 @@ class AppLocalizations {
       args: [percent, upload, download],
     );
   }
+
+  /// `Traffic processing`
+  String get trafficProcessing {
+    return Intl.message(
+      'Traffic processing',
+      name: 'trafficProcessing',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Privacy`
+  String get privacy {
+    return Intl.message('Privacy', name: 'privacy', desc: '', args: []);
+  }
+
+  /// `Advanced`
+  String get advanced {
+    return Intl.message('Advanced', name: 'advanced', desc: '', args: []);
+  }
+
+  /// `Advanced users only`
+  String get advancedHint {
+    return Intl.message(
+      'Advanced users only',
+      name: 'advancedHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Apply & restart VPN`
+  String get applyRestartVpn {
+    return Intl.message(
+      'Apply & restart VPN',
+      name: 'applyRestartVpn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Changes require applying and restarting VPN`
+  String get restartPending {
+    return Intl.message(
+      'Changes require applying and restarting VPN',
+      name: 'restartPending',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Restart VPN`
+  String get restartTag {
+    return Intl.message('Restart VPN', name: 'restartTag', desc: '', args: []);
+  }
+
+  /// `Network stack; usually keep default`
+  String get stackModeShortDesc {
+    return Intl.message(
+      'Network stack; usually keep default',
+      name: 'stackModeShortDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Controls whether browsers can bypass proxy and expose real IP`
+  String get webrtcGuardShortDesc {
+    return Intl.message(
+      'Controls whether browsers can bypass proxy and expose real IP',
+      name: 'webrtcGuardShortDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Safest; some calls may fail`
+  String get webrtcBlockedSafe {
+    return Intl.message(
+      'Safest; some calls may fail',
+      name: 'webrtcBlockedSafe',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Needs UDP-capable node`
+  String get webrtcProxyUdp {
+    return Intl.message(
+      'Needs UDP-capable node',
+      name: 'webrtcProxyUdp',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Don't intervene; follow rules`
+  String get webrtcFollowRules {
+    return Intl.message(
+      'Don\'t intervene; follow rules',
+      name: 'webrtcFollowRules',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Suggested 1280–1500`
+  String get mtuRangeHint {
+    return Intl.message(
+      'Suggested 1280–1500',
+      name: 'mtuRangeHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Restore default`
+  String get restoreDefault {
+    return Intl.message(
+      'Restore default',
+      name: 'restoreDefault',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enable system proxy first`
+  String get bypassDomainRequiresSystemProxy {
+    return Intl.message(
+      'Enable system proxy first',
+      name: 'bypassDomainRequiresSystemProxy',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<AppLocalizations> {
