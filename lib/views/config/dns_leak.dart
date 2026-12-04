@@ -288,17 +288,14 @@ class _DnsLeakCheckState extends ConsumerState<DnsLeakCheck> {
           findings: stun,
         ),
         const SizedBox(height: 16),
+        TonalButton(
+          label: _running ? l.dnsLeakRunning : l.dnsLeakRerun,
+          glyph: AppGlyphs.refresh,
+          onPressed: _running ? null : _run,
+        ),
+        const SizedBox(height: 10),
         Row(
           children: [
-            Expanded(
-              flex: 2,
-              child: TonalButton(
-                label: _running ? l.dnsLeakRunning : l.dnsLeakRerun,
-                glyph: AppGlyphs.refresh,
-                onPressed: _running ? null : _run,
-              ),
-            ),
-            const SizedBox(width: 10),
             Expanded(
               child: TonalButton(
                 label: l.dnsLeakExternal,
@@ -337,7 +334,7 @@ class _CheckCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = context.colorScheme;
-    final warn = badgeWarn ? colorScheme.tertiary : colorScheme.primary;
+    final warn = badgeWarn ? const Color(0xFFE08A1E) : const Color(0xFF1E9E62);
     return Container(
       decoration: ShapeDecoration(
         color: SurfaceLevel.card.colorOf(colorScheme),
@@ -396,9 +393,9 @@ class _CheckRowState extends State<_CheckRow> {
     final l = context.appLocalizations;
     final colorScheme = context.colorScheme;
     final color = switch (finding.level) {
-      _Level.pass => colorScheme.primary,
-      _Level.warn => colorScheme.tertiary,
-      _Level.fail => colorScheme.error,
+      _Level.pass => const Color(0xFF1E9E62),
+      _Level.warn => const Color(0xFFE08A1E),
+      _Level.fail => const Color(0xFFD32F2F),
       _Level.unknown => colorScheme.onSurfaceVariant,
     };
     final label = switch (finding.level) {

@@ -165,7 +165,7 @@ class _StatusLine extends StatelessWidget {
     final appLocalizations = context.appLocalizations;
     final connected = status == CoreStatus.connected;
     final color = connected
-        ? context.colorScheme.primary
+        ? const Color(0xFF1E9E62)
         : context.colorScheme.onSurfaceVariant;
     final text = switch (status) {
       CoreStatus.connected => appLocalizations.connected,
