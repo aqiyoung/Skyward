@@ -1,10 +1,10 @@
 import 'package:skyward/ui/icons/glyph.dart';
 import 'package:skyward/ui/icons/glyph_icon.dart';
+import 'package:skyward/ui/icons/material_menu_icon.dart';
 import 'package:skyward/ui/shape.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// A row's leading mark: a thin line in the theme's colour, with no well or
-/// tile behind it, as an iOS 27 list leads its rows.
+/// A row's leading mark: a thin line in its own colour, with no tile behind it.
 class IconWell extends StatelessWidget {
   /// A 28 dp square holds a 17 dp glyph: the size Clash's row sets its symbol
   /// at, and large enough that a 1.5 dp stroke keeps its weight.
@@ -25,6 +25,7 @@ class IconWell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Container(
       width: side,
       height: side,
@@ -33,7 +34,7 @@ class IconWell extends StatelessWidget {
       child: GlyphIcon(
         glyph,
         size: glyphSize,
-        color: Theme.of(context).colorScheme.primary,
+        color: glyphColorOf(glyph) ?? colorScheme.onSurfaceVariant,
       ),
     );
   }
