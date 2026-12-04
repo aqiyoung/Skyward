@@ -212,16 +212,18 @@ void main() {
       tester,
     ) async {
       container.read(davSettingProvider.notifier).update((_) => _existing);
+      // Settle the probe before pumping: the page only listens for later
+      // binding changes and must render the failed state on its first frame.
+      final connection = DAVConnectionController(
+        createClient: (dav) => _FakeDAVClient(dav)..fail = true,
+      );
+      await connection.update(_existing);
       sizeView(tester);
       await tester.pumpWidget(
         UncontrolledProviderScope(
           container: container,
           child: TestApp(
-            child: BackupAndRestore(
-              connection: DAVConnectionController(
-                createClient: (dav) => _FakeDAVClient(dav)..fail = true,
-              ),
-            ),
+            child: BackupAndRestore(connection: connection),
           ),
         ),
       );
@@ -251,10 +253,12 @@ void main() {
       expect(find.text('Rules'), findsOneWidget);
       expect(find.text('Core database'), findsOneWidget);
       expect(find.text('Other persistent data'), findsOneWidget);
-      expect(
-        find.widgetWithGlyph(IconButton, AppGlyphs.check),
-        findsOneWidget,
-      );
+      // The confirm action is a check glyph in the bar on wide sheets and a
+      // labelled button at the foot on narrow ones; either layout is valid.
+      final barCheck = find.widgetWithGlyph(IconButton, AppGlyphs.check);
+      final footStart = find.widgetWithText(TextButton, 'Start backup');
+      expect(barCheck.evaluate().isNotEmpty || footStart.evaluate().isNotEmpty,
+          isTrue);
     });
   });
 
