@@ -110,33 +110,6 @@ class _DnsLeakCheckState extends ConsumerState<DnsLeakCheck> {
     }
   }
 
-  String _statusText(AppLocalizations l, _Level level) {
-    return switch (level) {
-      _Level.pass => l.dnsLeakPass,
-      _Level.warn => l.dnsLeakWarn,
-      _Level.fail => l.dnsLeakFail,
-      _Level.unknown => l.dnsLeakUnknown,
-    };
-  }
-
-  Color _statusColor(ColorScheme scheme, _Level level) {
-    return switch (level) {
-      _Level.pass => scheme.primary,
-      _Level.warn => scheme.tertiary,
-      _Level.fail => scheme.error,
-      _Level.unknown => scheme.onSurfaceVariant,
-    };
-  }
-
-  Glyph _statusGlyph(_Level level) {
-    return switch (level) {
-      _Level.pass => AppGlyphs.check,
-      _Level.warn => AppGlyphs.warning,
-      _Level.fail => AppGlyphs.error,
-      _Level.unknown => AppGlyphs.info,
-    };
-  }
-
   List<_Finding> _dnsFindings(
     AppLocalizations l,
     PatchClashConfig config,
@@ -279,20 +252,6 @@ class _DnsLeakCheckState extends ConsumerState<DnsLeakCheck> {
     ];
   }
 
-  Widget _row(BuildContext context, _Finding finding) {
-    return ListItem(
-      leading: IconWell(_statusGlyph(finding.level), side: 24),
-      title: Text(finding.title),
-      subtitle: finding.detail == null ? null : Text(finding.detail!),
-      trailing: Text(
-        _statusText(context.appLocalizations, finding.level),
-        style: context.listSubtitleStyle.copyWith(
-          color: _statusColor(context.colorScheme, finding.level),
-        ),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final l = context.appLocalizations;
@@ -301,37 +260,45 @@ class _DnsLeakCheckState extends ConsumerState<DnsLeakCheck> {
     final guard = ref.watch(
       appSettingProvider.select((state) => state.webrtcGuard),
     );
+    final dns = _dnsFindings(l, config, status);
+    final stun = _stunFindings(l, guard);
+    final attention = dns
+        .where((f) => f.level == _Level.warn || f.level == _Level.fail)
+        .length;
+    final dnsBadge = attention == 0
+        ? l.dnsLeakPass
+        : '$attention ${l.dnsLeakWarn}';
+    final webrtcBadge =
+        stun.any((f) => f.level == _Level.fail || f.level == _Level.warn)
+        ? l.dnsLeakWarn
+        : l.dnsLeakPass;
     return Column(
       children: [
-        generateSection(
-          leadingGap: false,
-          title: 'DNS',
-          items: [
-            for (final finding in _dnsFindings(l, config, status))
-              _row(context, finding),
-          ],
-          footer: l.dnsLeakAdvice,
+        _CheckCard(
+          title: l.dnsLeakCheck,
+          badge: dnsBadge,
+          badgeWarn: attention > 0,
+          findings: dns,
         ),
         const SizedBox(height: 16),
-        generateSection(
+        _CheckCard(
           title: 'WebRTC',
-          items: [
-            for (final finding in _stunFindings(l, guard))
-              _row(context, finding),
-          ],
-          footer: l.webrtcLeakAdvice,
+          badge: webrtcBadge,
+          badgeWarn: webrtcBadge == l.dnsLeakWarn,
+          findings: stun,
         ),
         const SizedBox(height: 16),
         Row(
           children: [
             Expanded(
+              flex: 2,
               child: TonalButton(
                 label: _running ? l.dnsLeakRunning : l.dnsLeakRerun,
                 glyph: AppGlyphs.refresh,
                 onPressed: _running ? null : _run,
               ),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: 10),
             Expanded(
               child: TonalButton(
                 label: l.dnsLeakExternal,
@@ -339,18 +306,170 @@ class _DnsLeakCheckState extends ConsumerState<DnsLeakCheck> {
                 onPressed: () => unawaited(_openExternal(_dnsLeakUrl)),
               ),
             ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: TonalButton(
+                label: l.webrtcLeakExternal,
+                glyph: AppGlyphs.link,
+                onPressed: () => unawaited(_openExternal(_webrtcLeakUrl)),
+              ),
+            ),
           ],
         ),
-        const SizedBox(height: 12),
-        SizedBox(
-          width: double.infinity,
-          child: TonalButton(
-            label: l.webrtcLeakExternal,
-            glyph: AppGlyphs.link,
-            onPressed: () => unawaited(_openExternal(_webrtcLeakUrl)),
+      ],
+    );
+  }
+}
+
+class _CheckCard extends StatelessWidget {
+  const _CheckCard({
+    required this.title,
+    required this.badge,
+    required this.badgeWarn,
+    required this.findings,
+  });
+
+  final String title;
+  final String badge;
+  final bool badgeWarn;
+  final List<_Finding> findings;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = context.colorScheme;
+    final warn = badgeWarn ? colorScheme.tertiary : colorScheme.primary;
+    return Container(
+      decoration: ShapeDecoration(
+        color: SurfaceLevel.card.colorOf(colorScheme),
+        shape: AppShape.xl,
+      ),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(title, style: AppTextStyle.headline.of(context)),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 4,
+                ),
+                decoration: ShapeDecoration(
+                  color: warn.withValues(alpha: 0.12),
+                  shape: AppShape.full,
+                ),
+                child: Text(
+                  badge,
+                  style: AppTextStyle.caption1
+                      .of(context)
+                      .copyWith(color: warn),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          for (final finding in findings) _CheckRow(finding: finding),
+        ],
+      ),
+    );
+  }
+}
+
+class _CheckRow extends StatefulWidget {
+  const _CheckRow({required this.finding});
+
+  final _Finding finding;
+
+  @override
+  State<_CheckRow> createState() => _CheckRowState();
+}
+
+class _CheckRowState extends State<_CheckRow> {
+  var _expanded = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final finding = widget.finding;
+    final l = context.appLocalizations;
+    final colorScheme = context.colorScheme;
+    final color = switch (finding.level) {
+      _Level.pass => colorScheme.primary,
+      _Level.warn => colorScheme.tertiary,
+      _Level.fail => colorScheme.error,
+      _Level.unknown => colorScheme.onSurfaceVariant,
+    };
+    final label = switch (finding.level) {
+      _Level.pass => l.dnsLeakPass,
+      _Level.warn => l.dnsLeakWarn,
+      _Level.fail => l.dnsLeakFail,
+      _Level.unknown => l.dnsLeakUnknown,
+    };
+    final detail = finding.detail ?? '';
+    final expandable = detail.contains(', ');
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      decoration: BoxDecoration(
+        border: Border(
+          top: BorderSide(
+            color: colorScheme.outlineVariant.withValues(alpha: 0.6),
           ),
         ),
-      ],
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 12,
+        children: [
+          Container(
+            width: 22,
+            height: 22,
+            decoration: BoxDecoration(shape: BoxShape.circle, color: color),
+            child: Center(
+              child: Text(
+                finding.level == _Level.pass ? '✓' : '!',
+                style: AppTextStyle.caption2
+                    .of(context)
+                    .copyWith(color: colorScheme.surface),
+              ),
+            ),
+          ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  finding.title,
+                  style: AppTextStyle.subheadline.of(context),
+                ),
+                if (detail.isNotEmpty)
+                  Text(
+                    _expanded || !expandable ? detail : '$detail …',
+                    style: AppTextStyle.caption1
+                        .of(context)
+                        .copyWith(color: colorScheme.onSurfaceVariant),
+                    maxLines: expandable && !_expanded ? 1 : null,
+                  ),
+              ],
+            ),
+          ),
+          if (expandable)
+            GestureDetector(
+              onTap: () => setState(() => _expanded = !_expanded),
+              child: Text(
+                _expanded ? '⌃' : '⌄',
+                style: AppTextStyle.subheadline
+                    .of(context)
+                    .copyWith(color: color),
+              ),
+            ),
+          Text(
+            label,
+            style: AppTextStyle.caption1.of(context).copyWith(color: color),
+          ),
+        ],
+      ),
     );
   }
 }
