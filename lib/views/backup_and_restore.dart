@@ -179,7 +179,7 @@ class _BackupAndRestoreState extends ConsumerState<BackupAndRestore> {
         return true;
       },
       name: ref.read(davSettingProvider)?.fileName ?? defaultDavFileName,
-      type: l.remote,
+      location: l.remote,
     );
   }
 
@@ -205,7 +205,7 @@ class _BackupAndRestoreState extends ConsumerState<BackupAndRestore> {
         return savedPath != null;
       },
       name: getBackupFileName(),
-      type: l.local,
+      location: l.local,
     );
   }
 
