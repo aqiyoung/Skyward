@@ -44,14 +44,6 @@ class _BackupAndRestoreState extends ConsumerState<BackupAndRestore> {
 
   late final DAVConnectionController _davConnection;
   late final bool _ownsConnection;
-  List<BackupRecord> _history = const [];
-
-  Future<void> _reloadHistory() async {
-    final history = await loadBackupHistory();
-    if (!mounted) return;
-    setState(() => _history = history);
-  }
-
   @override
   void initState() {
     super.initState();
@@ -62,7 +54,6 @@ class _BackupAndRestoreState extends ConsumerState<BackupAndRestore> {
     ref.listenManual(davSettingProvider, (_, _) {
       _updateDAVClient();
     }, fireImmediately: true);
-    unawaited(_reloadHistory());
   }
 
   void _updateDAVClient() {
@@ -143,7 +134,6 @@ class _BackupAndRestoreState extends ConsumerState<BackupAndRestore> {
               path: savedPath,
             ),
           );
-          await _reloadHistory();
         } else if (savedPath != null) {
           // A failed upload must not leave an orphaned private copy behind.
           await File(savedPath!).safeDelete();
@@ -244,119 +234,6 @@ class _BackupAndRestoreState extends ConsumerState<BackupAndRestore> {
     );
   }
 
-  Future<void> _showRecord(BackupRecord record) async {
-    final l = context.appLocalizations;
-    final action = await dialogs.showCommonDialog<_RecordAction>(
-      child: Builder(
-        builder: (context) => CommonDialog(
-          title: record.name,
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-          destructive: true,
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: Text(l.cancel),
-            ),
-            TextButton(
-              onPressed: () => Navigator.pop(context, _RecordAction.upload),
-              child: Text(l.exportOrUpload),
-            ),
-            TextButton(
-              onPressed: () => Navigator.pop(context, _RecordAction.restore),
-              child: Text(l.restoreBackup),
-            ),
-            TextButton(
-              onPressed: () => Navigator.pop(context, _RecordAction.delete),
-              child: Text(l.delete),
-            ),
-          ],
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (record.path == null)
-                Text(
-                  l.recordOnlyMetadata,
-                  style: AppTextStyle.caption1
-                      .of(context)
-                      .copyWith(color: context.colorScheme.onSurfaceVariant),
-                ),
-            ],
-          ),
-        ),
-      ),
-    );
-    if (action == null || !mounted) return;
-    switch (action) {
-      case _RecordAction.upload:
-        await _exportRecord(record);
-      case _RecordAction.restore:
-        await _restoreRecord(record);
-      case _RecordAction.delete:
-        await _deleteRecord(record);
-    }
-  }
-
-  bool _archiveExists(BackupRecord record) {
-    final path = record.path;
-    return path != null && File(path).existsSync();
-  }
-
-  Future<void> _restoreRecord(BackupRecord record) async {
-    final l = context.appLocalizations;
-    if (!_archiveExists(record)) {
-      final ok = await dialogs.showMessage(
-        title: l.restoreBackup,
-        message: TextSpan(text: l.recordOnlyMetadata),
-      );
-      if (ok != true || !mounted) return;
-      await _restoreOnLocal();
-      return;
-    }
-    if (!await _confirmRestore() || !mounted) return;
-    final option = await _pickRestoreOption();
-    if (option == null || !mounted) return;
-    await _restore(option, (_) async => record.path!);
-  }
-
-  Future<void> _exportRecord(BackupRecord record) async {
-    final l = context.appLocalizations;
-    if (!_archiveExists(record)) {
-      await dialogs.showAlert(
-        title: l.exportOrUpload,
-        message: TextSpan(text: l.recordOnlyMetadata),
-      );
-      return;
-    }
-    final client = _davConnection.client;
-    if (client != null) {
-      await _run(
-        title: l.exportOrUpload,
-        successMessage: l.backupSuccess,
-        task: () async {
-          await client.upload(record.path!);
-          return true;
-        },
-      );
-      return;
-    }
-    await picker.saveFileWithPath(record.name, record.path!);
-  }
-
-  Future<void> _deleteRecord(BackupRecord record) async {
-    final l = context.appLocalizations;
-    final ok = await dialogs.showMessage(
-      title: record.name,
-      message: TextSpan(text: l.deleteBackupConfirm),
-      confirmText: l.delete,
-      destructive: true,
-    );
-    if (ok != true || !mounted) return;
-    final path = record.path;
-    if (path != null) await File(path).safeDelete();
-    await removeBackupRecord(record.id);
-    await _reloadHistory();
-  }
-
   @override
   Widget build(BuildContext context) {
     final l = context.appLocalizations;
@@ -382,8 +259,6 @@ class _BackupAndRestoreState extends ConsumerState<BackupAndRestore> {
             horizontal: 16,
           ).copyWith(bottom: 16 + context.bottomInset),
           children: [
-            _OverviewCard(history: _history),
-            const SizedBox(height: 16),
             _WebDavCard(
               dav: dav,
               connectivity: _davConnection.value,
@@ -402,7 +277,6 @@ class _BackupAndRestoreState extends ConsumerState<BackupAndRestore> {
                 );
                 if (ok != true || !mounted) return;
                 ref.read(davSettingProvider.notifier).update((_) => null);
-                await _reloadHistory();
               },
             ),
             const SizedBox(height: 16),
@@ -411,15 +285,8 @@ class _BackupAndRestoreState extends ConsumerState<BackupAndRestore> {
               onRestore: _restoreOnLocal,
             ),
             const SizedBox(height: 16),
-            _HistoryCard(
-              history: _history,
-              onOpen: _showRecord,
-              onDelete: _deleteRecord,
-            ),
-            const SizedBox(height: 16),
-            generateSection(
-              title: l.restoreSettings,
-              items: [
+            _RestoreCard(
+              strategyItems: [
                 ConfigOptionsItem<RestoreStrategy>(
                   title: (l) => l.restoreStrategy,
                   options: RestoreStrategy.values,
@@ -433,21 +300,18 @@ class _BackupAndRestoreState extends ConsumerState<BackupAndRestore> {
                         (state) => state.copyWith(restoreStrategy: value),
                       ),
                 ),
-                // The archive task always collects every category; there is
-                // no partial-scope setting in this version. Show the fixed
-                // scope as a read-only row rather than a fake switch.
-                ListItem(
-                  leading: const IconWell(AppGlyphs.resources),
-                  title: Text(l.backupScopeCurrent),
-                  subtitle: Text(l.backupScopeAllDesc),
-                  trailing: Text(
-                    l.backupScopeAll,
-                    style: AppTextStyle.caption1
-                        .of(context)
-                        .copyWith(color: context.colorScheme.onSurfaceVariant),
-                  ),
-                ),
               ],
+              scopeItem: ListItem(
+                leading: const IconWell(AppGlyphs.resources),
+                title: Text(l.backupScopeCurrent),
+                subtitle: Text(l.backupScopeAllDesc),
+                trailing: Text(
+                  l.backupScopeAll,
+                  style: AppTextStyle.caption1
+                      .of(context)
+                      .copyWith(color: context.colorScheme.onSurfaceVariant),
+                ),
+              ),
             ),
           ],
         ),
@@ -455,169 +319,9 @@ class _BackupAndRestoreState extends ConsumerState<BackupAndRestore> {
     );
   }
 }
-
-String _formatBackupTime(DateTime time) =>
-    '${time.year}-${time.month.toString().padLeft(2, '0')}-'
-    '${time.day.toString().padLeft(2, '0')} '
-    '${time.hour.toString().padLeft(2, '0')}:'
-    '${time.minute.toString().padLeft(2, '0')}';
 
 /// Compact stamp for the overview figure, which only has a third of the card
 /// width. The full timestamp is kept in the history rows.
-String _formatOverviewTime(DateTime time) =>
-    '${time.month.toString().padLeft(2, '0')}-'
-    '${time.day.toString().padLeft(2, '0')}';
-
-class _OverviewCard extends StatelessWidget {
-  const _OverviewCard({required this.history});
-
-  final List<BackupRecord> history;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.appLocalizations;
-    final colorScheme = context.colorScheme;
-    final latest = history.isEmpty ? null : history.first;
-    final total = history.fold<int>(0, (sum, item) => sum + item.size);
-    // One card, not a card inside a card: the extra inset surface only added
-    // a second edge to read. The three figures are separated by rules instead.
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: ShapeDecoration(
-        color: SurfaceLevel.card.colorOf(colorScheme),
-        shape: AppShape.xl,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              const IconWell(AppGlyphs.resources),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      l.dataBackupCenter,
-                      style: AppTextStyle.headline.of(context),
-                    ),
-                    Text(
-                      l.manageYourData,
-                      style: AppTextStyle.caption1
-                          .of(context)
-                          .copyWith(color: colorScheme.onSurfaceVariant),
-                    ),
-                  ],
-                ),
-              ),
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                decoration: ShapeDecoration(
-                  color: const Color(0xFF16A34A).withValues(alpha: 0.12),
-                  shape: AppShape.full,
-                ),
-                child: Text(
-                  l.localStorage,
-                  style: AppTextStyle.caption2
-                      .of(context)
-                      .copyWith(color: const Color(0xFF16A34A)),
-                ),
-              ),
-            ],
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 16),
-            child: Divider(height: 1, color: colorScheme.outlineVariant),
-          ),
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                _Stat(value: '${history.length}', label: l.backupCount),
-                _StatRule(color: colorScheme.outlineVariant),
-                _Stat(
-                  value: latest == null
-                      ? '--'
-                      : _formatOverviewTime(latest.createdAt),
-                  label: l.recentBackup,
-                ),
-                _StatRule(color: colorScheme.outlineVariant),
-                _Stat(
-                  value: total == 0 ? '--' : total.traffic.show,
-                  label: l.backupSize,
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// A hairline between two figures, so each column reads as its own cell
-/// instead of three numbers floating in one box.
-class _StatRule extends StatelessWidget {
-  const _StatRule({required this.color});
-
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) => VerticalDivider(
-    width: 1,
-    thickness: 1,
-    indent: 2,
-    endIndent: 2,
-    color: color,
-  );
-}
-
-class _Stat extends StatelessWidget {
-  const _Stat({required this.value, required this.label});
-
-  final String value;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    // One size for all three figures. Scaling each value to fit made the
-    // count render large and the timestamp render small, so the row looked
-    // like three different type sizes by accident.
-    return Expanded(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              value,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              textAlign: TextAlign.center,
-              style: AppTextStyle.title2.of(context),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              textAlign: TextAlign.center,
-              style: AppTextStyle.caption2
-                  .of(context)
-                  .copyWith(color: context.colorScheme.onSurfaceVariant),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// WebDAV has four real states: not bound, probing, connected and failed.
-/// The old page collapsed "failed" into "not bound", so a broken server
-/// looked the same as never having configured one.
 class _WebDavCard extends StatelessWidget {
   const _WebDavCard({
     required this.dav,
@@ -662,109 +366,149 @@ class _WebDavCard extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              const IconWell(AppGlyphs.cloudSync),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(l.remote, style: AppTextStyle.headline.of(context)),
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                const IconWell(AppGlyphs.cloudSync),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    l.remote,
+                    style: AppTextStyle.headline.of(context),
+                  ),
+                ),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 5,
+                  ),
+                  decoration: ShapeDecoration(
+                    color: color.withValues(alpha: 0.12),
+                    shape: AppShape.full,
+                  ),
+                  child: Text(
+                    label,
+                    style: AppTextStyle.caption2
+                        .of(context)
+                        .copyWith(color: color),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            if (!bound) ...[
+              Text(
+                l.webdavNotBoundDesc,
+                style: AppTextStyle.caption1
+                    .of(context)
+                    .copyWith(color: colorScheme.onSurfaceVariant),
               ),
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                decoration: ShapeDecoration(
-                  color: color.withValues(alpha: 0.12),
-                  shape: AppShape.full,
+              const SizedBox(height: 16),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TonalButton(label: l.bindWebDAV, onPressed: onBind),
+              ),
+            ] else ...[
+              ListItem(
+                leading: const IconWell(AppGlyphs.cloudSync),
+                title: Text(dav!.user),
+                subtitle: Text(
+                  '${l.serverAddress}: ${_maskUri(dav!.uri)}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
-                child: Text(
-                  label,
-                  style: AppTextStyle.caption2
-                      .of(context)
-                      .copyWith(color: color),
+                trailing: TonalButton(label: l.edit, onPressed: onBind),
+              ),
+              if (failed)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Text(
+                    l.webdavConnectFailedDesc,
+                    style: AppTextStyle.caption1
+                        .of(context)
+                        .copyWith(color: colorScheme.destructive),
+                  ),
+                )
+              else if (ok)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Text(
+                    l.webdavBoundDescShort,
+                    style: AppTextStyle.caption1
+                        .of(context)
+                        .copyWith(color: colorScheme.onSurfaceVariant),
+                  ),
                 ),
+              Row(
+                children: [
+                  Expanded(
+                    child: TonalButton(
+                      label: l.testConnection,
+                      onPressed: probing ? null : onTest,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: TonalButton(
+                      label: l.uploadBackup,
+                      onPressed: probing ? null : onUpload,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Expanded(
+                    child: TonalButton(
+                      label: l.downloadRestore,
+                      onPressed: probing ? null : onBrowse,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: TonalButton(label: l.unbind, onPressed: onUnbind),
+                  ),
+                ],
               ),
             ],
-          ),
-          const SizedBox(height: 12),
-          if (!bound) ...[
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _RestoreCard extends StatelessWidget {
+  const _RestoreCard({required this.strategyItems, required this.scopeItem});
+
+  final List<Widget> strategyItems;
+  final Widget scopeItem;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.appLocalizations;
+    return Material(
+      color: SurfaceLevel.card.colorOf(context.colorScheme),
+      shape: AppShape.xl,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l.restoreSettings, style: AppTextStyle.headline.of(context)),
+            const SizedBox(height: 4),
             Text(
-              l.webdavNotBoundDesc,
-              style: AppTextStyle.subheadline
+              l.restoreStrategy,
+              style: AppTextStyle.caption1
                   .of(context)
-                  .copyWith(color: colorScheme.onSurfaceVariant),
-            ),
-            const SizedBox(height: 16),
-            SizedBox(
-              width: double.infinity,
-              child: TonalButton(label: l.bindWebDAV, onPressed: onBind),
-            ),
-          ] else ...[
-            ListItem(
-              leading: const IconWell(AppGlyphs.cloudSync),
-              title: Text(dav!.user),
-              subtitle: Text(
-                '${l.serverAddress}: ${_maskUri(dav!.uri)}',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-              trailing: TonalButton(label: l.edit, onPressed: onBind),
-            ),
-            if (failed)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Text(
-                  l.webdavConnectFailedDesc,
-                  style: AppTextStyle.caption1
-                      .of(context)
-                      .copyWith(color: colorScheme.destructive),
-                ),
-              )
-            else if (ok)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Text(
-                  l.webdavBoundDescShort,
-                  style: AppTextStyle.caption1
-                      .of(context)
-                      .copyWith(color: colorScheme.onSurfaceVariant),
-                ),
-              ),
-            Row(
-              children: [
-                Expanded(
-                  child: TonalButton(
-                    label: l.testConnection,
-                    onPressed: probing ? null : onTest,
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: TonalButton(
-                    label: l.uploadBackup,
-                    onPressed: probing ? null : onUpload,
-                  ),
-                ),
-              ],
+                  .copyWith(color: context.colorScheme.onSurfaceVariant),
             ),
             const SizedBox(height: 8),
-            Row(
-              children: [
-                Expanded(
-                  child: TonalButton(
-                    label: l.downloadRestore,
-                    onPressed: probing ? null : onBrowse,
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: TonalButton(label: l.unbind, onPressed: onUnbind),
-                ),
-              ],
-            ),
+            ...strategyItems,
+            scopeItem,
           ],
-        ],
         ),
       ),
     );
@@ -835,194 +579,6 @@ class _LocalCard extends StatelessWidget {
   }
 }
 
-enum _RecordAction { upload, restore, delete }
-
-class _HistoryCard extends StatelessWidget {
-  const _HistoryCard({
-    required this.history,
-    required this.onOpen,
-    required this.onDelete,
-  });
-
-  final List<BackupRecord> history;
-  final ValueChanged<BackupRecord> onOpen;
-  final ValueChanged<BackupRecord> onDelete;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.appLocalizations;
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: ShapeDecoration(
-        color: SurfaceLevel.card.colorOf(context.colorScheme),
-        shape: AppShape.xl,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  l.backupRecords,
-                  style: AppTextStyle.headline.of(context),
-                ),
-              ),
-              Text(
-                l.allRecords,
-                style: AppTextStyle.caption1
-                    .of(context)
-                    .copyWith(color: context.colorScheme.onSurfaceVariant),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          if (history.isEmpty)
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(vertical: 28),
-              decoration: ShapeDecoration(
-                color: SurfaceLevel.page.colorOf(context.colorScheme),
-                shape: AppShape.md,
-              ),
-              child: Column(
-                children: [
-                  const IconWell(AppGlyphs.resources),
-                  const SizedBox(height: 10),
-                  Text(l.noBackupRecords, style: AppTextStyle.body.of(context)),
-                  const SizedBox(height: 4),
-                  Text(
-                    l.noBackupRecordsDesc,
-                    style: AppTextStyle.caption1
-                        .of(context)
-                        .copyWith(color: context.colorScheme.onSurfaceVariant),
-                  ),
-                ],
-              ),
-            )
-          else
-            for (final record in history)
-              _RecordTile(
-                record: record,
-                onOpen: () => onOpen(record),
-                onDelete: () => onDelete(record),
-              ),
-        ],
-      ),
-    );
-  }
-}
-
-class _RecordTile extends StatelessWidget {
-  const _RecordTile({
-    required this.record,
-    required this.onOpen,
-    required this.onDelete,
-  });
-
-  final BackupRecord record;
-  final VoidCallback onOpen;
-  final VoidCallback onDelete;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.appLocalizations;
-    final colorScheme = context.colorScheme;
-    // The file name is the tile title; repeating it as the first field made
-    // every row read the same line twice. Metadata only lives down here.
-    final fields = <(String, String)>[
-      (l.backupTime, _formatBackupTime(record.createdAt)),
-      (l.backupSize, record.size.traffic.show),
-      (l.backupType, record.type),
-      (l.dataVersion, record.version?.toString() ?? '--'),
-      (l.storageLocation, record.path != null ? record.type : '--'),
-    ];
-    return Container(
-      margin: const EdgeInsets.only(bottom: 8),
-      child: Material(
-        color: SurfaceLevel.page.colorOf(colorScheme),
-        shape: AppShape.md,
-        child: InkWell(
-          onTap: onOpen,
-          child: Padding(
-            padding: const EdgeInsets.all(12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        record.name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTextStyle.body.of(context),
-                      ),
-                    ),
-                    Tooltip(
-                      message: l.deleteBackup,
-                      child: InkWell(
-                        onTap: onDelete,
-                        child: const Padding(
-                          padding: EdgeInsets.all(6),
-                          child: GlyphIcon(AppGlyphs.delete, size: 18),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                Divider(height: 1, color: colorScheme.outlineVariant),
-                const SizedBox(height: 4),
-                for (final (index, (label, value)) in fields.indexed) ...[
-                  if (index > 0)
-                    Divider(
-                      height: 1,
-                      indent: 84,
-                      color: colorScheme.outlineVariant.withValues(
-                        alpha: 0.5,
-                      ),
-                    ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 6),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        SizedBox(
-                          width: 84,
-                          child: Text(
-                            label,
-                            style: AppTextStyle.caption1
-                                .of(context)
-                                .copyWith(color: colorScheme.onSurfaceVariant),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            value,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppTextStyle.footnote.of(context),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// The confirmation sheet behind "Create full backup". The scope list is a
-/// statement of what the archive task already collects; it is not a set of
-/// toggles, so nobody can uncheck a category and later wonder why a restore
-/// came back incomplete.
 class BackupConfirmSheet extends StatelessWidget {
   const BackupConfirmSheet({super.key, required this.onStart});
 
