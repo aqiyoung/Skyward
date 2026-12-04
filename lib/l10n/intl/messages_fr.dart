@@ -513,12 +513,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "addressTip": MessageLookupByLibrary.simpleMessage(
       "Veuillez saisir une adresse WebDAV valide",
     ),
+    "advanced": MessageLookupByLibrary.simpleMessage("Advanced"),
     "advancedConfig": MessageLookupByLibrary.simpleMessage(
       "Configuration avancée",
     ),
     "advancedConfigDesc": MessageLookupByLibrary.simpleMessage(
       "La configuration avancée regroupe le DNS, les règles ajoutées et les scripts.",
     ),
+    "advancedHint": MessageLookupByLibrary.simpleMessage("Advanced users only"),
     "ageEncryptedProfile": MessageLookupByLibrary.simpleMessage(
       "Profil chiffré",
     ),
@@ -557,6 +559,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "appearance": MessageLookupByLibrary.simpleMessage("Appearance"),
     "appendSystemDns": MessageLookupByLibrary.simpleMessage(
       "Ajouter le DNS du système",
+    ),
+    "applyRestartVpn": MessageLookupByLibrary.simpleMessage(
+      "Apply & restart VPN",
     ),
     "authentication": MessageLookupByLibrary.simpleMessage("Authentification"),
     "authenticationDesc": MessageLookupByLibrary.simpleMessage(
@@ -610,7 +615,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Exporter config, noeuds, abonnements, regles et base de donnees",
     ),
     "backupIntegrityNote": MessageLookupByLibrary.simpleMessage(
-      "L'intégrité est vérifiée avant la création de l'archive.",
+      "L\'intégrité est vérifiée avant la création de l\'archive.",
     ),
     "backupIntent": MessageLookupByLibrary.simpleMessage(
       "Les données suivantes seront empaquetées et enregistrées.",
@@ -626,7 +631,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Réglages, profils, abonnements, règles et base de données",
     ),
     "backupScopeConfig": MessageLookupByLibrary.simpleMessage(
-      "Réglages de l'application",
+      "Réglages de l\'application",
     ),
     "backupScopeConfigDesc": MessageLookupByLibrary.simpleMessage(
       "Préférences et paramètres de configuration",
@@ -638,7 +643,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Base de données principale",
     ),
     "backupScopeDatabaseDesc": MessageLookupByLibrary.simpleMessage(
-      "Base de données persistante de l'application",
+      "Base de données persistante de l\'application",
     ),
     "backupScopeOther": MessageLookupByLibrary.simpleMessage(
       "Autres données persistantes",
@@ -658,7 +663,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Abonnements",
     ),
     "backupScopeSubscriptionsDesc": MessageLookupByLibrary.simpleMessage(
-      "Paramètres d'abonnement et données enregistrées",
+      "Paramètres d\'abonnement et données enregistrées",
     ),
     "backupSize": MessageLookupByLibrary.simpleMessage(
       "Taille de la sauvegarde",
@@ -699,6 +704,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "bypassDomain": MessageLookupByLibrary.simpleMessage("Domaines contournés"),
     "bypassDomainDesc": MessageLookupByLibrary.simpleMessage(
       "Les domaines contournés ne s’appliquent que si le proxy système est activé.",
+    ),
+    "bypassDomainRequiresSystemProxy": MessageLookupByLibrary.simpleMessage(
+      "Enable system proxy first",
     ),
     "bypassPrivateRoute": MessageLookupByLibrary.simpleMessage(
       "Contourner les adresses privées",
@@ -931,7 +939,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "delete": MessageLookupByLibrary.simpleMessage("Supprimer"),
     "deleteBackup": MessageLookupByLibrary.simpleMessage(
-      "Supprimer l'historique",
+      "Supprimer l\'historique",
     ),
     "deleteBackupConfirm": MessageLookupByLibrary.simpleMessage(
       "Supprimer cet historique ? Le fichier local ne sera pas supprimé.",
@@ -1679,6 +1687,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Plus d\'options de thème",
     ),
     "motionSection": MessageLookupByLibrary.simpleMessage("Animation"),
+    "mtuRangeHint": MessageLookupByLibrary.simpleMessage("Suggested 1280–1500"),
     "name": MessageLookupByLibrary.simpleMessage("Nom"),
     "navigationBarStyle": MessageLookupByLibrary.simpleMessage(
       "Barre inférieure",
@@ -1723,7 +1732,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "nextPeriod": MessageLookupByLibrary.simpleMessage("Suivant"),
     "no": MessageLookupByLibrary.simpleMessage("Non"),
     "noBackupRecords": MessageLookupByLibrary.simpleMessage(
-      "Aucun historique pour l'instant",
+      "Aucun historique pour l\'instant",
     ),
     "noBackupRecordsDesc": MessageLookupByLibrary.simpleMessage(
       "Les historiques apparaîtront ici après une sauvegarde.",
@@ -1857,6 +1866,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "preview": MessageLookupByLibrary.simpleMessage("Aperçu"),
     "previousMatch": MessageLookupByLibrary.simpleMessage("Résultat précédent"),
     "previousPeriod": MessageLookupByLibrary.simpleMessage("Précédent"),
+    "privacy": MessageLookupByLibrary.simpleMessage("Privacy"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("Privacy Policy"),
     "privacyPolicyContactContent": MessageLookupByLibrary.simpleMessage(
       "If you have questions about this privacy policy, please open an issue at https://github.com/threely-lab/Skyward.",
@@ -2623,7 +2633,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "recentRequests": MessageLookupByLibrary.simpleMessage("Requêtes récentes"),
     "recommendedIcons": MessageLookupByLibrary.simpleMessage("Suggestions"),
     "recordOnlyMetadata": MessageLookupByLibrary.simpleMessage(
-      "Cet historique ne contient que des métadonnées ; restaurez depuis le fichier d'origine.",
+      "Cet historique ne contient que des métadonnées ; restaurez depuis le fichier d\'origine.",
     ),
     "recordType": MessageLookupByLibrary.simpleMessage("Type d’enregistrement"),
     "redirPort": MessageLookupByLibrary.simpleMessage("Port Redir"),
@@ -2679,6 +2689,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "restartCoreTip": MessageLookupByLibrary.simpleMessage(
       "Voulez-vous vraiment redémarrer le cœur ?",
     ),
+    "restartPending": MessageLookupByLibrary.simpleMessage(
+      "Changes require applying and restarting VPN",
+    ),
+    "restartTag": MessageLookupByLibrary.simpleMessage("Restart VPN"),
     "restore": MessageLookupByLibrary.simpleMessage("Restaurer"),
     "restoreAllData": MessageLookupByLibrary.simpleMessage(
       "Restaurer toutes les données",
@@ -2690,11 +2704,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "Importer toutes les données depuis un fichier local",
     ),
     "restoreConfirmDesc": MessageLookupByLibrary.simpleMessage(
-      "La restauration écrase les données actuelles et ne peut pas être annulée. Assurez-vous d'avoir une sauvegarde.",
+      "La restauration écrase les données actuelles et ne peut pas être annulée. Assurez-vous d\'avoir une sauvegarde.",
     ),
     "restoreConfirmTitle": MessageLookupByLibrary.simpleMessage(
       "Confirmer la restauration",
     ),
+    "restoreDefault": MessageLookupByLibrary.simpleMessage("Restore default"),
     "restoreFullDesc": MessageLookupByLibrary.simpleMessage(
       "Importer les donnees completes depuis un fichier local",
     ),
@@ -3095,6 +3110,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Hybride : TCP via la pile noyau du système, UDP via gVisor. Redémarrez le VPN après le changement.",
     ),
     "stackMode": MessageLookupByLibrary.simpleMessage("Mode de pile"),
+    "stackModeShortDesc": MessageLookupByLibrary.simpleMessage(
+      "Network stack; usually keep default",
+    ),
     "stackSystemDesc": MessageLookupByLibrary.simpleMessage(
       "TCP est traité par la pile noyau du système, UDP est transféré par le noyau. Redémarrez le VPN après le changement.",
     ),
@@ -3202,6 +3220,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "trafficPeak": m159,
     "trafficPeakDateLine": m160,
     "trafficPeakLine": m161,
+    "trafficProcessing": MessageLookupByLibrary.simpleMessage(
+      "Traffic processing",
+    ),
     "trafficRanking": MessageLookupByLibrary.simpleMessage(
       "Classement du trafic",
     ),
@@ -3313,7 +3334,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Échec de connexion",
     ),
     "webdavConnectFailedDesc": MessageLookupByLibrary.simpleMessage(
-      "Serveur inaccessible. Vérifiez l'adresse et le réseau, puis réessayez.",
+      "Serveur inaccessible. Vérifiez l\'adresse et le réseau, puis réessayez.",
     ),
     "webdavDesc": MessageLookupByLibrary.simpleMessage(
       "Stocker les sauvegardes sur votre serveur WebDAV, upload et download manuels",
@@ -3322,6 +3343,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "webdavNotBoundDesc": MessageLookupByLibrary.simpleMessage(
       "Liez votre propre serveur WebDAV pour téléverser des sauvegardes, parcourir les fichiers distants et restaurer.",
     ),
+    "webrtcBlockedSafe": MessageLookupByLibrary.simpleMessage(
+      "Safest; some calls may fail",
+    ),
+    "webrtcFollowRules": MessageLookupByLibrary.simpleMessage(
+      "Don\'t intervene; follow rules",
+    ),
     "webrtcGuard": MessageLookupByLibrary.simpleMessage("WebRTC"),
     "webrtcGuardBlock": MessageLookupByLibrary.simpleMessage("Bloquer"),
     "webrtcGuardDesc": MessageLookupByLibrary.simpleMessage(
@@ -3329,6 +3356,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "webrtcGuardOff": MessageLookupByLibrary.simpleMessage("Laisser passer"),
     "webrtcGuardProxy": MessageLookupByLibrary.simpleMessage("Via le proxy"),
+    "webrtcGuardShortDesc": MessageLookupByLibrary.simpleMessage(
+      "Controls whether browsers can bypass proxy and expose real IP",
+    ),
     "webrtcLeakAdvice": MessageLookupByLibrary.simpleMessage(
       "En mode « Bloquer », l’absence d’adresse réfléchie est normale. Pour tester une fuite réelle, passez temporairement WebRTC sur « Laisser passer » dans « Avancé → Réseau », vérifiez, puis rétablissez le réglage.",
     ),
@@ -3359,6 +3389,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "webrtcLeakStunUnresolved": MessageLookupByLibrary.simpleMessage(
       "Hôte STUN introuvable : réseau indisponible",
+    ),
+    "webrtcProxyUdp": MessageLookupByLibrary.simpleMessage(
+      "Needs UDP-capable node",
     ),
     "week": MessageLookupByLibrary.simpleMessage("Semaine"),
     "weekOfYear": m165,

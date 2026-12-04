@@ -489,12 +489,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "addressTip": MessageLookupByLibrary.simpleMessage(
       "Please enter a valid WebDAV address",
     ),
+    "advanced": MessageLookupByLibrary.simpleMessage("Advanced"),
     "advancedConfig": MessageLookupByLibrary.simpleMessage(
       "Advanced configuration",
     ),
     "advancedConfigDesc": MessageLookupByLibrary.simpleMessage(
       "Advanced configuration holds DNS, added rules, and scripts.",
     ),
+    "advancedHint": MessageLookupByLibrary.simpleMessage("Advanced users only"),
     "ageEncryptedProfile": MessageLookupByLibrary.simpleMessage(
       "Encrypted profile",
     ),
@@ -529,6 +531,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "appearance": MessageLookupByLibrary.simpleMessage("Appearance"),
     "appendSystemDns": MessageLookupByLibrary.simpleMessage(
       "Append system DNS",
+    ),
+    "applyRestartVpn": MessageLookupByLibrary.simpleMessage(
+      "Apply & restart VPN",
     ),
     "authentication": MessageLookupByLibrary.simpleMessage("Authentication"),
     "authenticationDesc": MessageLookupByLibrary.simpleMessage(
@@ -596,7 +601,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Core database",
     ),
     "backupScopeDatabaseDesc": MessageLookupByLibrary.simpleMessage(
-      "The app's persistent database",
+      "The app\'s persistent database",
     ),
     "backupScopeOther": MessageLookupByLibrary.simpleMessage(
       "Other persistent data",
@@ -653,6 +658,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "bypassDomain": MessageLookupByLibrary.simpleMessage("Bypass domains"),
     "bypassDomainDesc": MessageLookupByLibrary.simpleMessage(
       "Bypass domains apply only while the system proxy is on.",
+    ),
+    "bypassDomainRequiresSystemProxy": MessageLookupByLibrary.simpleMessage(
+      "Enable system proxy first",
     ),
     "bypassPrivateRoute": MessageLookupByLibrary.simpleMessage(
       "Bypass private addresses",
@@ -1561,6 +1569,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "More theme settings",
     ),
     "motionSection": MessageLookupByLibrary.simpleMessage("Motion"),
+    "mtuRangeHint": MessageLookupByLibrary.simpleMessage("Suggested 1280–1500"),
     "name": MessageLookupByLibrary.simpleMessage("Name"),
     "navigationBarStyle": MessageLookupByLibrary.simpleMessage("Bottom bar"),
     "navigationSection": MessageLookupByLibrary.simpleMessage("Navigation"),
@@ -1721,6 +1730,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "preview": MessageLookupByLibrary.simpleMessage("Preview"),
     "previousMatch": MessageLookupByLibrary.simpleMessage("Previous match"),
     "previousPeriod": MessageLookupByLibrary.simpleMessage("Previous"),
+    "privacy": MessageLookupByLibrary.simpleMessage("Privacy"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("Privacy Policy"),
     "privacyPolicyContactContent": MessageLookupByLibrary.simpleMessage(
       "If you have questions about this privacy policy, please open an issue at https://github.com/threely-lab/Skyward.",
@@ -2467,6 +2477,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "restartCoreTip": MessageLookupByLibrary.simpleMessage(
       "Are you sure you want to restart the core?",
     ),
+    "restartPending": MessageLookupByLibrary.simpleMessage(
+      "Changes require applying and restarting VPN",
+    ),
+    "restartTag": MessageLookupByLibrary.simpleMessage("Restart VPN"),
     "restore": MessageLookupByLibrary.simpleMessage("Restore"),
     "restoreAllData": MessageLookupByLibrary.simpleMessage("Restore all data"),
     "restoreBackup": MessageLookupByLibrary.simpleMessage("Restore backup"),
@@ -2479,6 +2493,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "restoreConfirmTitle": MessageLookupByLibrary.simpleMessage(
       "Confirm restore",
     ),
+    "restoreDefault": MessageLookupByLibrary.simpleMessage("Restore default"),
     "restoreFullDesc": MessageLookupByLibrary.simpleMessage(
       "Import full data from a local file",
     ),
@@ -2851,6 +2866,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "A hybrid: TCP through the system kernel stack and UDP through gVisor. Restart the VPN after switching.",
     ),
     "stackMode": MessageLookupByLibrary.simpleMessage("Stack mode"),
+    "stackModeShortDesc": MessageLookupByLibrary.simpleMessage(
+      "Network stack; usually keep default",
+    ),
     "stackSystemDesc": MessageLookupByLibrary.simpleMessage(
       "TCP is handled by the system kernel stack while UDP is forwarded by the kernel. Restart the VPN after switching.",
     ),
@@ -2944,6 +2962,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "trafficPeak": m159,
     "trafficPeakDateLine": m160,
     "trafficPeakLine": m161,
+    "trafficProcessing": MessageLookupByLibrary.simpleMessage(
+      "Traffic processing",
+    ),
     "trafficRanking": MessageLookupByLibrary.simpleMessage("Traffic ranking"),
     "trafficTotal": m162,
     "trafficTrend": MessageLookupByLibrary.simpleMessage("Traffic trend"),
@@ -3044,6 +3065,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "webdavNotBoundDesc": MessageLookupByLibrary.simpleMessage(
       "Bind your own WebDAV server to upload backups, browse remote files and restore from them.",
     ),
+    "webrtcBlockedSafe": MessageLookupByLibrary.simpleMessage(
+      "Safest; some calls may fail",
+    ),
+    "webrtcFollowRules": MessageLookupByLibrary.simpleMessage(
+      "Don\'t intervene; follow rules",
+    ),
     "webrtcGuard": MessageLookupByLibrary.simpleMessage("WebRTC"),
     "webrtcGuardBlock": MessageLookupByLibrary.simpleMessage("Block"),
     "webrtcGuardDesc": MessageLookupByLibrary.simpleMessage(
@@ -3051,6 +3078,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "webrtcGuardOff": MessageLookupByLibrary.simpleMessage("Leave alone"),
     "webrtcGuardProxy": MessageLookupByLibrary.simpleMessage("Through proxy"),
+    "webrtcGuardShortDesc": MessageLookupByLibrary.simpleMessage(
+      "Controls whether browsers can bypass proxy and expose real IP",
+    ),
     "webrtcLeakAdvice": MessageLookupByLibrary.simpleMessage(
       "With Block, seeing no reflected address is expected. To test a real leak, set WebRTC to Leave alone in Advanced > Network, check again, then switch back.",
     ),
@@ -3079,6 +3109,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "webrtcLeakStunUnresolved": MessageLookupByLibrary.simpleMessage(
       "No STUN host could be resolved; the network is unavailable",
+    ),
+    "webrtcProxyUdp": MessageLookupByLibrary.simpleMessage(
+      "Needs UDP-capable node",
     ),
     "week": MessageLookupByLibrary.simpleMessage("Week"),
     "weekOfYear": m165,

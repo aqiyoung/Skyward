@@ -430,10 +430,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "address": MessageLookupByLibrary.simpleMessage("地址"),
     "addressHelp": MessageLookupByLibrary.simpleMessage("WebDAV服务器地址"),
     "addressTip": MessageLookupByLibrary.simpleMessage("请输入有效的WebDAV地址"),
+    "advanced": MessageLookupByLibrary.simpleMessage("高级"),
     "advancedConfig": MessageLookupByLibrary.simpleMessage("进阶配置"),
     "advancedConfigDesc": MessageLookupByLibrary.simpleMessage(
       "进阶配置包含 DNS、附加规则与脚本。",
     ),
+    "advancedHint": MessageLookupByLibrary.simpleMessage("仅建议高级用户修改"),
     "ageEncryptedProfile": MessageLookupByLibrary.simpleMessage("配置已加密"),
     "ageSecretKey": MessageLookupByLibrary.simpleMessage("age 私钥"),
     "ageSecretKeyRequiredTip": MessageLookupByLibrary.simpleMessage(
@@ -459,6 +461,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "appProxiesEmpty": MessageLookupByLibrary.simpleMessage("暂无本地代理"),
     "appearance": MessageLookupByLibrary.simpleMessage("外观"),
     "appendSystemDns": MessageLookupByLibrary.simpleMessage("追加系统DNS"),
+    "applyRestartVpn": MessageLookupByLibrary.simpleMessage("应用并重启 VPN"),
     "authentication": MessageLookupByLibrary.simpleMessage("认证"),
     "authenticationDesc": MessageLookupByLibrary.simpleMessage(
       "认证开启后，使用本地代理端口需要账号密码。",
@@ -544,6 +547,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "bypassDomain": MessageLookupByLibrary.simpleMessage("排除域名"),
     "bypassDomainDesc": MessageLookupByLibrary.simpleMessage(
       "排除域名仅在系统代理启用时生效。",
+    ),
+    "bypassDomainRequiresSystemProxy": MessageLookupByLibrary.simpleMessage(
+      "需先开启系统代理",
     ),
     "bypassPrivateRoute": MessageLookupByLibrary.simpleMessage("绕过私有路由地址"),
     "bypassPrivateRouteDesc": MessageLookupByLibrary.simpleMessage(
@@ -1242,6 +1248,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "more": MessageLookupByLibrary.simpleMessage("更多"),
     "moreThemeSettings": MessageLookupByLibrary.simpleMessage("更多主题设置"),
     "motionSection": MessageLookupByLibrary.simpleMessage("动效"),
+    "mtuRangeHint": MessageLookupByLibrary.simpleMessage("建议范围 1280–1500"),
     "name": MessageLookupByLibrary.simpleMessage("名称"),
     "navigationBarStyle": MessageLookupByLibrary.simpleMessage("底栏"),
     "navigationSection": MessageLookupByLibrary.simpleMessage("导航栏"),
@@ -1364,6 +1371,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "preview": MessageLookupByLibrary.simpleMessage("预览"),
     "previousMatch": MessageLookupByLibrary.simpleMessage("上一个匹配"),
     "previousPeriod": MessageLookupByLibrary.simpleMessage("上一段"),
+    "privacy": MessageLookupByLibrary.simpleMessage("隐私"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("隐私政策"),
     "privacyPolicyContactContent": MessageLookupByLibrary.simpleMessage(
       "如果你对本隐私政策有疑问，请在 https://github.com/threely-lab/Skyward 提交 issue。",
@@ -1944,6 +1952,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "responseCode": MessageLookupByLibrary.simpleMessage("响应码"),
     "restart": MessageLookupByLibrary.simpleMessage("重启"),
     "restartCoreTip": MessageLookupByLibrary.simpleMessage("您确定要重启核心吗？"),
+    "restartPending": MessageLookupByLibrary.simpleMessage("有设置修改需要应用并重启 VPN"),
+    "restartTag": MessageLookupByLibrary.simpleMessage("需重启 VPN"),
     "restore": MessageLookupByLibrary.simpleMessage("恢复"),
     "restoreAllData": MessageLookupByLibrary.simpleMessage("恢复所有数据"),
     "restoreBackup": MessageLookupByLibrary.simpleMessage("恢复备份"),
@@ -1952,6 +1962,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "恢复会覆盖当前数据，且无法自动撤销。请确认已备份当前配置。",
     ),
     "restoreConfirmTitle": MessageLookupByLibrary.simpleMessage("确认恢复"),
+    "restoreDefault": MessageLookupByLibrary.simpleMessage("恢复默认"),
     "restoreFullDesc": MessageLookupByLibrary.simpleMessage("从本地文件导入完整数据"),
     "restoreOnlyConfig": MessageLookupByLibrary.simpleMessage("仅恢复配置文件"),
     "restoreSettings": MessageLookupByLibrary.simpleMessage("恢复设置"),
@@ -2236,6 +2247,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "混合档：TCP 交给系统内核协议栈，UDP 交给 gVisor 用户态栈。切换后需重启 VPN 生效。",
     ),
     "stackMode": MessageLookupByLibrary.simpleMessage("栈模式"),
+    "stackModeShortDesc": MessageLookupByLibrary.simpleMessage("网络栈实现，一般保持默认"),
     "stackSystemDesc": MessageLookupByLibrary.simpleMessage(
       "TCP 交给系统内核协议栈处理，UDP 由内核转发。切换后需重启 VPN 生效。",
     ),
@@ -2315,6 +2327,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "trafficPeak": m159,
     "trafficPeakDateLine": m160,
     "trafficPeakLine": m161,
+    "trafficProcessing": MessageLookupByLibrary.simpleMessage("流量处理"),
     "trafficRanking": MessageLookupByLibrary.simpleMessage("流量排行"),
     "trafficTotal": m162,
     "trafficTrend": MessageLookupByLibrary.simpleMessage("流量趋势"),
@@ -2401,13 +2414,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "webdavNotBoundDesc": MessageLookupByLibrary.simpleMessage(
       "绑定你自己的 WebDAV 服务器，即可手动上传备份、浏览远程文件并下载恢复。",
     ),
+    "webrtcBlockedSafe": MessageLookupByLibrary.simpleMessage("最安全，部分通话可能失败"),
+    "webrtcFollowRules": MessageLookupByLibrary.simpleMessage("不额外干预，按规则处理"),
     "webrtcGuard": MessageLookupByLibrary.simpleMessage("WebRTC"),
     "webrtcGuardBlock": MessageLookupByLibrary.simpleMessage("拦截"),
     "webrtcGuardDesc": MessageLookupByLibrary.simpleMessage(
       "网页与通话会通过 STUN 询问本机公网地址。拦截最安全，但点对点连接会退化为中继或失败；经代理会换成节点出口地址，需要节点支持 UDP；不处理则交给配置里的规则。",
     ),
-    "webrtcGuardOff": MessageLookupByLibrary.simpleMessage("不处理"),
+    "webrtcGuardOff": MessageLookupByLibrary.simpleMessage("跟随规则"),
     "webrtcGuardProxy": MessageLookupByLibrary.simpleMessage("经代理"),
+    "webrtcGuardShortDesc": MessageLookupByLibrary.simpleMessage(
+      "控制浏览器是否能绕过代理暴露真实 IP",
+    ),
     "webrtcLeakAdvice": MessageLookupByLibrary.simpleMessage(
       "默认「拦截」下看不到反射地址属于正常。要验证真实泄露，请先到「进阶配置 → 网络」把 WebRTC 临时改成「不处理」，检测后再切回。",
     ),
@@ -2433,6 +2451,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "webrtcLeakStunUnresolved": MessageLookupByLibrary.simpleMessage(
       "无法解析 STUN 服务，网络不可用",
     ),
+    "webrtcProxyUdp": MessageLookupByLibrary.simpleMessage("需节点支持 UDP"),
     "week": MessageLookupByLibrary.simpleMessage("周"),
     "weekOfYear": m165,
     "weeklyRange": m166,

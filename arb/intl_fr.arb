@@ -2369,5 +2369,20 @@
   "backupScopeAll": "Toutes les données",
   "backupScopeAllDesc": "Réglages, profils, abonnements, règles et base de données",
   "restoreConfirmTitle": "Confirmer la restauration",
-  "restoreConfirmDesc": "La restauration écrase les données actuelles et ne peut pas être annulée. Assurez-vous d'avoir une sauvegarde."
+  "restoreConfirmDesc": "La restauration écrase les données actuelles et ne peut pas être annulée. Assurez-vous d'avoir une sauvegarde.",
+  "trafficProcessing": "Traffic processing",
+  "privacy": "Privacy",
+  "advanced": "Advanced",
+  "advancedHint": "Advanced users only",
+  "applyRestartVpn": "Apply & restart VPN",
+  "restartPending": "Changes require applying and restarting VPN",
+  "restartTag": "Restart VPN",
+  "stackModeShortDesc": "Network stack; usually keep default",
+  "webrtcGuardShortDesc": "Controls whether browsers can bypass proxy and expose real IP",
+  "webrtcBlockedSafe": "Safest; some calls may fail",
+  "webrtcProxyUdp": "Needs UDP-capable node",
+  "webrtcFollowRules": "Don't intervene; follow rules",
+  "mtuRangeHint": "Suggested 1280–1500",
+  "restoreDefault": "Restore default",
+  "bypassDomainRequiresSystemProxy": "Enable system proxy first"
 }

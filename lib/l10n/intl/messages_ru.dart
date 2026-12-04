@@ -498,12 +498,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "addressTip": MessageLookupByLibrary.simpleMessage(
       "Введите корректный адрес WebDAV",
     ),
+    "advanced": MessageLookupByLibrary.simpleMessage("Advanced"),
     "advancedConfig": MessageLookupByLibrary.simpleMessage(
       "Расширенная конфигурация",
     ),
     "advancedConfigDesc": MessageLookupByLibrary.simpleMessage(
       "Расширенная конфигурация включает DNS, добавленные правила и скрипты.",
     ),
+    "advancedHint": MessageLookupByLibrary.simpleMessage("Advanced users only"),
     "ageEncryptedProfile": MessageLookupByLibrary.simpleMessage(
       "Зашифрованный профиль",
     ),
@@ -542,6 +544,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "appearance": MessageLookupByLibrary.simpleMessage("Appearance"),
     "appendSystemDns": MessageLookupByLibrary.simpleMessage(
       "Добавлять системный DNS",
+    ),
+    "applyRestartVpn": MessageLookupByLibrary.simpleMessage(
+      "Apply & restart VPN",
     ),
     "authentication": MessageLookupByLibrary.simpleMessage("Аутентификация"),
     "authenticationDesc": MessageLookupByLibrary.simpleMessage(
@@ -591,7 +596,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Eksportirovat konfiguraciyu, uzly, podpiski, pravila i bazu dannykh",
     ),
     "backupIntegrityNote": MessageLookupByLibrary.simpleMessage(
-      "Tselostnost' dannykh proverayetsya pered sozdaniyem arkhiva.",
+      "Tselostnost\' dannykh proverayetsya pered sozdaniyem arkhiva.",
     ),
     "backupIntent": MessageLookupByLibrary.simpleMessage(
       "Sleduyushchiye dannykh budut upakovany i sokhraneny.",
@@ -609,7 +614,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Predpochteniya i parametry konfiguratsii",
     ),
     "backupScopeCurrent": MessageLookupByLibrary.simpleMessage(
-      "Oblast' kopirovaniya",
+      "Oblast\' kopirovaniya",
     ),
     "backupScopeDatabase": MessageLookupByLibrary.simpleMessage(
       "Osnovnaya baza dannykh",
@@ -629,7 +634,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "backupScopeRules": MessageLookupByLibrary.simpleMessage("Pravila"),
     "backupScopeRulesDesc": MessageLookupByLibrary.simpleMessage(
-      "Nabory pravil i pol'zovatel'skiye pravila",
+      "Nabory pravil i pol\'zovatel\'skiye pravila",
     ),
     "backupScopeSubscriptions": MessageLookupByLibrary.simpleMessage(
       "Podpiski",
@@ -664,7 +669,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Игнорирование оптимизации батареи позволяет приложению работать в фоне.",
     ),
     "bind": MessageLookupByLibrary.simpleMessage("Привязать"),
-    "bindWebDAV": MessageLookupByLibrary.simpleMessage("Podklyuchit' WebDAV"),
+    "bindWebDAV": MessageLookupByLibrary.simpleMessage("Podklyuchit\' WebDAV"),
     "blacklistMode": MessageLookupByLibrary.simpleMessage(
       "Режим чёрного списка",
     ),
@@ -673,11 +678,14 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "brightness": MessageLookupByLibrary.simpleMessage("Яркость"),
     "browseRemote": MessageLookupByLibrary.simpleMessage(
-      "Pros-motret' udalennyye kopii",
+      "Pros-motret\' udalennyye kopii",
     ),
     "bypassDomain": MessageLookupByLibrary.simpleMessage("Исключённые домены"),
     "bypassDomainDesc": MessageLookupByLibrary.simpleMessage(
       "Исключённые домены действуют только при включённом системном прокси.",
+    ),
+    "bypassDomainRequiresSystemProxy": MessageLookupByLibrary.simpleMessage(
+      "Enable system proxy first",
     ),
     "bypassPrivateRoute": MessageLookupByLibrary.simpleMessage(
       "Обходить частные адреса",
@@ -821,10 +829,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "crashTest": MessageLookupByLibrary.simpleMessage("Тест сбоя"),
     "create": MessageLookupByLibrary.simpleMessage("Создать"),
     "createBackupDesc": MessageLookupByLibrary.simpleMessage(
-      "Eksportirovat' konfiguraciyu, uzly, podpiski, pravila i bazu dannykh",
+      "Eksportirovat\' konfiguraciyu, uzly, podpiski, pravila i bazu dannykh",
     ),
     "createFullBackup": MessageLookupByLibrary.simpleMessage(
-      "Sozdat' polnuyu kopiyu",
+      "Sozdat\' polnuyu kopiyu",
     ),
     "createProfileFromUrlTip": m8,
     "creationTime": MessageLookupByLibrary.simpleMessage("Время создания"),
@@ -898,10 +906,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "delete": MessageLookupByLibrary.simpleMessage("Удалить"),
     "deleteBackup": MessageLookupByLibrary.simpleMessage(
-      "Udalit' zapis' kopii",
+      "Udalit\' zapis\' kopii",
     ),
     "deleteBackupConfirm": MessageLookupByLibrary.simpleMessage(
-      "Udalit' zapis'? Lokal'nyy fayl ne budet udalen.",
+      "Udalit\' zapis\'? Lokal\'nyy fayl ne budet udalen.",
     ),
     "deleteMultipTip": m23,
     "deleteTip": m24,
@@ -1108,7 +1116,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Скорость загрузки",
     ),
     "downloadRestore": MessageLookupByLibrary.simpleMessage(
-      "Skachat' i vosstanovit'",
+      "Skachat\' i vosstanovit\'",
     ),
     "duration": MessageLookupByLibrary.simpleMessage("Длительность"),
     "durationDays": m28,
@@ -1531,7 +1539,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "localProxies": MessageLookupByLibrary.simpleMessage("Локальные прокси"),
     "localStorage": MessageLookupByLibrary.simpleMessage(
-      "Lokal'noye khranilishche",
+      "Lokal\'noye khranilishche",
     ),
     "locationPermission": MessageLookupByLibrary.simpleMessage(
       "Разрешение на геолокацию",
@@ -1632,6 +1640,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Дополнительные настройки темы",
     ),
     "motionSection": MessageLookupByLibrary.simpleMessage("Анимация"),
+    "mtuRangeHint": MessageLookupByLibrary.simpleMessage("Suggested 1280–1500"),
     "name": MessageLookupByLibrary.simpleMessage("Название"),
     "navigationBarStyle": MessageLookupByLibrary.simpleMessage("Нижняя панель"),
     "navigationSection": MessageLookupByLibrary.simpleMessage("Навигация"),
@@ -1673,7 +1682,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Zapisey kopiy poka net",
     ),
     "noBackupRecordsDesc": MessageLookupByLibrary.simpleMessage(
-      "Zapisi poyavyatsya zdes' posle sozdaniya kopii.",
+      "Zapisi poyavyatsya zdes\' posle sozdaniya kopii.",
     ),
     "noData": MessageLookupByLibrary.simpleMessage("Нет данных"),
     "noInfo": MessageLookupByLibrary.simpleMessage("Нет информации"),
@@ -1802,6 +1811,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Предыдущее совпадение",
     ),
     "previousPeriod": MessageLookupByLibrary.simpleMessage("Назад"),
+    "privacy": MessageLookupByLibrary.simpleMessage("Privacy"),
     "privacyPolicy": MessageLookupByLibrary.simpleMessage("Privacy Policy"),
     "privacyPolicyContactContent": MessageLookupByLibrary.simpleMessage(
       "If you have questions about this privacy policy, please open an issue at https://github.com/threely-lab/Skyward.",
@@ -2514,7 +2524,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "recentRequests": MessageLookupByLibrary.simpleMessage("Последние запросы"),
     "recommendedIcons": MessageLookupByLibrary.simpleMessage("Рекомендуемые"),
     "recordOnlyMetadata": MessageLookupByLibrary.simpleMessage(
-      "Etot zapis' soderzhit tol'ko metadannyye; vosstanavlivayte iz iskhodnogo fayla.",
+      "Etot zapis\' soderzhit tol\'ko metadannyye; vosstanavlivayte iz iskhodnogo fayla.",
     ),
     "recordType": MessageLookupByLibrary.simpleMessage("Тип записи"),
     "redirPort": MessageLookupByLibrary.simpleMessage("Порт Redir"),
@@ -2566,22 +2576,27 @@ class MessageLookup extends MessageLookupByLibrary {
     "restartCoreTip": MessageLookupByLibrary.simpleMessage(
       "Вы уверены, что хотите перезапустить ядро?",
     ),
+    "restartPending": MessageLookupByLibrary.simpleMessage(
+      "Changes require applying and restarting VPN",
+    ),
+    "restartTag": MessageLookupByLibrary.simpleMessage("Restart VPN"),
     "restore": MessageLookupByLibrary.simpleMessage("Восстановить"),
     "restoreAllData": MessageLookupByLibrary.simpleMessage(
       "Восстановить все данные",
     ),
     "restoreBackup": MessageLookupByLibrary.simpleMessage(
-      "Vosstanovit' kopiyu",
+      "Vosstanovit\' kopiyu",
     ),
     "restoreBackupDesc": MessageLookupByLibrary.simpleMessage(
-      "Importirovat' vse dannykh iz lokal'nogo fayla",
+      "Importirovat\' vse dannykh iz lokal\'nogo fayla",
     ),
     "restoreConfirmDesc": MessageLookupByLibrary.simpleMessage(
-      "Vosstanovleniye perezapyshtekushchiye dannyye i ne mozhet byt' otmeneno. Snabdiye backupom.",
+      "Vosstanovleniye perezapyshtekushchiye dannyye i ne mozhet byt\' otmeneno. Snabdiye backupom.",
     ),
     "restoreConfirmTitle": MessageLookupByLibrary.simpleMessage(
-      "Podtverdit' vosstanovleniye",
+      "Podtverdit\' vosstanovleniye",
     ),
+    "restoreDefault": MessageLookupByLibrary.simpleMessage("Restore default"),
     "restoreFullDesc": MessageLookupByLibrary.simpleMessage(
       "Importirovat polnye dannye iz lokalnogo fayla",
     ),
@@ -2976,6 +2991,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Гибрид: TCP через системный стек ядра, UDP через gVisor. После смены перезапустите VPN.",
     ),
     "stackMode": MessageLookupByLibrary.simpleMessage("Режим стека"),
+    "stackModeShortDesc": MessageLookupByLibrary.simpleMessage(
+      "Network stack; usually keep default",
+    ),
     "stackSystemDesc": MessageLookupByLibrary.simpleMessage(
       "TCP обрабатывает системный стек ядра, UDP пересылает ядро. После смены перезапустите VPN.",
     ),
@@ -2985,7 +3003,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Стандартный режим: добавляет правила поверх профиля",
     ),
     "start": MessageLookupByLibrary.simpleMessage("Старт"),
-    "startBackup": MessageLookupByLibrary.simpleMessage("Nachat' kopirovaniye"),
+    "startBackup": MessageLookupByLibrary.simpleMessage(
+      "Nachat\' kopirovaniye",
+    ),
     "startFromScratch": MessageLookupByLibrary.simpleMessage("С нуля"),
     "startVpn": MessageLookupByLibrary.simpleMessage("Запуск VPN…"),
     "startupAndBackground": MessageLookupByLibrary.simpleMessage(
@@ -3039,7 +3059,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tcpConcurrent": MessageLookupByLibrary.simpleMessage("Параллельный TCP"),
     "temporary": MessageLookupByLibrary.simpleMessage("Временные файлы"),
     "testConnection": MessageLookupByLibrary.simpleMessage(
-      "Proverit' soyedineniye",
+      "Proverit\' soyedineniye",
     ),
     "testInterval": MessageLookupByLibrary.simpleMessage(
       "Интервал тестирования",
@@ -3079,6 +3099,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "trafficPeak": m159,
     "trafficPeakDateLine": m160,
     "trafficPeakLine": m161,
+    "trafficProcessing": MessageLookupByLibrary.simpleMessage(
+      "Traffic processing",
+    ),
     "trafficRanking": MessageLookupByLibrary.simpleMessage("Рейтинг трафика"),
     "trafficTotal": m162,
     "trafficTrend": MessageLookupByLibrary.simpleMessage("Динамика трафика"),
@@ -3113,7 +3136,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Тайм-аут UDP задаётся в секундах и действует только со стеками gvisor, system и mixed.",
     ),
     "ultra": MessageLookupByLibrary.simpleMessage("Максимум"),
-    "unbind": MessageLookupByLibrary.simpleMessage("Otkl'yuchit'"),
+    "unbind": MessageLookupByLibrary.simpleMessage("Otkl\'yuchit\'"),
     "undo": MessageLookupByLibrary.simpleMessage("Отменить"),
     "unifiedDelay": MessageLookupByLibrary.simpleMessage("Единая задержка"),
     "unknown": MessageLookupByLibrary.simpleMessage("Неизвестно"),
@@ -3125,7 +3148,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "unpinWindow": MessageLookupByLibrary.simpleMessage("Открепить окно"),
     "update": MessageLookupByLibrary.simpleMessage("Обновить"),
     "upload": MessageLookupByLibrary.simpleMessage("Отдача"),
-    "uploadBackup": MessageLookupByLibrary.simpleMessage("Zagruzit' kopiyu"),
+    "uploadBackup": MessageLookupByLibrary.simpleMessage("Zagruzit\' kopiyu"),
     "uploadBandwidth": MessageLookupByLibrary.simpleMessage("Скорость отдачи"),
     "url": MessageLookupByLibrary.simpleMessage("URL"),
     "urlTip": m164,
@@ -3180,7 +3203,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Oshibka podklyucheniya",
     ),
     "webdavConnectFailedDesc": MessageLookupByLibrary.simpleMessage(
-      "Ne udayotsya podklyuchitsya k serveru. Prover'te adres i set', zatem povtorite.",
+      "Ne udayotsya podklyuchitsya k serveru. Prover\'te adres i set\', zatem povtorite.",
     ),
     "webdavDesc": MessageLookupByLibrary.simpleMessage(
       "Khranit rezervnye kopii na svoem servere WebDAV, vruchnuyu zagruzhat i skachivat",
@@ -3189,6 +3212,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "webdavNotBoundDesc": MessageLookupByLibrary.simpleMessage(
       "Podlyuchite sobstvennyy WebDAV-server dlya zagruzki kopiy, prosmotra udalennykh faylov i vosstanovleniya.",
     ),
+    "webrtcBlockedSafe": MessageLookupByLibrary.simpleMessage(
+      "Safest; some calls may fail",
+    ),
+    "webrtcFollowRules": MessageLookupByLibrary.simpleMessage(
+      "Don\'t intervene; follow rules",
+    ),
     "webrtcGuard": MessageLookupByLibrary.simpleMessage("WebRTC"),
     "webrtcGuardBlock": MessageLookupByLibrary.simpleMessage("Блокировать"),
     "webrtcGuardDesc": MessageLookupByLibrary.simpleMessage(
@@ -3196,6 +3225,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "webrtcGuardOff": MessageLookupByLibrary.simpleMessage("Не трогать"),
     "webrtcGuardProxy": MessageLookupByLibrary.simpleMessage("Через прокси"),
+    "webrtcGuardShortDesc": MessageLookupByLibrary.simpleMessage(
+      "Controls whether browsers can bypass proxy and expose real IP",
+    ),
     "webrtcLeakAdvice": MessageLookupByLibrary.simpleMessage(
       "При «Блокировать» отсутствие отражённого адреса — норма. Чтобы проверить реальную утечку, временно включите «Не трогать» в «Дополнительно → Сеть», проверьте и верните назад.",
     ),
@@ -3224,6 +3256,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "webrtcLeakStunUnresolved": MessageLookupByLibrary.simpleMessage(
       "Не удалось разрешить адрес STUN: сеть недоступна",
+    ),
+    "webrtcProxyUdp": MessageLookupByLibrary.simpleMessage(
+      "Needs UDP-capable node",
     ),
     "week": MessageLookupByLibrary.simpleMessage("Неделя"),
     "weekOfYear": m165,

@@ -1,10 +1,14 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:skyward/common/common.dart';
 import 'package:skyward/enum/enum.dart';
 import 'package:skyward/features/form/form.dart';
+import 'package:skyward/l10n/l10n.dart';
 import 'package:skyward/models/models.dart';
+import 'package:skyward/providers/action.dart';
 import 'package:skyward/providers/config.dart';
+import 'package:skyward/ui/icons/icons.dart';
 import 'package:skyward/views/access.dart';
 import 'package:skyward/views/config/override.dart';
 import 'package:skyward/views/config/tun.dart';
@@ -112,14 +116,24 @@ class TakeoverScopeItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final appLocalizations = context.appLocalizations;
-    return ListItem(
-      title: Text(appLocalizations.takeoverScope),
-      subtitle: Text(appLocalizations.takeoverScopeDesc),
-      trailing: Text(
-        appLocalizations.takeoverScopeAlways,
-        style: AppTextStyle.footnote
-            .of(context)
-            .copyWith(color: context.colorScheme.onSurfaceVariant),
+    final color = context.colorScheme.onSurfaceVariant;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              appLocalizations.takeoverScope,
+              style: AppTextStyle.subheadline
+                  .of(context)
+                  .copyWith(color: color),
+            ),
+          ),
+          Text(
+            appLocalizations.takeoverScopeAlways,
+            style: AppTextStyle.caption1.of(context).copyWith(color: color),
+          ),
+        ],
       ),
     );
   }
@@ -236,22 +250,15 @@ class TunStackItem extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final stack = ref.watch(
-      patchClashConfigProvider.select((state) => state.tun.stack),
-    );
-    return ConfigOptionsItem<TunStack>(
+    final options = ConfigOptionsItem<TunStack>(
       title: (l) => l.stackMode,
-      subtitle: (l) => switch (stack) {
-        TunStack.mips => l.stackMipsDesc,
-        TunStack.gvisor => l.stackGvisorDesc,
-        TunStack.system => l.stackSystemDesc,
-        TunStack.mixed => l.stackMixedDesc,
-      },
+      subtitle: (l) => l.stackModeShortDesc,
       options: TunStack.values,
       textBuilder: (stack) => stack.name,
       selector: patchClashConfigProvider.select((state) => state.tun.stack),
       onChanged: _tunWriter((state, value) => state.copyWith.tun(stack: value)),
     );
+    return _RestartTagged(child: options);
   }
 }
 
@@ -265,14 +272,74 @@ class WebrtcGuardItem extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return ConfigOptionsItem<WebrtcGuard>(
-      title: (l) => l.webrtcGuard,
-      options: WebrtcGuard.values,
-      textBuilder: (guard) => guard.label,
-      selector: appSettingProvider.select((state) => state.webrtcGuard),
-      onChanged: (ref, value) => ref
-          .read(appSettingProvider.notifier)
-          .update((state) => state.copyWith(webrtcGuard: value)),
+    final appLocalizations = context.appLocalizations;
+    final current = ref.watch(
+      appSettingProvider.select((state) => state.webrtcGuard),
+    );
+    void select(WebrtcGuard value) => ref
+        .read(appSettingProvider.notifier)
+        .update((state) => state.copyWith(webrtcGuard: value));
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ListItem(
+          title: Text(appLocalizations.webrtcGuard),
+          subtitle: Text(appLocalizations.webrtcGuardShortDesc),
+        ),
+        for (final guard in WebrtcGuard.values)
+          ListItem(
+            leading: _RadioDot(selected: current == guard),
+            title: Text(_guardLabel(appLocalizations, guard)),
+            subtitle: Text(_guardDesc(appLocalizations, guard)),
+            onTap: () => select(guard),
+          ),
+      ],
+    );
+  }
+}
+
+String _guardLabel(AppLocalizations l, WebrtcGuard guard) => switch (guard) {
+  WebrtcGuard.block => l.webrtcGuardBlock,
+  WebrtcGuard.proxy => l.webrtcGuardProxy,
+  WebrtcGuard.off => l.webrtcGuardOff,
+};
+
+String _guardDesc(AppLocalizations l, WebrtcGuard guard) => switch (guard) {
+  WebrtcGuard.block => l.webrtcBlockedSafe,
+  WebrtcGuard.proxy => l.webrtcProxyUdp,
+  WebrtcGuard.off => l.webrtcFollowRules,
+};
+
+class _RadioDot extends StatelessWidget {
+  const _RadioDot({required this.selected});
+
+  final bool selected;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = context.colorScheme;
+    return Container(
+      width: 22,
+      height: 22,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(
+          color: selected ? colorScheme.primary : colorScheme.outline,
+          width: 2,
+        ),
+      ),
+      child: Center(
+        child: selected
+            ? Container(
+                width: 10,
+                height: 10,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: colorScheme.primary,
+                ),
+              )
+            : null,
+      ),
     );
   }
 }
@@ -390,16 +457,12 @@ class _NumberItem extends ConsumerWidget {
     required this.select,
     required this.update,
     this.isSeconds = false,
-    this.min = 0,
-    this.max = _maxUint32,
   });
 
   final ConfigLabel title;
   final int Function(PatchClashConfig state) select;
   final _TunUpdate<int> update;
   final bool isSeconds;
-  final int min;
-  final int max;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -423,8 +486,8 @@ class _NumberItem extends ConsumerWidget {
         if (number == null) {
           return appLocalizations.numberTip(label);
         }
-        return number < min || number > max
-            ? appLocalizations.numberRangeTip(label, '$min', '$max')
+        return number < 0 || number > _maxUint32
+            ? appLocalizations.numberRangeTip(label, '0', '$_maxUint32')
             : null;
       },
       onChanged: (value) {
@@ -439,42 +502,144 @@ class _NumberItem extends ConsumerWidget {
   }
 }
 
+class _MtuItem extends ConsumerWidget {
+  const _MtuItem();
+
+  static const _suggestedMin = 1280;
+  static const _suggestedMax = 1500;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final appLocalizations = context.appLocalizations;
+    final colorScheme = context.colorScheme;
+    final value = ref.watch(patchClashConfigProvider.select((s) => s.tun.mtu));
+    final outOfSuggested = value < _suggestedMin || value > _suggestedMax;
+    final hintColor = outOfSuggested
+        ? colorScheme.warning
+        : colorScheme.onSurfaceVariant;
+    return _RestartTagged(
+      child: ListItem.input(
+        title: const Text('MTU'),
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('$value'),
+            Text(
+              appLocalizations.mtuRangeHint,
+              style: AppTextStyle.caption1
+                  .of(context)
+                  .copyWith(color: hintColor),
+            ),
+          ],
+        ),
+        dialogTitle: 'MTU',
+        value: '$value',
+        resetValue: '$defaultTunMtu',
+        maxLength: TextInputLimits.number,
+        keyboardType: TextInputType.number,
+        validator: (input) {
+          final number = int.tryParse(input?.trim() ?? '');
+          if (number == null) return appLocalizations.numberTip('MTU');
+          return number < minTunMtu || number > maxTunMtu
+              ? appLocalizations.numberRangeTip(
+                  'MTU',
+                  '$minTunMtu',
+                  '$maxTunMtu',
+                )
+              : null;
+        },
+        onChanged: (input) {
+          if (input == null) return;
+          ref
+              .read(patchClashConfigProvider.notifier)
+              .update(
+                (state) => state.copyWith.tun(mtu: int.parse(input.trim())),
+              );
+        },
+      ),
+    );
+  }
+}
+
 // Android's VPN service starts from these rows; the desktop TUN takes the
 // same keys as overrides, so a profile's own values apply unless picked.
 List<Widget> tunItems({required bool isMipsStack}) {
   return [
-    _NumberItem(
-      title: (l) => 'MTU',
-      min: minTunMtu,
-      max: maxTunMtu,
-      select: (state) => state.tun.mtu,
-      update: (state, value) => state.copyWith.tun(mtu: value),
-    ),
+    const _MtuItem(),
     if (isMipsStack)
-      ConfigOptionsItem<String>(
-        title: (l) => l.congestionController,
-        options: congestionControllers,
-        textBuilder: (value) => value,
+      _RestartTagged(
+        child: ConfigOptionsItem<String>(
+          title: (l) => l.congestionController,
+          options: congestionControllers,
+          textBuilder: (value) => value,
+          selector: patchClashConfigProvider.select(
+            (state) => state.tun.congestionController,
+          ),
+          onChanged: _tunWriter(
+            (state, value) => state.copyWith.tun(congestionController: value),
+          ),
+        ),
+      ),
+    const _RestartTagged(child: RouteAddressItem()),
+    _RestartTagged(
+      child: ConfigListEditItem(
+        title: (l) => l.routeExcludeAddress,
+        itemMaxLength: TextInputLimits.cidr,
+        itemValidator: validateCidr,
         selector: patchClashConfigProvider.select(
-          (state) => state.tun.congestionController,
+          (state) => state.tun.routeExcludeAddress,
         ),
         onChanged: _tunWriter(
-          (state, value) => state.copyWith.tun(congestionController: value),
+          (state, value) => state.copyWith.tun(routeExcludeAddress: value),
         ),
-      ),
-    const RouteAddressItem(),
-    ConfigListEditItem(
-      title: (l) => l.routeExcludeAddress,
-      itemMaxLength: TextInputLimits.cidr,
-      itemValidator: validateCidr,
-      selector: patchClashConfigProvider.select(
-        (state) => state.tun.routeExcludeAddress,
-      ),
-      onChanged: _tunWriter(
-        (state, value) => state.copyWith.tun(routeExcludeAddress: value),
       ),
     ),
   ];
+}
+
+class _RestartTagged extends StatelessWidget {
+  const _RestartTagged({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final appLocalizations = context.appLocalizations;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(left: 16, bottom: 4),
+          child: _RestartBadge(label: appLocalizations.restartTag),
+        ),
+        child,
+      ],
+    );
+  }
+}
+
+class _RestartBadge extends StatelessWidget {
+  const _RestartBadge({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = context.colorScheme;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      decoration: ShapeDecoration(
+        color: colorScheme.primaryContainer,
+        shape: AppShape.full,
+      ),
+      child: Text(
+        label,
+        style: AppTextStyle.caption2
+            .of(context)
+            .copyWith(color: colorScheme.primary),
+      ),
+    );
+  }
 }
 
 class TunSection extends ConsumerWidget {
@@ -609,7 +774,7 @@ class VpnSections extends ConsumerWidget {
           leadingGap: false,
         ),
         generateSection(
-          title: appLocalizations.vpnBehavior,
+          title: appLocalizations.trafficProcessing,
           items: const [
             TakeoverScopeItem(),
             LocalNetworkItem(),
@@ -618,7 +783,7 @@ class VpnSections extends ConsumerWidget {
           ],
         ),
         generateSection(
-          title: 'VPN',
+          title: appLocalizations.trafficProcessing,
           items: const [
             VpnSystemProxyItem(),
             BypassDomainItem(),
@@ -628,7 +793,6 @@ class VpnSections extends ConsumerWidget {
           footer: [
             if (authenticationEnable)
               appLocalizations.authenticationSystemProxyDesc,
-            appLocalizations.bypassDomainDesc,
             appLocalizations.ipv6InboundDesc,
           ].join('\n'),
         ),
@@ -684,38 +848,162 @@ class NetworkOptionsSection extends ConsumerWidget {
   }
 }
 
-class NetworkListView extends StatelessWidget {
+class NetworkListView extends ConsumerStatefulWidget {
   const NetworkListView({super.key});
 
   @override
+  ConsumerState<NetworkListView> createState() => _NetworkListViewState();
+}
+
+class _NetworkListViewState extends ConsumerState<NetworkListView> {
+  var _restartDirty = false;
+
+  @override
+  void initState() {
+    super.initState();
+    ref.listenManual(patchClashConfigProvider, (previous, next) {
+      if (_restartRelevant(previous, next)) _markRestartDirty();
+    });
+    ref.listenManual(vpnSettingProvider, (previous, next) {
+      if (previous?.dnsHijacking != next.dnsHijacking) _markRestartDirty();
+    });
+  }
+
+  bool _restartRelevant(PatchClashConfig? previous, PatchClashConfig next) {
+    final a = previous?.tun;
+    final b = next.tun;
+    return a?.stack != b.stack ||
+        a?.mtu != b.mtu ||
+        a?.congestionController != b.congestionController ||
+        a?.routeAddress != b.routeAddress ||
+        a?.routeExcludeAddress != b.routeExcludeAddress;
+  }
+
+  void _markRestartDirty() {
+    if (!mounted) return;
+    setState(() => _restartDirty = true);
+  }
+
+  Future<void> _applyAndRestart() async {
+    final setup = ref.read(setupActionProvider.notifier);
+    await setup.applyProfile(force: true);
+    await setup.restartVpn();
+    if (!mounted) return;
+    setState(() => _restartDirty = false);
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final appLocalizations = context.appLocalizations;
+    final isCustomInterfaceName = ref.watch(
+      patchClashConfigProvider.select(
+        (state) => state.interfaceNameMode == InterfaceNameMode.custom,
+      ),
+    );
+    final isMipsStack = ref.watch(
+      patchClashConfigProvider.select(
+        (state) => state.tun.stack == TunStack.mips,
+      ),
+    );
+    final desktop = system.isDesktop;
     return ListView(
       padding: const EdgeInsets.symmetric(horizontal: 16).copyWith(
         top: context.contentTopPadding,
         bottom: 16 + context.bottomInset,
       ),
       children: [
+        if (_restartDirty) _RestartBanner(onApply: _applyAndRestart),
         if (system.isAndroid) const VpnSections(),
-        if (system.isDesktop) const SystemProxySection(),
-        const NetworkOptionsSection(),
-        TunSection(
-          isDesktop: system.isDesktop,
-          isLinux: system.isLinux,
-          isWindows: system.isWindows,
+        if (desktop) const SystemProxySection(),
+        _AdvancedSection(
+          children: [
+            const TunStackItem(),
+            ...tunItems(isMipsStack: isMipsStack),
+            if (desktop) const TUNItem(),
+            if (system.isMacOS) const AutoSetSystemDnsItem(),
+            if (desktop) const InterfaceNameModeItem(),
+            if (desktop && isCustomInterfaceName) const InterfaceNameItem(),
+          ],
         ),
         generateSection(
-          title: context.appLocalizations.webrtcGuard,
+          title: appLocalizations.privacy,
           items: const [WebrtcGuardItem()],
-          footer: context.appLocalizations.webrtcGuardDesc,
+          footer: appLocalizations.webrtcGuardDesc,
         ),
         generateSection(
-          title: context.appLocalizations.outbound,
-          items: outboundItems(
-            isDesktop: system.isDesktop,
-            isLinux: system.isLinux,
-          ),
+          title: appLocalizations.outbound,
+          items: outboundItems(isDesktop: desktop, isLinux: system.isLinux),
         ),
       ],
+    );
+  }
+}
+
+class _AdvancedSection extends StatefulWidget {
+  const _AdvancedSection({required this.children});
+
+  final List<Widget> children;
+
+  @override
+  State<_AdvancedSection> createState() => _AdvancedSectionState();
+}
+
+class _AdvancedSectionState extends State<_AdvancedSection> {
+  var _open = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final appLocalizations = context.appLocalizations;
+    return generateSection(
+      items: [
+        ListItem(
+          title: Text(appLocalizations.advanced),
+          subtitle: Text(appLocalizations.advancedHint),
+          trailing: AnimatedRotation(
+            duration: const Duration(milliseconds: 150),
+            turns: _open ? 0.5 : 0,
+            child: const GlyphIcon(AppGlyphs.chevronDown, size: 20),
+          ),
+          onTap: () => setState(() => _open = !_open),
+        ),
+        if (_open) ...widget.children,
+      ],
+    );
+  }
+}
+
+class _RestartBanner extends StatelessWidget {
+  const _RestartBanner({required this.onApply});
+
+  final VoidCallback onApply;
+
+  @override
+  Widget build(BuildContext context) {
+    final appLocalizations = context.appLocalizations;
+    final colorScheme = context.colorScheme;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Material(
+        color: colorScheme.primaryContainer,
+        shape: AppShape.xl,
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  appLocalizations.restartPending,
+                  style: AppTextStyle.subheadline.of(context),
+                ),
+              ),
+              TonalButton(
+                label: appLocalizations.applyRestartVpn,
+                onPressed: onApply,
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
