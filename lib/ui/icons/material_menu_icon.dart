@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart' show Theme;
-import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 /// A menu mark from Google's Material Symbols set (Apache-2.0), drawn large
