@@ -779,11 +779,6 @@ class VpnSections extends ConsumerWidget {
             LocalNetworkItem(),
             AllowBypassItem(),
             PerAppItem(),
-          ],
-        ),
-        generateSection(
-          title: appLocalizations.trafficProcessing,
-          items: const [
             VpnSystemProxyItem(),
             BypassDomainItem(),
             Ipv6Item(),
@@ -914,6 +909,11 @@ class _NetworkListViewState extends ConsumerState<NetworkListView> {
         if (_restartDirty) _RestartBanner(onApply: _applyAndRestart),
         if (system.isAndroid) const VpnSections(),
         if (desktop) const SystemProxySection(),
+        generateSection(
+          title: appLocalizations.privacy,
+          items: const [WebrtcGuardItem()],
+          footer: appLocalizations.webrtcGuardDesc,
+        ),
         _AdvancedSection(
           children: [
             const TunStackItem(),
@@ -923,11 +923,6 @@ class _NetworkListViewState extends ConsumerState<NetworkListView> {
             if (desktop) const InterfaceNameModeItem(),
             if (desktop && isCustomInterfaceName) const InterfaceNameItem(),
           ],
-        ),
-        generateSection(
-          title: appLocalizations.privacy,
-          items: const [WebrtcGuardItem()],
-          footer: appLocalizations.webrtcGuardDesc,
         ),
         generateSection(
           title: appLocalizations.outbound,
