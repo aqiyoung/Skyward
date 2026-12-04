@@ -195,7 +195,7 @@ void main() {
 
       expect(find.text('alice'), findsOneWidget);
       expect(find.text('Edit'), findsOneWidget);
-      expect(find.text('custom.zip'), findsOneWidget);
+      expect(find.text('Connected'), findsOneWidget);
       expect(find.text('Test connection'), findsOneWidget);
       expect(find.text('Upload backup'), findsOneWidget);
       expect(find.text('Download & restore'), findsOneWidget);
