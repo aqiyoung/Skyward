@@ -10,6 +10,8 @@ class BackupRecord {
     required this.createdAt,
     required this.size,
     required this.type,
+    this.version,
+    this.path,
   });
 
   final String id;
@@ -18,12 +20,22 @@ class BackupRecord {
   final int size;
   final String type;
 
+  /// Format of the archive, when the record was written by a version that
+  /// stored it. Older records legitimately leave this blank.
+  final int? version;
+
+  /// A private copy of the archive. Keeping it is what makes restore, export
+  /// and upload from a history row real instead of decorative.
+  final String? path;
+
   Map<String, Object?> toJson() => {
     'id': id,
     'name': name,
     'createdAt': createdAt.toIso8601String(),
     'size': size,
     'type': type,
+    'version': version,
+    'path': path,
   };
 
   static BackupRecord? fromJson(Object? value) {
@@ -33,6 +45,8 @@ class BackupRecord {
     final createdAt = value['createdAt'];
     final size = value['size'];
     final type = value['type'];
+    final version = value['version'];
+    final path = value['path'];
     if (id is! String || name is! String || createdAt is! String) return null;
     final time = DateTime.tryParse(createdAt);
     if (time == null) return null;
@@ -42,6 +56,8 @@ class BackupRecord {
       createdAt: time,
       size: size is int ? size : 0,
       type: type is String ? type : '',
+      version: version is int ? version : null,
+      path: path is String && path.isNotEmpty ? path : null,
     );
   }
 }

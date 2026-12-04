@@ -525,6 +525,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Este perfil está cifrado con age y necesita una clave secreta de age para descifrarse",
     ),
     "agree": MessageLookupByLibrary.simpleMessage("Aceptar"),
+    "allRecords": MessageLookupByLibrary.simpleMessage("Todos los registros"),
     "allReferencedProxies": MessageLookupByLibrary.simpleMessage(
       "Todos los proxies referenciados",
     ),
@@ -606,9 +607,54 @@ class MessageLookup extends MessageLookupByLibrary {
     "backupFullDesc": MessageLookupByLibrary.simpleMessage(
       "Exportar config, nodos, suscripciones, reglas y base de datos",
     ),
+    "backupIntegrityNote": MessageLookupByLibrary.simpleMessage(
+      "Se comprueba la integridad antes de crear el archivo.",
+    ),
+    "backupIntent": MessageLookupByLibrary.simpleMessage(
+      "Los siguientes datos se empaquetarán y guardarán.",
+    ),
+    "backupName": MessageLookupByLibrary.simpleMessage("Nombre de la copia"),
+    "backupRecords": MessageLookupByLibrary.simpleMessage(
+      "Registros de copias",
+    ),
+    "backupScopeConfig": MessageLookupByLibrary.simpleMessage(
+      "Ajustes de la app",
+    ),
+    "backupScopeConfigDesc": MessageLookupByLibrary.simpleMessage(
+      "Preferencias y parámetros de configuración",
+    ),
+    "backupScopeDatabase": MessageLookupByLibrary.simpleMessage(
+      "Base de datos principal",
+    ),
+    "backupScopeDatabaseDesc": MessageLookupByLibrary.simpleMessage(
+      "Base de datos persistente de la app",
+    ),
+    "backupScopeOther": MessageLookupByLibrary.simpleMessage(
+      "Otros datos persistentes",
+    ),
+    "backupScopeOtherDesc": MessageLookupByLibrary.simpleMessage(
+      "Otros datos necesarios para restaurar la app",
+    ),
+    "backupScopeProfiles": MessageLookupByLibrary.simpleMessage("Perfiles"),
+    "backupScopeProfilesDesc": MessageLookupByLibrary.simpleMessage(
+      "Configuración de perfiles y datos relacionados",
+    ),
+    "backupScopeRules": MessageLookupByLibrary.simpleMessage("Reglas"),
+    "backupScopeRulesDesc": MessageLookupByLibrary.simpleMessage(
+      "Conjuntos de reglas y reglas personalizadas",
+    ),
+    "backupScopeSubscriptions": MessageLookupByLibrary.simpleMessage(
+      "Suscripciones",
+    ),
+    "backupScopeSubscriptionsDesc": MessageLookupByLibrary.simpleMessage(
+      "Ajustes de suscripción y datos guardados",
+    ),
+    "backupSize": MessageLookupByLibrary.simpleMessage("Tamaño de la copia"),
     "backupSuccess": MessageLookupByLibrary.simpleMessage(
       "Copia de seguridad completada",
     ),
+    "backupTime": MessageLookupByLibrary.simpleMessage("Fecha de la copia"),
+    "backupType": MessageLookupByLibrary.simpleMessage("Tipo de copia"),
     "basicInfo": MessageLookupByLibrary.simpleMessage("Información básica"),
     "basicStrategy": MessageLookupByLibrary.simpleMessage(
       "Estrategias básicas",
@@ -632,11 +678,15 @@ class MessageLookup extends MessageLookupByLibrary {
       "Ignorar la optimización de batería mantiene la app en ejecución en segundo plano.",
     ),
     "bind": MessageLookupByLibrary.simpleMessage("Vincular"),
+    "bindWebDAV": MessageLookupByLibrary.simpleMessage("Vincular WebDAV"),
     "blacklistMode": MessageLookupByLibrary.simpleMessage("Modo lista negra"),
     "blockConnection": MessageLookupByLibrary.simpleMessage(
       "Bloquear conexión",
     ),
     "brightness": MessageLookupByLibrary.simpleMessage("Brillo"),
+    "browseRemote": MessageLookupByLibrary.simpleMessage(
+      "Explorar copias remotas",
+    ),
     "bypassDomain": MessageLookupByLibrary.simpleMessage("Dominios excluidos"),
     "bypassDomainDesc": MessageLookupByLibrary.simpleMessage(
       "Los dominios excluidos solo se aplican mientras el proxy del sistema esté activado.",
@@ -792,6 +842,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "crashDetectedTip": m7,
     "crashTest": MessageLookupByLibrary.simpleMessage("Prueba de fallo"),
     "create": MessageLookupByLibrary.simpleMessage("Crear"),
+    "createBackupDesc": MessageLookupByLibrary.simpleMessage(
+      "Exportar configuración, nodos, suscripciones, reglas y base de datos",
+    ),
+    "createFullBackup": MessageLookupByLibrary.simpleMessage(
+      "Crear copia completa",
+    ),
     "createProfileFromUrlTip": m8,
     "creationTime": MessageLookupByLibrary.simpleMessage("Fecha de creación"),
     "currentOutboundDesc": MessageLookupByLibrary.simpleMessage(
@@ -838,6 +894,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Separar la pila",
     ),
     "data": MessageLookupByLibrary.simpleMessage("Data"),
+    "dataBackupCenter": MessageLookupByLibrary.simpleMessage(
+      "Centro de copias de datos",
+    ),
+    "dataVersion": MessageLookupByLibrary.simpleMessage("Versión de datos"),
     "database": MessageLookupByLibrary.simpleMessage("Base de datos"),
     "databaseWriteFailedTip": MessageLookupByLibrary.simpleMessage(
       "No se pudo guardar el cambio; se ha revertido",
@@ -859,6 +919,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "Tiempo de espera de la prueba de latencia",
     ),
     "delete": MessageLookupByLibrary.simpleMessage("Eliminar"),
+    "deleteBackup": MessageLookupByLibrary.simpleMessage(
+      "Eliminar registro de copia",
+    ),
+    "deleteBackupConfirm": MessageLookupByLibrary.simpleMessage(
+      "¿Eliminar este registro? El archivo local no se eliminará.",
+    ),
     "deleteMultipTip": m23,
     "deleteTip": m24,
     "desc": MessageLookupByLibrary.simpleMessage(
@@ -1138,6 +1204,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "expireTime": MessageLookupByLibrary.simpleMessage("Fecha de vencimiento"),
     "exportFile": MessageLookupByLibrary.simpleMessage("Exportar archivo"),
     "exportLogs": MessageLookupByLibrary.simpleMessage("Exportar registros"),
+    "exportOrUpload": MessageLookupByLibrary.simpleMessage("Exportar / subir"),
     "exportSuccess": MessageLookupByLibrary.simpleMessage(
       "Exportación completada",
     ),
@@ -1490,6 +1557,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "loading": MessageLookupByLibrary.simpleMessage("Cargando…"),
     "local": MessageLookupByLibrary.simpleMessage("Local"),
+    "localBackupDesc": MessageLookupByLibrary.simpleMessage(
+      "Guarda todos los datos actuales de Skyward.",
+    ),
     "localImage": MessageLookupByLibrary.simpleMessage("Imagen local"),
     "localNetwork": MessageLookupByLibrary.simpleMessage("Proxy LAN"),
     "localNetworkDeniedTip": MessageLookupByLibrary.simpleMessage(
@@ -1499,6 +1569,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Si se desactiva, las direcciones de red local, bucle y multidifusión no pasan por la interfaz virtual.",
     ),
     "localProxies": MessageLookupByLibrary.simpleMessage("Proxies locales"),
+    "localStorage": MessageLookupByLibrary.simpleMessage(
+      "Almacenamiento local",
+    ),
     "locationPermission": MessageLookupByLibrary.simpleMessage(
       "Permiso de ubicación",
     ),
@@ -1527,6 +1600,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Exención de loopback de UWP",
     ),
     "loose": MessageLookupByLibrary.simpleMessage("Amplio"),
+    "manageYourData": MessageLookupByLibrary.simpleMessage(
+      "Gestiona tus datos de Skyward",
+    ),
     "matchCase": MessageLookupByLibrary.simpleMessage(
       "Coincidir mayúsculas y minúsculas",
     ),
@@ -1634,6 +1710,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "nextMatch": MessageLookupByLibrary.simpleMessage("Coincidencia siguiente"),
     "nextPeriod": MessageLookupByLibrary.simpleMessage("Siguiente"),
     "no": MessageLookupByLibrary.simpleMessage("No"),
+    "noBackupRecords": MessageLookupByLibrary.simpleMessage(
+      "Aún no hay registros de copias",
+    ),
+    "noBackupRecordsDesc": MessageLookupByLibrary.simpleMessage(
+      "Los registros aparecerán aquí cuando crees una copia.",
+    ),
     "noData": MessageLookupByLibrary.simpleMessage("Sin datos"),
     "noInfo": MessageLookupByLibrary.simpleMessage("Sin información"),
     "noLongerRemind": MessageLookupByLibrary.simpleMessage(
@@ -2515,10 +2597,14 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "rcxWouldServers": m146,
     "rcxYaml": MessageLookupByLibrary.simpleMessage("YAML"),
+    "recentBackup": MessageLookupByLibrary.simpleMessage("Copia reciente"),
     "recentRequests": MessageLookupByLibrary.simpleMessage(
       "Solicitudes recientes",
     ),
     "recommendedIcons": MessageLookupByLibrary.simpleMessage("Sugeridos"),
+    "recordOnlyMetadata": MessageLookupByLibrary.simpleMessage(
+      "Este registro solo guarda metadatos; restaura desde el archivo original.",
+    ),
     "recordType": MessageLookupByLibrary.simpleMessage("Tipo de registro"),
     "redirPort": MessageLookupByLibrary.simpleMessage("Puerto Redir"),
     "redo": MessageLookupByLibrary.simpleMessage("Rehacer"),
@@ -2573,11 +2659,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "restoreAllData": MessageLookupByLibrary.simpleMessage(
       "Restaurar todos los datos",
     ),
+    "restoreBackup": MessageLookupByLibrary.simpleMessage("Restaurar copia"),
+    "restoreBackupDesc": MessageLookupByLibrary.simpleMessage(
+      "Importar todos los datos desde un archivo local",
+    ),
     "restoreFullDesc": MessageLookupByLibrary.simpleMessage(
       "Importar datos completos desde un archivo local",
     ),
     "restoreOnlyConfig": MessageLookupByLibrary.simpleMessage(
       "Restaurar solo los perfiles",
+    ),
+    "restoreSettings": MessageLookupByLibrary.simpleMessage(
+      "Ajustes de restauración",
     ),
     "restoreStrategy": MessageLookupByLibrary.simpleMessage(
       "Estrategia de restauración",
@@ -2832,6 +2925,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Escanea el código con la cámara del teléfono y pega el enlace en la página que se abre. Ambos dispositivos deben estar en la misma red.",
     ),
     "server": MessageLookupByLibrary.simpleMessage("Servidor"),
+    "serverAddress": MessageLookupByLibrary.simpleMessage(
+      "Dirección del servidor",
+    ),
     "serviceAbnormalCount": m154,
     "serviceAllAvailable": MessageLookupByLibrary.simpleMessage(
       "Todo disponible",
@@ -2980,6 +3076,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Modo estándar: añade reglas sobre el perfil",
     ),
     "start": MessageLookupByLibrary.simpleMessage("Iniciar"),
+    "startBackup": MessageLookupByLibrary.simpleMessage("Iniciar copia"),
     "startFromScratch": MessageLookupByLibrary.simpleMessage(
       "Empezar desde cero",
     ),
@@ -2994,6 +3091,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "stop": MessageLookupByLibrary.simpleMessage("Detener"),
     "stopVpn": MessageLookupByLibrary.simpleMessage("Deteniendo VPN…"),
     "storage": MessageLookupByLibrary.simpleMessage("Almacenamiento"),
+    "storageLocation": MessageLookupByLibrary.simpleMessage(
+      "Ubicación de almacenamiento",
+    ),
     "strategy": MessageLookupByLibrary.simpleMessage("Estrategia"),
     "strictRoute": MessageLookupByLibrary.simpleMessage("Ruta estricta"),
     "strictRouteDesc": MessageLookupByLibrary.simpleMessage(
@@ -3035,6 +3135,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "target": MessageLookupByLibrary.simpleMessage("Destino"),
     "tcpConcurrent": MessageLookupByLibrary.simpleMessage("TCP concurrente"),
     "temporary": MessageLookupByLibrary.simpleMessage("Archivos temporales"),
+    "testConnection": MessageLookupByLibrary.simpleMessage("Probar conexión"),
     "testInterval": MessageLookupByLibrary.simpleMessage("Intervalo de prueba"),
     "testUrl": MessageLookupByLibrary.simpleMessage("URL de prueba"),
     "testWhenUsed": MessageLookupByLibrary.simpleMessage("Probar al usarse"),
@@ -3109,6 +3210,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "El tiempo de espera UDP se indica en segundos y solo funciona con las pilas gvisor, system y mixed.",
     ),
     "ultra": MessageLookupByLibrary.simpleMessage("Ultra"),
+    "unbind": MessageLookupByLibrary.simpleMessage("Desvincular"),
     "undo": MessageLookupByLibrary.simpleMessage("Deshacer"),
     "unifiedDelay": MessageLookupByLibrary.simpleMessage("Latencia unificada"),
     "unknown": MessageLookupByLibrary.simpleMessage("Desconocido"),
@@ -3120,6 +3222,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "unpinWindow": MessageLookupByLibrary.simpleMessage("Desfijar ventana"),
     "update": MessageLookupByLibrary.simpleMessage("Actualizar"),
     "upload": MessageLookupByLibrary.simpleMessage("Subida"),
+    "uploadBackup": MessageLookupByLibrary.simpleMessage("Subir copia"),
     "uploadBandwidth": MessageLookupByLibrary.simpleMessage(
       "Ancho de banda de subida",
     ),
@@ -3167,6 +3270,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "webDAVConfiguration": MessageLookupByLibrary.simpleMessage(
       "Configuración de WebDAV",
+    ),
+    "webdavBoundDesc": MessageLookupByLibrary.simpleMessage(
+      "Una vez vinculado, sube copias y explora archivos remotos para restaurar.",
     ),
     "webdavDesc": MessageLookupByLibrary.simpleMessage(
       "Guardar copias en tu servidor WebDAV, subir y bajar manualmente",

@@ -12848,6 +12848,426 @@ class AppLocalizations {
   String get backupCount {
     return Intl.message('Backups', name: 'backupCount', desc: '', args: []);
   }
+
+  /// `Data Backup Center`
+  String get dataBackupCenter {
+    return Intl.message(
+      'Data Backup Center',
+      name: 'dataBackupCenter',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Manage your Skyward data`
+  String get manageYourData {
+    return Intl.message(
+      'Manage your Skyward data',
+      name: 'manageYourData',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Local storage`
+  String get localStorage {
+    return Intl.message(
+      'Local storage',
+      name: 'localStorage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Recent backup`
+  String get recentBackup {
+    return Intl.message(
+      'Recent backup',
+      name: 'recentBackup',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Backup size`
+  String get backupSize {
+    return Intl.message('Backup size', name: 'backupSize', desc: '', args: []);
+  }
+
+  /// `Bind WebDAV`
+  String get bindWebDAV {
+    return Intl.message('Bind WebDAV', name: 'bindWebDAV', desc: '', args: []);
+  }
+
+  /// `Once bound, upload backups and browse remote files to restore.`
+  String get webdavBoundDesc {
+    return Intl.message(
+      'Once bound, upload backups and browse remote files to restore.',
+      name: 'webdavBoundDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Server address`
+  String get serverAddress {
+    return Intl.message(
+      'Server address',
+      name: 'serverAddress',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Test connection`
+  String get testConnection {
+    return Intl.message(
+      'Test connection',
+      name: 'testConnection',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Upload backup`
+  String get uploadBackup {
+    return Intl.message(
+      'Upload backup',
+      name: 'uploadBackup',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Browse remote backups`
+  String get browseRemote {
+    return Intl.message(
+      'Browse remote backups',
+      name: 'browseRemote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Unbind`
+  String get unbind {
+    return Intl.message('Unbind', name: 'unbind', desc: '', args: []);
+  }
+
+  /// `Create full backup`
+  String get createFullBackup {
+    return Intl.message(
+      'Create full backup',
+      name: 'createFullBackup',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Export config, nodes, subscriptions, rules and database`
+  String get createBackupDesc {
+    return Intl.message(
+      'Export config, nodes, subscriptions, rules and database',
+      name: 'createBackupDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save all current Skyward data.`
+  String get localBackupDesc {
+    return Intl.message(
+      'Save all current Skyward data.',
+      name: 'localBackupDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Restore backup`
+  String get restoreBackup {
+    return Intl.message(
+      'Restore backup',
+      name: 'restoreBackup',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Import full data from a local file`
+  String get restoreBackupDesc {
+    return Intl.message(
+      'Import full data from a local file',
+      name: 'restoreBackupDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The following data will be packed and saved.`
+  String get backupIntent {
+    return Intl.message(
+      'The following data will be packed and saved.',
+      name: 'backupIntent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `App settings`
+  String get backupScopeConfig {
+    return Intl.message(
+      'App settings',
+      name: 'backupScopeConfig',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Preferences and configuration parameters`
+  String get backupScopeConfigDesc {
+    return Intl.message(
+      'Preferences and configuration parameters',
+      name: 'backupScopeConfigDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Profiles`
+  String get backupScopeProfiles {
+    return Intl.message(
+      'Profiles',
+      name: 'backupScopeProfiles',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Profile configuration and related data`
+  String get backupScopeProfilesDesc {
+    return Intl.message(
+      'Profile configuration and related data',
+      name: 'backupScopeProfilesDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Subscriptions`
+  String get backupScopeSubscriptions {
+    return Intl.message(
+      'Subscriptions',
+      name: 'backupScopeSubscriptions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Subscription settings and saved data`
+  String get backupScopeSubscriptionsDesc {
+    return Intl.message(
+      'Subscription settings and saved data',
+      name: 'backupScopeSubscriptionsDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Rules`
+  String get backupScopeRules {
+    return Intl.message('Rules', name: 'backupScopeRules', desc: '', args: []);
+  }
+
+  /// `Rule sets and custom rules`
+  String get backupScopeRulesDesc {
+    return Intl.message(
+      'Rule sets and custom rules',
+      name: 'backupScopeRulesDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Core database`
+  String get backupScopeDatabase {
+    return Intl.message(
+      'Core database',
+      name: 'backupScopeDatabase',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The app's persistent database`
+  String get backupScopeDatabaseDesc {
+    return Intl.message(
+      'The app\'s persistent database',
+      name: 'backupScopeDatabaseDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Other persistent data`
+  String get backupScopeOther {
+    return Intl.message(
+      'Other persistent data',
+      name: 'backupScopeOther',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Other data needed to restore the app`
+  String get backupScopeOtherDesc {
+    return Intl.message(
+      'Other data needed to restore the app',
+      name: 'backupScopeOtherDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Data integrity is checked before the archive is created.`
+  String get backupIntegrityNote {
+    return Intl.message(
+      'Data integrity is checked before the archive is created.',
+      name: 'backupIntegrityNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Start backup`
+  String get startBackup {
+    return Intl.message(
+      'Start backup',
+      name: 'startBackup',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Backup records`
+  String get backupRecords {
+    return Intl.message(
+      'Backup records',
+      name: 'backupRecords',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `All records`
+  String get allRecords {
+    return Intl.message('All records', name: 'allRecords', desc: '', args: []);
+  }
+
+  /// `No backup records yet`
+  String get noBackupRecords {
+    return Intl.message(
+      'No backup records yet',
+      name: 'noBackupRecords',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Records appear here once you create a backup.`
+  String get noBackupRecordsDesc {
+    return Intl.message(
+      'Records appear here once you create a backup.',
+      name: 'noBackupRecordsDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Backup name`
+  String get backupName {
+    return Intl.message('Backup name', name: 'backupName', desc: '', args: []);
+  }
+
+  /// `Backup time`
+  String get backupTime {
+    return Intl.message('Backup time', name: 'backupTime', desc: '', args: []);
+  }
+
+  /// `Backup type`
+  String get backupType {
+    return Intl.message('Backup type', name: 'backupType', desc: '', args: []);
+  }
+
+  /// `Data version`
+  String get dataVersion {
+    return Intl.message(
+      'Data version',
+      name: 'dataVersion',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Storage location`
+  String get storageLocation {
+    return Intl.message(
+      'Storage location',
+      name: 'storageLocation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delete backup record`
+  String get deleteBackup {
+    return Intl.message(
+      'Delete backup record',
+      name: 'deleteBackup',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delete this backup record? The local backup file is not deleted.`
+  String get deleteBackupConfirm {
+    return Intl.message(
+      'Delete this backup record? The local backup file is not deleted.',
+      name: 'deleteBackupConfirm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Export / upload`
+  String get exportOrUpload {
+    return Intl.message(
+      'Export / upload',
+      name: 'exportOrUpload',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This record keeps metadata only; the archive was cleaned up. Restore from the original file.`
+  String get recordOnlyMetadata {
+    return Intl.message(
+      'This record keeps metadata only; the archive was cleaned up. Restore from the original file.',
+      name: 'recordOnlyMetadata',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Restore settings`
+  String get restoreSettings {
+    return Intl.message(
+      'Restore settings',
+      name: 'restoreSettings',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<AppLocalizations> {

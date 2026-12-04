@@ -170,14 +170,20 @@ void main() {
     testWidgets('offers a binding row while nothing is bound', (tester) async {
       await pumpPage(tester);
 
-      expect(find.text('Please bind WebDAV'), findsOneWidget);
-      expect(find.text('Bind'), findsOneWidget);
+      expect(find.text('Bind WebDAV'), findsOneWidget);
+      expect(
+        find.text(
+          'Once bound, upload backups and browse remote files to restore.',
+        ),
+        findsOneWidget,
+      );
       // The cloud rows only exist once there is a server to point them at.
       expect(find.text('Edit'), findsNothing);
       expect(find.text('custom.zip'), findsNothing);
+      expect(find.text('No backup records yet'), findsOneWidget);
     });
 
-    testWidgets('shows the bound account, file name and both directions', (
+    testWidgets('shows the bound account and all three remote actions', (
       tester,
     ) async {
       container.read(davSettingProvider.notifier).update((_) => _existing);
@@ -187,10 +193,33 @@ void main() {
       expect(find.text('alice'), findsOneWidget);
       expect(find.text('Edit'), findsOneWidget);
       expect(find.text('custom.zip'), findsOneWidget);
-      // Backup and Restore each appear twice: once for the server, once for
-      // the file the picker hands back.
-      expect(find.text('Backup'), findsNWidgets(2));
-      expect(find.text('Restore'), findsNWidgets(2));
+      expect(find.text('Test connection'), findsOneWidget);
+      expect(find.text('Upload backup'), findsOneWidget);
+      expect(find.text('Browse remote backups'), findsOneWidget);
+      expect(find.text('Unbind'), findsOneWidget);
+      // The local card keeps both directions independent of the server.
+      expect(find.text('Create full backup'), findsOneWidget);
+      expect(find.text('Restore backup'), findsOneWidget);
+    });
+
+    testWidgets('create full backup opens the scope confirmation sheet', (
+      tester,
+    ) async {
+      await pumpPage(tester);
+
+      await tester.tap(find.text('Create full backup'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('App settings'), findsOneWidget);
+      expect(find.text('Profiles'), findsOneWidget);
+      expect(find.text('Subscriptions'), findsOneWidget);
+      expect(find.text('Rules'), findsOneWidget);
+      expect(find.text('Core database'), findsOneWidget);
+      expect(find.text('Other persistent data'), findsOneWidget);
+      expect(
+        find.widgetWithGlyph(IconButton, AppGlyphs.check),
+        findsOneWidget,
+      );
     });
   });
 
