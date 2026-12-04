@@ -9,6 +9,7 @@ import 'package:skyward/providers/config.dart';
 import 'package:skyward/providers/core.dart';
 import 'package:skyward/state.dart';
 import 'package:skyward/views/config/dns_leak.dart';
+import 'package:skyward/views/page_large_title.dart';
 import 'package:skyward/ui/ui.dart';
 import 'package:skyward/widgets/widgets.dart';
 import 'package:material_ui/material_ui.dart';
@@ -109,40 +110,175 @@ class _DiagnosticsViewState extends ConsumerState<DiagnosticsView> {
     final appLocalizations = context.appLocalizations;
     final clashConfig = ref.watch(patchClashConfigProvider);
     final coreStatus = ref.watch(coreStatusProvider);
-    final rows = _rows(appLocalizations, clashConfig, coreStatus);
-    return BaseScaffold(
-      rowSeparators: false,
+    final statusBarTop = MediaQuery.paddingOf(context).top;
+    final facts = <(String, String)>[
+      (
+        appLocalizations.coreVersion,
+        _rows(appLocalizations, clashConfig, coreStatus)[0].$2,
+      ),
+      (
+        appLocalizations.coreStatus,
+        _coreStatusText(appLocalizations, coreStatus),
+      ),
+      (appLocalizations.mixedPort, '${clashConfig.mixedPort}'),
+      (
+        appLocalizations.tun,
+        clashConfig.tun.enable
+            ? appLocalizations.enabled
+            : appLocalizations.disabled,
+      ),
+    ];
+    return CommonScaffold(
       title: appLocalizations.diagnostics,
-      body: ListView(
-        padding: const EdgeInsets.symmetric(horizontal: 16).copyWith(
-          top: context.cardTopPadding,
-          bottom: 16 + context.bottomInset,
+      largeTitle: true,
+      rowSeparators: false,
+      body: PageLargeTitle(
+        title: appLocalizations.diagnostics,
+        statusBarTop: statusBarTop,
+        subtitle: _StatusLine(status: coreStatus),
+        body: ListView(
+          padding: const EdgeInsets.symmetric(
+            horizontal: 16,
+          ).copyWith(bottom: 16 + context.bottomInset),
+          children: [
+            _OverviewCard(
+              version: 'v${globalState.packageInfo.labeledVersion}',
+            ),
+            const SizedBox(height: 12),
+            _FactGrid(facts: facts),
+            const SizedBox(height: 16),
+            const DnsLeakCheck(),
+          ],
         ),
+      ),
+    );
+  }
+}
+
+class _StatusLine extends StatelessWidget {
+  const _StatusLine({required this.status});
+
+  final CoreStatus status;
+
+  @override
+  Widget build(BuildContext context) {
+    final appLocalizations = context.appLocalizations;
+    final connected = status == CoreStatus.connected;
+    final color = connected
+        ? context.colorScheme.primary
+        : context.colorScheme.onSurfaceVariant;
+    final text = switch (status) {
+      CoreStatus.connected => appLocalizations.connected,
+      CoreStatus.connecting => appLocalizations.connecting,
+      CoreStatus.disconnected => appLocalizations.disconnected,
+    };
+    return Row(
+      spacing: 8,
+      children: [
+        Container(
+          width: 8,
+          height: 8,
+          decoration: BoxDecoration(shape: BoxShape.circle, color: color),
+        ),
+        Text(
+          text,
+          style: AppTextStyle.subheadline.of(context).copyWith(color: color),
+        ),
+      ],
+    );
+  }
+}
+
+class _OverviewCard extends StatelessWidget {
+  const _OverviewCard({required this.version});
+
+  final String version;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = context.colorScheme;
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: ShapeDecoration(
+        color: SurfaceLevel.card.colorOf(colorScheme),
+        shape: AppShape.xl,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          generateSection(
-            leadingGap: false,
-            items: [
-              ListItem(
-                title: const Text(appName),
-                trailing: Text(
-                  'v${globalState.packageInfo.labeledVersion}',
-                  style: context.listSubtitleStyle,
-                ),
-              ),
-              for (final (title, value) in rows)
-                ListItem(
-                  title: Text(title),
-                  trailing: Text(value, style: context.listSubtitleStyle),
-                ),
-            ],
+          Text(
+            '${context.appLocalizations.core} Skyward Core',
+            style: AppTextStyle.headline.of(context),
           ),
-          const SizedBox(height: 16),
-          generateSection(
-            title: appLocalizations.dnsLeakCheck,
-            items: [const DnsLeakCheck()],
+          const SizedBox(height: 4),
+          Text(
+            context.appLocalizations.running,
+            style: AppTextStyle.caption1
+                .of(context)
+                .copyWith(color: colorScheme.onSurfaceVariant),
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              const Expanded(child: Text(appName)),
+              Text(version, style: context.listSubtitleStyle),
+            ],
           ),
         ],
       ),
+    );
+  }
+}
+
+class _FactGrid extends StatelessWidget {
+  const _FactGrid({required this.facts});
+
+  final List<(String, String)> facts;
+
+  @override
+  Widget build(BuildContext context) {
+    const gap = 10.0;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = (constraints.maxWidth - gap) / 2;
+        return Wrap(
+          spacing: gap,
+          runSpacing: gap,
+          children: [
+            for (final fact in facts)
+              SizedBox(
+                width: width,
+                child: Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: ShapeDecoration(
+                    color: SurfaceLevel.card.colorOf(context.colorScheme),
+                    shape: AppShape.lg,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        fact.$1,
+                        style: AppTextStyle.caption1
+                            .of(context)
+                            .copyWith(
+                              color: context.colorScheme.onSurfaceVariant,
+                            ),
+                      ),
+                      const SizedBox(height: 5),
+                      Text(
+                        fact.$2,
+                        style: AppTextStyle.subheadline.of(context),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        );
+      },
     );
   }
 }
