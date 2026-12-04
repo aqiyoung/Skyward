@@ -16,7 +16,7 @@ class IconWell extends StatelessWidget {
     this.glyph, {
     super.key,
     this.side = 28,
-    this.glyphSize = 17,
+    this.glyphSize = 19,
     this.shape = AppShape.sm,
   });
 
