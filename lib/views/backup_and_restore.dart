@@ -638,13 +638,15 @@ class _WebDavCard extends StatelessWidget {
       (true, false) => (l.webdavConnectFailed, colorScheme.destructive),
     };
 
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: ShapeDecoration(
-        color: SurfaceLevel.card.colorOf(colorScheme),
-        shape: AppShape.xl,
-      ),
-      child: Column(
+    // A Material ancestor is required: ListTile paints its ink on the nearest
+    // Material, and a plain DecoratedBox would swallow the splash (and trip
+    // Flutter's debug assertion).
+    return Material(
+      color: SurfaceLevel.card.colorOf(colorScheme),
+      shape: AppShape.xl,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
@@ -748,6 +750,7 @@ class _WebDavCard extends StatelessWidget {
             ),
           ],
         ],
+        ),
       ),
     );
   }
@@ -757,7 +760,7 @@ class _WebDavCard extends StatelessWidget {
 /// should not sit in a screenshot or a shoulder-surfed screen.
 String _maskUri(String uri) {
   final parsed = Uri.tryParse(uri);
-  if (parsed == null || !parsed.hasHost) return uri;
+  if (parsed == null || parsed.host.isEmpty) return uri;
   final scheme = parsed.scheme.isEmpty ? '' : '${parsed.scheme}://';
   final host = parsed.host;
   return parsed.port == 0 || parsed.port == 80 || parsed.port == 443
@@ -774,39 +777,39 @@ class _LocalCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.appLocalizations;
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: ShapeDecoration(
-        color: SurfaceLevel.card.colorOf(context.colorScheme),
-        shape: AppShape.xl,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(l.localStorage, style: AppTextStyle.headline.of(context)),
-          const SizedBox(height: 4),
-          Text(
-            l.localBackupDesc,
-            style: AppTextStyle.body
-                .of(context)
-                .copyWith(color: context.colorScheme.onSurfaceVariant),
-          ),
-          const SizedBox(height: 12),
-          ListItem(
-            leading: const IconWell(AppGlyphs.export),
-            onTap: onBackup,
-            title: Text(l.createFullBackup),
-            subtitle: Text(l.createBackupDesc),
-            trailing: const GlyphIcon(AppGlyphs.chevronForward, size: 18),
-          ),
-          ListItem(
-            leading: const IconWell(AppGlyphs.importFile),
-            onTap: onRestore,
-            title: Text(l.restoreBackup),
-            subtitle: Text(l.restoreBackupDesc),
-            trailing: const GlyphIcon(AppGlyphs.chevronForward, size: 18),
-          ),
-        ],
+    return Material(
+      color: SurfaceLevel.card.colorOf(context.colorScheme),
+      shape: AppShape.xl,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l.localStorage, style: AppTextStyle.headline.of(context)),
+            const SizedBox(height: 4),
+            Text(
+              l.localBackupDesc,
+              style: AppTextStyle.body
+                  .of(context)
+                  .copyWith(color: context.colorScheme.onSurfaceVariant),
+            ),
+            const SizedBox(height: 12),
+            ListItem(
+              leading: const IconWell(AppGlyphs.export),
+              onTap: onBackup,
+              title: Text(l.createFullBackup),
+              subtitle: Text(l.createBackupDesc),
+              trailing: const GlyphIcon(AppGlyphs.chevronForward, size: 18),
+            ),
+            ListItem(
+              leading: const IconWell(AppGlyphs.importFile),
+              onTap: onRestore,
+              title: Text(l.restoreBackup),
+              subtitle: Text(l.restoreBackupDesc),
+              trailing: const GlyphIcon(AppGlyphs.chevronForward, size: 18),
+            ),
+          ],
+        ),
       ),
     );
   }
