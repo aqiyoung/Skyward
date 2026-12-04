@@ -9136,6 +9136,801 @@ class AppLocalizations {
       args: [],
     );
   }
+
+  /// `Backups`
+  String get backupCount {
+    return Intl.message('Backups', name: 'backupCount', desc: '', args: []);
+  }
+
+  /// `Recent backup`
+  String get recentBackup {
+    return Intl.message(
+      'Recent backup',
+      name: 'recentBackup',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Backup size`
+  String get backupSize {
+    return Intl.message('Backup size', name: 'backupSize', desc: '', args: []);
+  }
+
+  /// `Local storage`
+  String get localStorage {
+    return Intl.message(
+      'Local storage',
+      name: 'localStorage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bind WebDAV`
+  String get bindWebDAV {
+    return Intl.message('Bind WebDAV', name: 'bindWebDAV', desc: '', args: []);
+  }
+
+  /// `Not bound`
+  String get webdavNotBound {
+    return Intl.message(
+      'Not bound',
+      name: 'webdavNotBound',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bind your own WebDAV server to upload backups, browse remote files and restore from them.`
+  String get webdavNotBoundDesc {
+    return Intl.message(
+      'Bind your own WebDAV server to upload backups, browse remote files and restore from them.',
+      name: 'webdavNotBoundDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Connection failed`
+  String get webdavConnectFailed {
+    return Intl.message(
+      'Connection failed',
+      name: 'webdavConnectFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cannot reach the server. Check the address and your connection, then retry.`
+  String get webdavConnectFailedDesc {
+    return Intl.message(
+      'Cannot reach the server. Check the address and your connection, then retry.',
+      name: 'webdavConnectFailedDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bound. Upload and download backups manually.`
+  String get webdavBoundDescShort {
+    return Intl.message(
+      'Bound. Upload and download backups manually.',
+      name: 'webdavBoundDescShort',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Test connection`
+  String get testConnection {
+    return Intl.message(
+      'Test connection',
+      name: 'testConnection',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Unbind`
+  String get unbind {
+    return Intl.message('Unbind', name: 'unbind', desc: '', args: []);
+  }
+
+  /// `Server address`
+  String get serverAddress {
+    return Intl.message(
+      'Server address',
+      name: 'serverAddress',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Backup records`
+  String get backupRecords {
+    return Intl.message(
+      'Backup records',
+      name: 'backupRecords',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `All records`
+  String get allRecords {
+    return Intl.message('All records', name: 'allRecords', desc: '', args: []);
+  }
+
+  /// `Backup time`
+  String get backupTime {
+    return Intl.message('Backup time', name: 'backupTime', desc: '', args: []);
+  }
+
+  /// `Backup type`
+  String get backupType {
+    return Intl.message('Backup type', name: 'backupType', desc: '', args: []);
+  }
+
+  /// `Data version`
+  String get dataVersion {
+    return Intl.message(
+      'Data version',
+      name: 'dataVersion',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Storage location`
+  String get storageLocation {
+    return Intl.message(
+      'Storage location',
+      name: 'storageLocation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This record keeps metadata only; the archive was cleaned up. Restore from the original file.`
+  String get recordOnlyMetadata {
+    return Intl.message(
+      'This record keeps metadata only; the archive was cleaned up. Restore from the original file.',
+      name: 'recordOnlyMetadata',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Could not delete the backup file. Remove it from Download/Skyward by hand, then delete the record.`
+  String get deleteBackupFailed {
+    return Intl.message(
+      'Could not delete the backup file. Remove it from Download/Skyward by hand, then delete the record.',
+      name: 'deleteBackupFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delete this backup record? The backup file in Download/Skyward is deleted too.`
+  String get deleteBackupConfirm {
+    return Intl.message(
+      'Delete this backup record? The backup file in Download/Skyward is deleted too.',
+      name: 'deleteBackupConfirm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Restore settings`
+  String get restoreSettings {
+    return Intl.message(
+      'Restore settings',
+      name: 'restoreSettings',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Backup scope`
+  String get backupScopeCurrent {
+    return Intl.message(
+      'Backup scope',
+      name: 'backupScopeCurrent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `All data`
+  String get backupScopeAll {
+    return Intl.message('All data', name: 'backupScopeAll', desc: '', args: []);
+  }
+
+  /// `Settings, profiles, subscriptions, rules and database`
+  String get backupScopeAllDesc {
+    return Intl.message(
+      'Settings, profiles, subscriptions, rules and database',
+      name: 'backupScopeAllDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Create full backup`
+  String get createFullBackup {
+    return Intl.message(
+      'Create full backup',
+      name: 'createFullBackup',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The following data will be packed and saved.`
+  String get backupIntent {
+    return Intl.message(
+      'The following data will be packed and saved.',
+      name: 'backupIntent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `App settings`
+  String get backupScopeConfig {
+    return Intl.message(
+      'App settings',
+      name: 'backupScopeConfig',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Preferences and configuration parameters`
+  String get backupScopeConfigDesc {
+    return Intl.message(
+      'Preferences and configuration parameters',
+      name: 'backupScopeConfigDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Profiles`
+  String get backupScopeProfiles {
+    return Intl.message(
+      'Profiles',
+      name: 'backupScopeProfiles',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Profile configuration and related data`
+  String get backupScopeProfilesDesc {
+    return Intl.message(
+      'Profile configuration and related data',
+      name: 'backupScopeProfilesDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Subscriptions`
+  String get backupScopeSubscriptions {
+    return Intl.message(
+      'Subscriptions',
+      name: 'backupScopeSubscriptions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Subscription settings and saved data`
+  String get backupScopeSubscriptionsDesc {
+    return Intl.message(
+      'Subscription settings and saved data',
+      name: 'backupScopeSubscriptionsDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Rules`
+  String get backupScopeRules {
+    return Intl.message('Rules', name: 'backupScopeRules', desc: '', args: []);
+  }
+
+  /// `Rule sets and custom rules`
+  String get backupScopeRulesDesc {
+    return Intl.message(
+      'Rule sets and custom rules',
+      name: 'backupScopeRulesDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Core database`
+  String get backupScopeDatabase {
+    return Intl.message(
+      'Core database',
+      name: 'backupScopeDatabase',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The app's persistent database`
+  String get backupScopeDatabaseDesc {
+    return Intl.message(
+      'The app\'s persistent database',
+      name: 'backupScopeDatabaseDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Other persistent data`
+  String get backupScopeOther {
+    return Intl.message(
+      'Other persistent data',
+      name: 'backupScopeOther',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Other data needed to restore the app`
+  String get backupScopeOtherDesc {
+    return Intl.message(
+      'Other data needed to restore the app',
+      name: 'backupScopeOtherDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Data integrity is checked before the archive is created.`
+  String get backupIntegrityNote {
+    return Intl.message(
+      'Data integrity is checked before the archive is created.',
+      name: 'backupIntegrityNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Start backup`
+  String get startBackup {
+    return Intl.message(
+      'Start backup',
+      name: 'startBackup',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Restore backup`
+  String get restoreBackup {
+    return Intl.message(
+      'Restore backup',
+      name: 'restoreBackup',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Confirm restore`
+  String get restoreConfirmTitle {
+    return Intl.message(
+      'Confirm restore',
+      name: 'restoreConfirmTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Configs, profiles, subscriptions and rules, packed into one archive you can restore any time.`
+  String get backupPageSubtitle {
+    return Intl.message(
+      'Configs, profiles, subscriptions and rules, packed into one archive you can restore any time.',
+      name: 'backupPageSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Back up now`
+  String get backupNow {
+    return Intl.message('Back up now', name: 'backupNow', desc: '', args: []);
+  }
+
+  /// `Save to device`
+  String get backupDestinationLocal {
+    return Intl.message(
+      'Save to device',
+      name: 'backupDestinationLocal',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save to WebDAV`
+  String get backupDestinationWebDAV {
+    return Intl.message(
+      'Save to WebDAV',
+      name: 'backupDestinationWebDAV',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Archives are saved in Download/Skyward and survive an uninstall.`
+  String get backupDestLocalHint {
+    return Intl.message(
+      'Archives are saved in Download/Skyward and survive an uninstall.',
+      name: 'backupDestLocalHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The archive is uploaded to your bound WebDAV server, and a record is kept on this device.`
+  String get backupDestWebDAVHint {
+    return Intl.message(
+      'The archive is uploaded to your bound WebDAV server, and a record is kept on this device.',
+      name: 'backupDestWebDAVHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Backup overview`
+  String get backupOverview {
+    return Intl.message(
+      'Backup overview',
+      name: 'backupOverview',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Space used`
+  String get backupSpaceUsed {
+    return Intl.message(
+      'Space used',
+      name: 'backupSpaceUsed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No backups yet`
+  String get noBackupYet {
+    return Intl.message(
+      'No backups yet',
+      name: 'noBackupYet',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tap "Back up now" above; your first archive takes a few seconds.`
+  String get noBackupYetDesc {
+    return Intl.message(
+      'Tap "Back up now" above; your first archive takes a few seconds.',
+      name: 'noBackupYetDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Recent backups`
+  String get recentBackups {
+    return Intl.message(
+      'Recent backups',
+      name: 'recentBackups',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Remote backup`
+  String get remoteBackup {
+    return Intl.message(
+      'Remote backup',
+      name: 'remoteBackup',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your data stays on your own server; Skyward neither handles nor keeps a copy.`
+  String get webdavPrivacyNote {
+    return Intl.message(
+      'Your data stays on your own server; Skyward neither handles nor keeps a copy.',
+      name: 'webdavPrivacyNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Decides how an archive meets the data already on this device.`
+  String get restoreSettingsDesc {
+    return Intl.message(
+      'Decides how an archive meets the data already on this device.',
+      name: 'restoreSettingsDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Keeps the data on this device and merges it; same-name items follow the archive.`
+  String get restoreStrategyCompatibleDesc {
+    return Intl.message(
+      'Keeps the data on this device and merges it; same-name items follow the archive.',
+      name: 'restoreStrategyCompatibleDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Clears this device's data first, then restores the archive in full.`
+  String get restoreStrategyOverrideDesc {
+    return Intl.message(
+      'Clears this device\'s data first, then restores the archive in full.',
+      name: 'restoreStrategyOverrideDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Default`
+  String get defaultLabel {
+    return Intl.message('Default', name: 'defaultLabel', desc: '', args: []);
+  }
+
+  /// `Strategy`
+  String get restoreImpactStrategy {
+    return Intl.message(
+      'Strategy',
+      name: 'restoreImpactStrategy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Will be overwritten`
+  String get restoreImpactOverwritten {
+    return Intl.message(
+      'Will be overwritten',
+      name: 'restoreImpactOverwritten',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Not affected`
+  String get restoreImpactUnaffected {
+    return Intl.message(
+      'Not affected',
+      name: 'restoreImpactUnaffected',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `App settings, proxies, subscriptions, rules, core database`
+  String get restoreImpactOverwrittenItems {
+    return Intl.message(
+      'App settings, proxies, subscriptions, rules, core database',
+      name: 'restoreImpactOverwrittenItems',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Downloaded subscription caches, system permissions and network settings`
+  String get restoreImpactUnaffectedItems {
+    return Intl.message(
+      'Downloaded subscription caches, system permissions and network settings',
+      name: 'restoreImpactUnaffectedItems',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Restore`
+  String get restoreConfirmAction {
+    return Intl.message(
+      'Restore',
+      name: 'restoreConfirmAction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Wipe and restore`
+  String get restoreWipeAction {
+    return Intl.message(
+      'Wipe and restore',
+      name: 'restoreWipeAction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Where to restore from`
+  String get restoreSourceTitle {
+    return Intl.message(
+      'Where to restore from',
+      name: 'restoreSourceTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `After you pick a source, the next step confirms what will change.`
+  String get restoreSourceDesc {
+    return Intl.message(
+      'After you pick a source, the next step confirms what will change.',
+      name: 'restoreSourceDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pick a file on this device`
+  String get restoreSourceLocal {
+    return Intl.message(
+      'Pick a file on this device',
+      name: 'restoreSourceLocal',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `A .zip in Download/Skyward or anywhere else`
+  String get restoreSourceLocalDesc {
+    return Intl.message(
+      'A .zip in Download/Skyward or anywhere else',
+      name: 'restoreSourceLocalDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Download from WebDAV`
+  String get restoreSourceWebDAV {
+    return Intl.message(
+      'Download from WebDAV',
+      name: 'restoreSourceWebDAV',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Uses the latest archive on the server you bound`
+  String get restoreSourceWebDAVDesc {
+    return Intl.message(
+      'Uses the latest archive on the server you bound',
+      name: 'restoreSourceWebDAVDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pick from backup records`
+  String get restoreSourceRecord {
+    return Intl.message(
+      'Pick from backup records',
+      name: 'restoreSourceRecord',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open all records`
+  String get restoreSourceRecordDesc {
+    return Intl.message(
+      'Open all records',
+      name: 'restoreSourceRecordDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Restore from this backup`
+  String get recordRestore {
+    return Intl.message(
+      'Restore from this backup',
+      name: 'recordRestore',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Confirmation required`
+  String get recordRestoreDesc {
+    return Intl.message(
+      'Confirmation required',
+      name: 'recordRestoreDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Export or upload to WebDAV`
+  String get recordExport {
+    return Intl.message(
+      'Export or upload to WebDAV',
+      name: 'recordExport',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Makes a copy`
+  String get recordExportDesc {
+    return Intl.message(
+      'Makes a copy',
+      name: 'recordExportDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delete this record`
+  String get recordDelete {
+    return Intl.message(
+      'Delete this record',
+      name: 'recordDelete',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The file in Download/Skyward is deleted too`
+  String get recordDeleteDesc {
+    return Intl.message(
+      'The file in Download/Skyward is deleted too',
+      name: 'recordDeleteDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delete backup`
+  String get deleteBackupTitle {
+    return Intl.message(
+      'Delete backup',
+      name: 'deleteBackupTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Archives live in Download/Skyward and survive an uninstall; deleting a record here deletes its file too.`
+  String get backupFooterNote {
+    return Intl.message(
+      'Archives live in Download/Skyward and survive an uninstall; deleting a record here deletes its file too.',
+      name: 'backupFooterNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Restoring changes data on this device and cannot be undone automatically. Back up first.`
+  String get restoreConfirmDesc {
+    return Intl.message(
+      'Restoring changes data on this device and cannot be undone automatically. Back up first.',
+      name: 'restoreConfirmDesc',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<AppLocalizations> {

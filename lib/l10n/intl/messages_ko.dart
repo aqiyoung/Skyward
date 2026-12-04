@@ -275,6 +275,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "이 프로필은 age로 암호화되어 있어 복호화하려면 age 비밀 키가 필요합니다",
     ),
     "agree": MessageLookupByLibrary.simpleMessage("동의"),
+    "allRecords": MessageLookupByLibrary.simpleMessage("전체 기록"),
     "allReferencedProxies": MessageLookupByLibrary.simpleMessage("참조된 모든 프록시"),
     "allReferencedProxyProviders": MessageLookupByLibrary.simpleMessage(
       "참조된 모든 프록시 공급자",
@@ -321,10 +322,67 @@ class MessageLookup extends MessageLookupByLibrary {
     "backgroundBlur": MessageLookupByLibrary.simpleMessage("배경 흐림"),
     "backup": MessageLookupByLibrary.simpleMessage("백업"),
     "backupAndRestore": MessageLookupByLibrary.simpleMessage("백업 및 복원"),
+    "backupCount": MessageLookupByLibrary.simpleMessage("백업 수"),
+    "backupDestLocalHint": MessageLookupByLibrary.simpleMessage(
+      "백업은 Download/Skyward에 저장되며 앱을 삭제해도 남습니다.",
+    ),
+    "backupDestWebDAVHint": MessageLookupByLibrary.simpleMessage(
+      "바인딩한 WebDAV 서버에 업로드하고, 이 기기에도 기록을 남깁니다.",
+    ),
+    "backupDestinationLocal": MessageLookupByLibrary.simpleMessage("기기에 저장"),
+    "backupDestinationWebDAV": MessageLookupByLibrary.simpleMessage(
+      "WebDAV에 저장",
+    ),
+    "backupFooterNote": MessageLookupByLibrary.simpleMessage(
+      "백업은 Download/Skyward에 저장되어 앱을 삭제해도 남습니다. 여기서 기록을 삭제하면 파일도 함께 삭제됩니다.",
+    ),
     "backupFromNewerVersion": MessageLookupByLibrary.simpleMessage(
       "이 백업은 더 최신 버전의 앱에서 만들어졌습니다. 복원하기 전에 앱을 업데이트하세요",
     ),
+    "backupIntegrityNote": MessageLookupByLibrary.simpleMessage(
+      "아카이브를 만들기 전에 데이터 무결성을 확인합니다.",
+    ),
+    "backupIntent": MessageLookupByLibrary.simpleMessage("다음 데이터를 묶어 저장합니다."),
+    "backupNow": MessageLookupByLibrary.simpleMessage("지금 백업"),
+    "backupOverview": MessageLookupByLibrary.simpleMessage("백업 개요"),
+    "backupPageSubtitle": MessageLookupByLibrary.simpleMessage(
+      "설정, 노드, 구독, 규칙을 언제든 복원할 수 있는 하나의 아카이브로 묶습니다.",
+    ),
+    "backupRecords": MessageLookupByLibrary.simpleMessage("백업 기록"),
+    "backupScopeAll": MessageLookupByLibrary.simpleMessage("전체 데이터"),
+    "backupScopeAllDesc": MessageLookupByLibrary.simpleMessage(
+      "설정, 노드, 구독, 규칙 및 데이터베이스",
+    ),
+    "backupScopeConfig": MessageLookupByLibrary.simpleMessage("앱 설정"),
+    "backupScopeConfigDesc": MessageLookupByLibrary.simpleMessage(
+      "환경 설정 및 구성 매개변수",
+    ),
+    "backupScopeCurrent": MessageLookupByLibrary.simpleMessage("백업 범위"),
+    "backupScopeDatabase": MessageLookupByLibrary.simpleMessage("핵심 데이터베이스"),
+    "backupScopeDatabaseDesc": MessageLookupByLibrary.simpleMessage(
+      "앱 영구 데이터베이스",
+    ),
+    "backupScopeOther": MessageLookupByLibrary.simpleMessage("기타 영구 데이터"),
+    "backupScopeOtherDesc": MessageLookupByLibrary.simpleMessage(
+      "복원에 필요한 기타 데이터",
+    ),
+    "backupScopeProfiles": MessageLookupByLibrary.simpleMessage("프로필"),
+    "backupScopeProfilesDesc": MessageLookupByLibrary.simpleMessage(
+      "프로필 설정 및 관련 정보",
+    ),
+    "backupScopeRules": MessageLookupByLibrary.simpleMessage("규칙"),
+    "backupScopeRulesDesc": MessageLookupByLibrary.simpleMessage(
+      "규칙 세트 및 사용자 규칙",
+    ),
+    "backupScopeSubscriptions": MessageLookupByLibrary.simpleMessage("구독"),
+    "backupScopeSubscriptionsDesc": MessageLookupByLibrary.simpleMessage(
+      "구독 설정 및 저장된 데이터",
+    ),
+    "backupSize": MessageLookupByLibrary.simpleMessage("백업 크기"),
+    "backupSpaceUsed": MessageLookupByLibrary.simpleMessage("사용 용량"),
     "backupSuccess": MessageLookupByLibrary.simpleMessage("백업 완료"),
+    "backupTime": MessageLookupByLibrary.simpleMessage("백업 시간"),
+    "backupType": MessageLookupByLibrary.simpleMessage("백업 유형"),
     "basicInfo": MessageLookupByLibrary.simpleMessage("기본 정보"),
     "basicStrategy": MessageLookupByLibrary.simpleMessage("기본 전략"),
     "batchAdd": MessageLookupByLibrary.simpleMessage("일괄 추가"),
@@ -342,6 +400,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "배터리 최적화를 무시하면 앱이 백그라운드에서 계속 실행됩니다.",
     ),
     "bind": MessageLookupByLibrary.simpleMessage("연결"),
+    "bindWebDAV": MessageLookupByLibrary.simpleMessage("WebDAV 연결"),
     "blacklistMode": MessageLookupByLibrary.simpleMessage("블랙리스트 모드"),
     "blockConnection": MessageLookupByLibrary.simpleMessage("연결 차단"),
     "brightness": MessageLookupByLibrary.simpleMessage("밝기"),
@@ -457,6 +516,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "crashDetectedTip": m6,
     "crashTest": MessageLookupByLibrary.simpleMessage("비정상 종료 테스트"),
     "create": MessageLookupByLibrary.simpleMessage("만들기"),
+    "createFullBackup": MessageLookupByLibrary.simpleMessage("전체 백업 만들기"),
     "createProfileFromUrlTip": m7,
     "creationTime": MessageLookupByLibrary.simpleMessage("생성 시간"),
     "currentOutboundDesc": MessageLookupByLibrary.simpleMessage(
@@ -497,12 +557,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "dashboardAddableSection": MessageLookupByLibrary.simpleMessage("추가 가능"),
     "dashboardSplitStack": MessageLookupByLibrary.simpleMessage("스택 풀기"),
     "data": MessageLookupByLibrary.simpleMessage("Data"),
+    "dataVersion": MessageLookupByLibrary.simpleMessage("데이터 버전"),
     "database": MessageLookupByLibrary.simpleMessage("데이터베이스"),
     "databaseWriteFailedTip": MessageLookupByLibrary.simpleMessage(
       "변경 사항을 저장하지 못해 되돌렸습니다",
     ),
     "daysAgo": m20,
     "daysAgoShort": m21,
+    "defaultLabel": MessageLookupByLibrary.simpleMessage("기본값"),
     "defaultSelected": MessageLookupByLibrary.simpleMessage("기본 선택"),
     "defaultText": MessageLookupByLibrary.simpleMessage("기본값"),
     "definitionNotMap": MessageLookupByLibrary.simpleMessage(
@@ -513,6 +575,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "delayTest": MessageLookupByLibrary.simpleMessage("지연 테스트"),
     "delayTestTimeout": MessageLookupByLibrary.simpleMessage("지연 테스트 시간 제한"),
     "delete": MessageLookupByLibrary.simpleMessage("삭제"),
+    "deleteBackupConfirm": MessageLookupByLibrary.simpleMessage(
+      "이 기록을 삭제할까요? Download/Skyward의 백업 파일도 함께 삭제됩니다.",
+    ),
+    "deleteBackupFailed": MessageLookupByLibrary.simpleMessage(
+      "백업 파일을 삭제하지 못했습니다. Download/Skyward에서 직접 삭제한 뒤 기록을 삭제하세요.",
+    ),
+    "deleteBackupTitle": MessageLookupByLibrary.simpleMessage("백업 삭제"),
     "deleteMultipTip": m22,
     "deleteTip": m23,
     "desc": MessageLookupByLibrary.simpleMessage(
@@ -1018,6 +1087,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "끄면 LAN, 루프백, 멀티캐스트 주소가 가상 인터페이스를 거치지 않습니다.",
     ),
     "localProxies": MessageLookupByLibrary.simpleMessage("로컬 프록시"),
+    "localStorage": MessageLookupByLibrary.simpleMessage("로컬 저장소"),
     "locationPermission": MessageLookupByLibrary.simpleMessage("위치 권한"),
     "locationPermissionDeniedMessage": MessageLookupByLibrary.simpleMessage(
       "위치 권한이 거부되어 현재 Wi-Fi 이름을 읽을 수 없습니다. 시스템 설정에서 위치 권한을 직접 켜 주세요.",
@@ -1119,6 +1189,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "networkType": MessageLookupByLibrary.simpleMessage("네트워크 유형"),
     "nextMatch": MessageLookupByLibrary.simpleMessage("다음 결과"),
     "no": MessageLookupByLibrary.simpleMessage("아니요"),
+    "noBackupYet": MessageLookupByLibrary.simpleMessage("아직 백업이 없습니다"),
+    "noBackupYetDesc": MessageLookupByLibrary.simpleMessage(
+      "위의 \'지금 백업\'을 누르면 몇 초 만에 첫 아카이브가 만들어집니다.",
+    ),
     "noData": MessageLookupByLibrary.simpleMessage("데이터 없음"),
     "noInfo": MessageLookupByLibrary.simpleMessage("정보 없음"),
     "noLongerRemind": MessageLookupByLibrary.simpleMessage("다시 알리지 않음"),
@@ -1311,8 +1385,21 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "quickActions": MessageLookupByLibrary.simpleMessage("빠른 작업"),
     "quickEdit": MessageLookupByLibrary.simpleMessage("빠른 편집"),
+    "recentBackup": MessageLookupByLibrary.simpleMessage("최근 백업"),
+    "recentBackups": MessageLookupByLibrary.simpleMessage("최근 백업"),
     "recentRequests": MessageLookupByLibrary.simpleMessage("최근 요청"),
     "recommendedIcons": MessageLookupByLibrary.simpleMessage("추천"),
+    "recordDelete": MessageLookupByLibrary.simpleMessage("이 기록 삭제"),
+    "recordDeleteDesc": MessageLookupByLibrary.simpleMessage(
+      "Download/Skyward의 파일도 함께 삭제됩니다",
+    ),
+    "recordExport": MessageLookupByLibrary.simpleMessage("내보내기 / WebDAV에 업로드"),
+    "recordExportDesc": MessageLookupByLibrary.simpleMessage("사본을 만듭니다"),
+    "recordOnlyMetadata": MessageLookupByLibrary.simpleMessage(
+      "이 기록은 메타데이터만 저장합니다. 원본 파일에서 복원하세요.",
+    ),
+    "recordRestore": MessageLookupByLibrary.simpleMessage("이 백업에서 복원"),
+    "recordRestoreDesc": MessageLookupByLibrary.simpleMessage("확인 필요"),
     "recordType": MessageLookupByLibrary.simpleMessage("레코드 유형"),
     "redirPort": MessageLookupByLibrary.simpleMessage("Redir 포트"),
     "redo": MessageLookupByLibrary.simpleMessage("다시 실행"),
@@ -1322,6 +1409,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "메모리를 해제하지 못했습니다",
     ),
     "remote": MessageLookupByLibrary.simpleMessage("원격"),
+    "remoteBackup": MessageLookupByLibrary.simpleMessage("원격 백업"),
     "remoteDestination": MessageLookupByLibrary.simpleMessage("원격 목적지"),
     "remoteDnsResolve": MessageLookupByLibrary.simpleMessage("원격 DNS 확인"),
     "remove": MessageLookupByLibrary.simpleMessage("제거"),
@@ -1354,11 +1442,53 @@ class MessageLookup extends MessageLookupByLibrary {
     "restartCoreTip": MessageLookupByLibrary.simpleMessage("코어를 다시 시작하시겠습니까?"),
     "restore": MessageLookupByLibrary.simpleMessage("복원"),
     "restoreAllData": MessageLookupByLibrary.simpleMessage("모든 데이터 복원"),
+    "restoreBackup": MessageLookupByLibrary.simpleMessage("백업 복원"),
+    "restoreConfirmAction": MessageLookupByLibrary.simpleMessage("복원"),
+    "restoreConfirmDesc": MessageLookupByLibrary.simpleMessage(
+      "복원은 기기 데이터를 변경하며 자동으로 되돌릴 수 없습니다. 먼저 백업을 만들어 주세요.",
+    ),
+    "restoreConfirmTitle": MessageLookupByLibrary.simpleMessage("복원 확인"),
+    "restoreImpactOverwritten": MessageLookupByLibrary.simpleMessage("덮어써질 항목"),
+    "restoreImpactOverwrittenItems": MessageLookupByLibrary.simpleMessage(
+      "앱 설정, 프록시 노드, 구독 데이터, 규칙, 코어 데이터베이스",
+    ),
+    "restoreImpactStrategy": MessageLookupByLibrary.simpleMessage("방식"),
+    "restoreImpactUnaffected": MessageLookupByLibrary.simpleMessage("영향 없음"),
+    "restoreImpactUnaffectedItems": MessageLookupByLibrary.simpleMessage(
+      "내려받은 구독 캐시, 시스템 권한 및 네트워크 설정",
+    ),
     "restoreOnlyConfig": MessageLookupByLibrary.simpleMessage("프로필만 복원"),
+    "restoreSettings": MessageLookupByLibrary.simpleMessage("복원 설정"),
+    "restoreSettingsDesc": MessageLookupByLibrary.simpleMessage(
+      "복원할 때 백업과 기기의 기존 데이터를 어떻게 합칠지 정합니다.",
+    ),
+    "restoreSourceDesc": MessageLookupByLibrary.simpleMessage(
+      "소스를 고르면 다음 단계에서 영향 범위를 먼저 확인합니다.",
+    ),
+    "restoreSourceLocal": MessageLookupByLibrary.simpleMessage("기기 파일에서 선택"),
+    "restoreSourceLocalDesc": MessageLookupByLibrary.simpleMessage(
+      "Download/Skyward 또는 다른 위치의 .zip",
+    ),
+    "restoreSourceRecord": MessageLookupByLibrary.simpleMessage("백업 기록에서 선택"),
+    "restoreSourceRecordDesc": MessageLookupByLibrary.simpleMessage("전체 기록 열기"),
+    "restoreSourceTitle": MessageLookupByLibrary.simpleMessage("복원할 백업 선택"),
+    "restoreSourceWebDAV": MessageLookupByLibrary.simpleMessage(
+      "WebDAV에서 다운로드",
+    ),
+    "restoreSourceWebDAVDesc": MessageLookupByLibrary.simpleMessage(
+      "바인딩한 서버의 최신 백업을 사용합니다",
+    ),
     "restoreStrategy": MessageLookupByLibrary.simpleMessage("복원 방식"),
     "restoreStrategyCompatible": MessageLookupByLibrary.simpleMessage("호환"),
+    "restoreStrategyCompatibleDesc": MessageLookupByLibrary.simpleMessage(
+      "기기의 기존 데이터를 유지하고 병합합니다. 같은 이름 항목은 백업을 따릅니다.",
+    ),
     "restoreStrategyOverride": MessageLookupByLibrary.simpleMessage("덮어쓰기"),
+    "restoreStrategyOverrideDesc": MessageLookupByLibrary.simpleMessage(
+      "기기 데이터를 먼저 지운 뒤 백업으로 전체 복원합니다.",
+    ),
     "restoreSuccess": MessageLookupByLibrary.simpleMessage("복원 완료"),
+    "restoreWipeAction": MessageLookupByLibrary.simpleMessage("지우고 복원"),
     "result": MessageLookupByLibrary.simpleMessage("결과"),
     "retry": MessageLookupByLibrary.simpleMessage("다시 시도"),
     "routeAddress": MessageLookupByLibrary.simpleMessage("라우팅 주소"),
@@ -1554,6 +1684,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "휴대폰 카메라로 코드를 스캔한 뒤 열린 페이지에 링크를 붙여 넣으세요. 두 기기가 같은 네트워크에 연결되어 있어야 합니다.",
     ),
     "server": MessageLookupByLibrary.simpleMessage("서버"),
+    "serverAddress": MessageLookupByLibrary.simpleMessage("서버 주소"),
     "serviceAbnormalCount": m76,
     "serviceAllAvailable": MessageLookupByLibrary.simpleMessage("모두 사용 가능"),
     "serviceAvailable": MessageLookupByLibrary.simpleMessage("사용 가능"),
@@ -1655,6 +1786,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "표준 모드: 프로필 위에 규칙을 추가합니다",
     ),
     "start": MessageLookupByLibrary.simpleMessage("시작"),
+    "startBackup": MessageLookupByLibrary.simpleMessage("백업 시작"),
     "startFromScratch": MessageLookupByLibrary.simpleMessage("처음부터 시작"),
     "startVpn": MessageLookupByLibrary.simpleMessage("VPN 시작 중…"),
     "startupAndBackground": MessageLookupByLibrary.simpleMessage("시작 및 백그라운드"),
@@ -1665,6 +1797,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "stop": MessageLookupByLibrary.simpleMessage("중지"),
     "stopVpn": MessageLookupByLibrary.simpleMessage("VPN 중지 중…"),
     "storage": MessageLookupByLibrary.simpleMessage("저장 공간"),
+    "storageLocation": MessageLookupByLibrary.simpleMessage("저장 위치"),
     "strategy": MessageLookupByLibrary.simpleMessage("전략"),
     "strictRoute": MessageLookupByLibrary.simpleMessage("엄격한 라우팅"),
     "strictRouteDesc": MessageLookupByLibrary.simpleMessage(
@@ -1694,6 +1827,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "target": MessageLookupByLibrary.simpleMessage("대상"),
     "tcpConcurrent": MessageLookupByLibrary.simpleMessage("TCP 동시 연결"),
     "temporary": MessageLookupByLibrary.simpleMessage("임시 파일"),
+    "testConnection": MessageLookupByLibrary.simpleMessage("연결 테스트"),
     "testInterval": MessageLookupByLibrary.simpleMessage("테스트 간격"),
     "testUrl": MessageLookupByLibrary.simpleMessage("테스트 URL"),
     "testWhenUsed": MessageLookupByLibrary.simpleMessage("사용할 때 테스트"),
@@ -1750,6 +1884,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "UDP 시간 제한은 초 단위이며 gvisor, system, mixed 스택에서만 작동합니다.",
     ),
     "ultra": MessageLookupByLibrary.simpleMessage("최고"),
+    "unbind": MessageLookupByLibrary.simpleMessage("연결 해제"),
     "undo": MessageLookupByLibrary.simpleMessage("실행 취소"),
     "unifiedDelay": MessageLookupByLibrary.simpleMessage("통합 지연"),
     "unknown": MessageLookupByLibrary.simpleMessage("알 수 없음"),
@@ -1789,6 +1924,20 @@ class MessageLookup extends MessageLookupByLibrary {
       "VPN은 VpnService를 통해 모든 시스템 트래픽을 자동으로 라우팅합니다.",
     ),
     "webDAVConfiguration": MessageLookupByLibrary.simpleMessage("WebDAV 구성"),
+    "webdavBoundDescShort": MessageLookupByLibrary.simpleMessage(
+      "연결됨. 백업을 수동으로 업로드하고 다운로드할 수 있습니다.",
+    ),
+    "webdavConnectFailed": MessageLookupByLibrary.simpleMessage("연결 실패"),
+    "webdavConnectFailedDesc": MessageLookupByLibrary.simpleMessage(
+      "서버에 연결할 수 없습니다. 주소와 네트워크를 확인한 후 다시 시도하세요.",
+    ),
+    "webdavNotBound": MessageLookupByLibrary.simpleMessage("바인딩되지 않음"),
+    "webdavNotBoundDesc": MessageLookupByLibrary.simpleMessage(
+      "자신의 WebDAV 서버를 연결하면 백업 업로드, 원격 파일 탐색 및 복원을 할 수 있습니다.",
+    ),
+    "webdavPrivacyNote": MessageLookupByLibrary.simpleMessage(
+      "데이터는 자신의 서버에만 저장되며 Skyward는 거치거나 보관하지 않습니다.",
+    ),
     "webrtcGuard": MessageLookupByLibrary.simpleMessage("WebRTC"),
     "webrtcGuardBlock": MessageLookupByLibrary.simpleMessage("차단"),
     "webrtcGuardDesc": MessageLookupByLibrary.simpleMessage(

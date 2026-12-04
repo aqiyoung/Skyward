@@ -276,6 +276,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "このプロファイルは age で暗号化されており、復号には age 秘密鍵が必要です",
     ),
     "agree": MessageLookupByLibrary.simpleMessage("同意する"),
+    "allRecords": MessageLookupByLibrary.simpleMessage("すべての記録"),
     "allReferencedProxies": MessageLookupByLibrary.simpleMessage(
       "参照されているすべてのプロキシ",
     ),
@@ -324,10 +325,69 @@ class MessageLookup extends MessageLookupByLibrary {
     "backgroundBlur": MessageLookupByLibrary.simpleMessage("背景のぼかし"),
     "backup": MessageLookupByLibrary.simpleMessage("バックアップ"),
     "backupAndRestore": MessageLookupByLibrary.simpleMessage("バックアップと復元"),
+    "backupCount": MessageLookupByLibrary.simpleMessage("バックアップ数"),
+    "backupDestLocalHint": MessageLookupByLibrary.simpleMessage(
+      "バックアップは Download/Skyward に保存され、アンインストール後も残ります。",
+    ),
+    "backupDestWebDAVHint": MessageLookupByLibrary.simpleMessage(
+      "バインド済みの WebDAV サーバーにアップロードし、この端末にも記録を残します。",
+    ),
+    "backupDestinationLocal": MessageLookupByLibrary.simpleMessage("端末に保存"),
+    "backupDestinationWebDAV": MessageLookupByLibrary.simpleMessage(
+      "WebDAV に保存",
+    ),
+    "backupFooterNote": MessageLookupByLibrary.simpleMessage(
+      "バックアップは Download/Skyward に保存され、アンインストール後も残ります。ここで記録を削除するとファイルも削除されます。",
+    ),
     "backupFromNewerVersion": MessageLookupByLibrary.simpleMessage(
       "このバックアップは新しいバージョンのアプリで作成されています。アプリを更新してから復元してください",
     ),
+    "backupIntegrityNote": MessageLookupByLibrary.simpleMessage(
+      "アーカイブ作成前にデータの整合性を確認します。",
+    ),
+    "backupIntent": MessageLookupByLibrary.simpleMessage("次のデータをまとめて保存します。"),
+    "backupNow": MessageLookupByLibrary.simpleMessage("今すぐバックアップ"),
+    "backupOverview": MessageLookupByLibrary.simpleMessage("バックアップ概要"),
+    "backupPageSubtitle": MessageLookupByLibrary.simpleMessage(
+      "設定・ノード・サブスクリプション・ルールを、いつでも復元できる1つのアーカイブにまとめます。",
+    ),
+    "backupRecords": MessageLookupByLibrary.simpleMessage("バックアップ記録"),
+    "backupScopeAll": MessageLookupByLibrary.simpleMessage("すべてのデータ"),
+    "backupScopeAllDesc": MessageLookupByLibrary.simpleMessage(
+      "設定、ノード、購読、ルール、データベース",
+    ),
+    "backupScopeConfig": MessageLookupByLibrary.simpleMessage("アプリ設定"),
+    "backupScopeConfigDesc": MessageLookupByLibrary.simpleMessage(
+      "環境設定と構成パラメーター",
+    ),
+    "backupScopeCurrent": MessageLookupByLibrary.simpleMessage("バックアップ範囲"),
+    "backupScopeDatabase": MessageLookupByLibrary.simpleMessage("コアデータベース"),
+    "backupScopeDatabaseDesc": MessageLookupByLibrary.simpleMessage(
+      "アプリの永続データベース",
+    ),
+    "backupScopeOther": MessageLookupByLibrary.simpleMessage("その他の永続データ"),
+    "backupScopeOtherDesc": MessageLookupByLibrary.simpleMessage(
+      "復元に必要なその他のデータ",
+    ),
+    "backupScopeProfiles": MessageLookupByLibrary.simpleMessage("プロファイル"),
+    "backupScopeProfilesDesc": MessageLookupByLibrary.simpleMessage(
+      "プロファイル設定と関連情報",
+    ),
+    "backupScopeRules": MessageLookupByLibrary.simpleMessage("ルール"),
+    "backupScopeRulesDesc": MessageLookupByLibrary.simpleMessage(
+      "ルールセットとカスタムルール",
+    ),
+    "backupScopeSubscriptions": MessageLookupByLibrary.simpleMessage(
+      "サブスクリプション",
+    ),
+    "backupScopeSubscriptionsDesc": MessageLookupByLibrary.simpleMessage(
+      "サブスクリプション設定と保存済みデータ",
+    ),
+    "backupSize": MessageLookupByLibrary.simpleMessage("バックアップサイズ"),
+    "backupSpaceUsed": MessageLookupByLibrary.simpleMessage("使用容量"),
     "backupSuccess": MessageLookupByLibrary.simpleMessage("バックアップが完了しました"),
+    "backupTime": MessageLookupByLibrary.simpleMessage("バックアップ時刻"),
+    "backupType": MessageLookupByLibrary.simpleMessage("バックアップ種類"),
     "basicInfo": MessageLookupByLibrary.simpleMessage("基本情報"),
     "basicStrategy": MessageLookupByLibrary.simpleMessage("基本ポリシー"),
     "batchAdd": MessageLookupByLibrary.simpleMessage("一括追加"),
@@ -349,6 +409,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "電池の最適化を無視すると、アプリがバックグラウンドで動作し続けます。",
     ),
     "bind": MessageLookupByLibrary.simpleMessage("連携"),
+    "bindWebDAV": MessageLookupByLibrary.simpleMessage("WebDAV を接続"),
     "blacklistMode": MessageLookupByLibrary.simpleMessage("ブラックリストモード"),
     "blockConnection": MessageLookupByLibrary.simpleMessage("接続をブロック"),
     "brightness": MessageLookupByLibrary.simpleMessage("明度"),
@@ -470,6 +531,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "crashDetectedTip": m6,
     "crashTest": MessageLookupByLibrary.simpleMessage("クラッシュテスト"),
     "create": MessageLookupByLibrary.simpleMessage("作成"),
+    "createFullBackup": MessageLookupByLibrary.simpleMessage("完全バックアップを作成"),
     "createProfileFromUrlTip": m7,
     "creationTime": MessageLookupByLibrary.simpleMessage("作成日時"),
     "currentOutboundDesc": MessageLookupByLibrary.simpleMessage(
@@ -510,12 +572,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "dashboardAddableSection": MessageLookupByLibrary.simpleMessage("追加できるカード"),
     "dashboardSplitStack": MessageLookupByLibrary.simpleMessage("スタックを分解"),
     "data": MessageLookupByLibrary.simpleMessage("Data"),
+    "dataVersion": MessageLookupByLibrary.simpleMessage("データバージョン"),
     "database": MessageLookupByLibrary.simpleMessage("データベース"),
     "databaseWriteFailedTip": MessageLookupByLibrary.simpleMessage(
       "変更の保存に失敗したため、元に戻しました",
     ),
     "daysAgo": m20,
     "daysAgoShort": m21,
+    "defaultLabel": MessageLookupByLibrary.simpleMessage("デフォルト"),
     "defaultSelected": MessageLookupByLibrary.simpleMessage("デフォルトの選択"),
     "defaultText": MessageLookupByLibrary.simpleMessage("デフォルト"),
     "definitionNotMap": MessageLookupByLibrary.simpleMessage(
@@ -526,6 +590,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "delayTest": MessageLookupByLibrary.simpleMessage("遅延テスト"),
     "delayTestTimeout": MessageLookupByLibrary.simpleMessage("遅延テストのタイムアウト"),
     "delete": MessageLookupByLibrary.simpleMessage("削除"),
+    "deleteBackupConfirm": MessageLookupByLibrary.simpleMessage(
+      "この記録を削除しますか？Download/Skyward 内のバックアップファイルも削除されます。",
+    ),
+    "deleteBackupFailed": MessageLookupByLibrary.simpleMessage(
+      "バックアップファイルを削除できませんでした。Download/Skyward で手動削除してから記録を削除してください。",
+    ),
+    "deleteBackupTitle": MessageLookupByLibrary.simpleMessage("バックアップを削除"),
     "deleteMultipTip": m22,
     "deleteTip": m23,
     "desc": MessageLookupByLibrary.simpleMessage(
@@ -1033,6 +1104,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "オフにすると、LAN・ループバック・マルチキャストのアドレスは仮想インターフェースを通りません。",
     ),
     "localProxies": MessageLookupByLibrary.simpleMessage("ローカルプロキシ"),
+    "localStorage": MessageLookupByLibrary.simpleMessage("ローカル保存"),
     "locationPermission": MessageLookupByLibrary.simpleMessage("位置情報の権限"),
     "locationPermissionDeniedMessage": MessageLookupByLibrary.simpleMessage(
       "位置情報の権限が拒否されたため、現在の Wi-Fi 名を取得できません。システム設定で位置情報の権限を手動で有効にしてください。",
@@ -1134,6 +1206,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "networkType": MessageLookupByLibrary.simpleMessage("ネットワーク種別"),
     "nextMatch": MessageLookupByLibrary.simpleMessage("次の一致"),
     "no": MessageLookupByLibrary.simpleMessage("いいえ"),
+    "noBackupYet": MessageLookupByLibrary.simpleMessage("バックアップはまだありません"),
+    "noBackupYetDesc": MessageLookupByLibrary.simpleMessage(
+      "上の「今すぐバックアップ」を押すと、数秒で最初のアーカイブが作られます。",
+    ),
     "noData": MessageLookupByLibrary.simpleMessage("データがありません"),
     "noInfo": MessageLookupByLibrary.simpleMessage("情報がありません"),
     "noLongerRemind": MessageLookupByLibrary.simpleMessage("今後表示しない"),
@@ -1332,8 +1408,23 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "quickActions": MessageLookupByLibrary.simpleMessage("クイック操作"),
     "quickEdit": MessageLookupByLibrary.simpleMessage("クイック編集"),
+    "recentBackup": MessageLookupByLibrary.simpleMessage("最近のバックアップ"),
+    "recentBackups": MessageLookupByLibrary.simpleMessage("最近のバックアップ"),
     "recentRequests": MessageLookupByLibrary.simpleMessage("最近のリクエスト"),
     "recommendedIcons": MessageLookupByLibrary.simpleMessage("おすすめ"),
+    "recordDelete": MessageLookupByLibrary.simpleMessage("この記録を削除"),
+    "recordDeleteDesc": MessageLookupByLibrary.simpleMessage(
+      "Download/Skyward のファイルも 함께削除されます",
+    ),
+    "recordExport": MessageLookupByLibrary.simpleMessage(
+      "エクスポート / WebDAV にアップロード",
+    ),
+    "recordExportDesc": MessageLookupByLibrary.simpleMessage("コピーを作成します"),
+    "recordOnlyMetadata": MessageLookupByLibrary.simpleMessage(
+      "この記録はメタデータのみです。元のファイルから復元してください。",
+    ),
+    "recordRestore": MessageLookupByLibrary.simpleMessage("このバックアップから復元"),
+    "recordRestoreDesc": MessageLookupByLibrary.simpleMessage("確認が必要です"),
     "recordType": MessageLookupByLibrary.simpleMessage("レコードタイプ"),
     "redirPort": MessageLookupByLibrary.simpleMessage("Redirポート"),
     "redo": MessageLookupByLibrary.simpleMessage("やり直す"),
@@ -1343,6 +1434,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "メモリの解放に失敗しました",
     ),
     "remote": MessageLookupByLibrary.simpleMessage("リモート"),
+    "remoteBackup": MessageLookupByLibrary.simpleMessage("リモートバックアップ"),
     "remoteDestination": MessageLookupByLibrary.simpleMessage("リモート宛先"),
     "remoteDnsResolve": MessageLookupByLibrary.simpleMessage("リモート DNS 解決"),
     "remove": MessageLookupByLibrary.simpleMessage("削除"),
@@ -1373,11 +1465,59 @@ class MessageLookup extends MessageLookupByLibrary {
     "restartCoreTip": MessageLookupByLibrary.simpleMessage("コアを再起動してもよろしいですか？"),
     "restore": MessageLookupByLibrary.simpleMessage("復元"),
     "restoreAllData": MessageLookupByLibrary.simpleMessage("すべてのデータを復元"),
+    "restoreBackup": MessageLookupByLibrary.simpleMessage("バックアップを復元"),
+    "restoreConfirmAction": MessageLookupByLibrary.simpleMessage("復元する"),
+    "restoreConfirmDesc": MessageLookupByLibrary.simpleMessage(
+      "復元は端末のデータを変更し、自動では元に戻せません。先にバックアップを作成してください。",
+    ),
+    "restoreConfirmTitle": MessageLookupByLibrary.simpleMessage("復元の確認"),
+    "restoreImpactOverwritten": MessageLookupByLibrary.simpleMessage(
+      "上書きされるもの",
+    ),
+    "restoreImpactOverwrittenItems": MessageLookupByLibrary.simpleMessage(
+      "アプリ設定・プロキシノード・サブスクリプション・ルール・コアデータベース",
+    ),
+    "restoreImpactStrategy": MessageLookupByLibrary.simpleMessage("方式"),
+    "restoreImpactUnaffected": MessageLookupByLibrary.simpleMessage(
+      "影響を受けないもの",
+    ),
+    "restoreImpactUnaffectedItems": MessageLookupByLibrary.simpleMessage(
+      "ダウンロード済みのサブスクリプションキャッシュ、システム権限、ネットワーク設定",
+    ),
     "restoreOnlyConfig": MessageLookupByLibrary.simpleMessage("プロファイルのみ復元"),
+    "restoreSettings": MessageLookupByLibrary.simpleMessage("復元設定"),
+    "restoreSettingsDesc": MessageLookupByLibrary.simpleMessage(
+      "復元時に、バックアップと端末の既存データをどう突き合わせるかを決めます。",
+    ),
+    "restoreSourceDesc": MessageLookupByLibrary.simpleMessage(
+      "ソースを選ぶと、次の手順で影響範囲を確認します。",
+    ),
+    "restoreSourceLocal": MessageLookupByLibrary.simpleMessage("端末のファイルから選ぶ"),
+    "restoreSourceLocalDesc": MessageLookupByLibrary.simpleMessage(
+      "Download/Skyward などの .zip",
+    ),
+    "restoreSourceRecord": MessageLookupByLibrary.simpleMessage("バックアップ記録から選ぶ"),
+    "restoreSourceRecordDesc": MessageLookupByLibrary.simpleMessage(
+      "すべての記録を開く",
+    ),
+    "restoreSourceTitle": MessageLookupByLibrary.simpleMessage("復元元を選択"),
+    "restoreSourceWebDAV": MessageLookupByLibrary.simpleMessage(
+      "WebDAV からダウンロード",
+    ),
+    "restoreSourceWebDAVDesc": MessageLookupByLibrary.simpleMessage(
+      "バインド済みサーバーの最新バックアップを使います",
+    ),
     "restoreStrategy": MessageLookupByLibrary.simpleMessage("復元方式"),
     "restoreStrategyCompatible": MessageLookupByLibrary.simpleMessage("互換"),
+    "restoreStrategyCompatibleDesc": MessageLookupByLibrary.simpleMessage(
+      "端末の既存データを残してマージします。同名項目はバックアップを優先します。",
+    ),
     "restoreStrategyOverride": MessageLookupByLibrary.simpleMessage("上書き"),
+    "restoreStrategyOverrideDesc": MessageLookupByLibrary.simpleMessage(
+      "端末のデータを消去してから、バックアップで完全に復元します。",
+    ),
     "restoreSuccess": MessageLookupByLibrary.simpleMessage("復元が完了しました"),
+    "restoreWipeAction": MessageLookupByLibrary.simpleMessage("消去して復元"),
     "result": MessageLookupByLibrary.simpleMessage("結果"),
     "retry": MessageLookupByLibrary.simpleMessage("再試行"),
     "routeAddress": MessageLookupByLibrary.simpleMessage("ルートアドレス"),
@@ -1581,6 +1721,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "スマートフォンのカメラでコードをスキャンし、開いたページにリンクを貼り付けてください。両方のデバイスを同じネットワークに接続する必要があります。",
     ),
     "server": MessageLookupByLibrary.simpleMessage("サーバー"),
+    "serverAddress": MessageLookupByLibrary.simpleMessage("サーバーアドレス"),
     "serviceAbnormalCount": m76,
     "serviceAllAvailable": MessageLookupByLibrary.simpleMessage("すべて利用可能"),
     "serviceAvailable": MessageLookupByLibrary.simpleMessage("利用可能"),
@@ -1682,6 +1823,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "標準モード：プロファイルにルールを追加します",
     ),
     "start": MessageLookupByLibrary.simpleMessage("開始"),
+    "startBackup": MessageLookupByLibrary.simpleMessage("バックアップを開始"),
     "startFromScratch": MessageLookupByLibrary.simpleMessage("最初から作成"),
     "startVpn": MessageLookupByLibrary.simpleMessage("VPNを起動しています…"),
     "startupAndBackground": MessageLookupByLibrary.simpleMessage("起動とバックグラウンド"),
@@ -1692,6 +1834,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "stop": MessageLookupByLibrary.simpleMessage("停止"),
     "stopVpn": MessageLookupByLibrary.simpleMessage("VPNを停止しています…"),
     "storage": MessageLookupByLibrary.simpleMessage("ストレージ"),
+    "storageLocation": MessageLookupByLibrary.simpleMessage("保存先"),
     "strategy": MessageLookupByLibrary.simpleMessage("戦略"),
     "strictRoute": MessageLookupByLibrary.simpleMessage("厳格なルーティング"),
     "strictRouteDesc": MessageLookupByLibrary.simpleMessage(
@@ -1719,6 +1862,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "target": MessageLookupByLibrary.simpleMessage("宛先"),
     "tcpConcurrent": MessageLookupByLibrary.simpleMessage("TCP同時接続"),
     "temporary": MessageLookupByLibrary.simpleMessage("一時ファイル"),
+    "testConnection": MessageLookupByLibrary.simpleMessage("接続をテスト"),
     "testInterval": MessageLookupByLibrary.simpleMessage("テスト間隔"),
     "testUrl": MessageLookupByLibrary.simpleMessage("テストURL"),
     "testWhenUsed": MessageLookupByLibrary.simpleMessage("使用時にテスト"),
@@ -1775,6 +1919,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "UDP タイムアウトは秒単位で、gvisor・system・mixed スタックでのみ有効です。",
     ),
     "ultra": MessageLookupByLibrary.simpleMessage("最高"),
+    "unbind": MessageLookupByLibrary.simpleMessage("接続を解除"),
     "undo": MessageLookupByLibrary.simpleMessage("元に戻す"),
     "unifiedDelay": MessageLookupByLibrary.simpleMessage("統一遅延"),
     "unknown": MessageLookupByLibrary.simpleMessage("不明"),
@@ -1814,6 +1959,20 @@ class MessageLookup extends MessageLookupByLibrary {
       "VPN は VpnService でシステムの全トラフィックを自動的にルーティングします。",
     ),
     "webDAVConfiguration": MessageLookupByLibrary.simpleMessage("WebDAV設定"),
+    "webdavBoundDescShort": MessageLookupByLibrary.simpleMessage(
+      "バインド済み。バックアップを手動でアップロード・ダウンロードできます。",
+    ),
+    "webdavConnectFailed": MessageLookupByLibrary.simpleMessage("接続失敗"),
+    "webdavConnectFailedDesc": MessageLookupByLibrary.simpleMessage(
+      "サーバーに接続できません。アドレスとネットワークを確認して再試行してください。",
+    ),
+    "webdavNotBound": MessageLookupByLibrary.simpleMessage("未バインド"),
+    "webdavNotBoundDesc": MessageLookupByLibrary.simpleMessage(
+      "自分の WebDAV サーバーをバインドすると、バックアップのアップロード、リモートファイルの閲覧、復元ができます。",
+    ),
+    "webdavPrivacyNote": MessageLookupByLibrary.simpleMessage(
+      "データは自分のサーバーのみに保存され、Skyward は経由も保管もしません。",
+    ),
     "webrtcGuard": MessageLookupByLibrary.simpleMessage("WebRTC"),
     "webrtcGuardBlock": MessageLookupByLibrary.simpleMessage("遮断"),
     "webrtcGuardDesc": MessageLookupByLibrary.simpleMessage(

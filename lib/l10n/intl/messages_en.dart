@@ -316,6 +316,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "This profile is encrypted with age and needs an age secret key to decrypt",
     ),
     "agree": MessageLookupByLibrary.simpleMessage("Agree"),
+    "allRecords": MessageLookupByLibrary.simpleMessage("All records"),
     "allReferencedProxies": MessageLookupByLibrary.simpleMessage(
       "All referenced proxies",
     ),
@@ -380,10 +381,77 @@ class MessageLookup extends MessageLookupByLibrary {
     "backupAndRestore": MessageLookupByLibrary.simpleMessage(
       "Backup and restore",
     ),
+    "backupCount": MessageLookupByLibrary.simpleMessage("Backups"),
+    "backupDestLocalHint": MessageLookupByLibrary.simpleMessage(
+      "Archives are saved in Download/Skyward and survive an uninstall.",
+    ),
+    "backupDestWebDAVHint": MessageLookupByLibrary.simpleMessage(
+      "The archive is uploaded to your bound WebDAV server, and a record is kept on this device.",
+    ),
+    "backupDestinationLocal": MessageLookupByLibrary.simpleMessage(
+      "Save to device",
+    ),
+    "backupDestinationWebDAV": MessageLookupByLibrary.simpleMessage(
+      "Save to WebDAV",
+    ),
+    "backupFooterNote": MessageLookupByLibrary.simpleMessage(
+      "Archives live in Download/Skyward and survive an uninstall; deleting a record here deletes its file too.",
+    ),
     "backupFromNewerVersion": MessageLookupByLibrary.simpleMessage(
       "This backup comes from a newer version of the app. Update the app before restoring it",
     ),
+    "backupIntegrityNote": MessageLookupByLibrary.simpleMessage(
+      "Data integrity is checked before the archive is created.",
+    ),
+    "backupIntent": MessageLookupByLibrary.simpleMessage(
+      "The following data will be packed and saved.",
+    ),
+    "backupNow": MessageLookupByLibrary.simpleMessage("Back up now"),
+    "backupOverview": MessageLookupByLibrary.simpleMessage("Backup overview"),
+    "backupPageSubtitle": MessageLookupByLibrary.simpleMessage(
+      "Configs, profiles, subscriptions and rules, packed into one archive you can restore any time.",
+    ),
+    "backupRecords": MessageLookupByLibrary.simpleMessage("Backup records"),
+    "backupScopeAll": MessageLookupByLibrary.simpleMessage("All data"),
+    "backupScopeAllDesc": MessageLookupByLibrary.simpleMessage(
+      "Settings, profiles, subscriptions, rules and database",
+    ),
+    "backupScopeConfig": MessageLookupByLibrary.simpleMessage("App settings"),
+    "backupScopeConfigDesc": MessageLookupByLibrary.simpleMessage(
+      "Preferences and configuration parameters",
+    ),
+    "backupScopeCurrent": MessageLookupByLibrary.simpleMessage("Backup scope"),
+    "backupScopeDatabase": MessageLookupByLibrary.simpleMessage(
+      "Core database",
+    ),
+    "backupScopeDatabaseDesc": MessageLookupByLibrary.simpleMessage(
+      "The app\'s persistent database",
+    ),
+    "backupScopeOther": MessageLookupByLibrary.simpleMessage(
+      "Other persistent data",
+    ),
+    "backupScopeOtherDesc": MessageLookupByLibrary.simpleMessage(
+      "Other data needed to restore the app",
+    ),
+    "backupScopeProfiles": MessageLookupByLibrary.simpleMessage("Profiles"),
+    "backupScopeProfilesDesc": MessageLookupByLibrary.simpleMessage(
+      "Profile configuration and related data",
+    ),
+    "backupScopeRules": MessageLookupByLibrary.simpleMessage("Rules"),
+    "backupScopeRulesDesc": MessageLookupByLibrary.simpleMessage(
+      "Rule sets and custom rules",
+    ),
+    "backupScopeSubscriptions": MessageLookupByLibrary.simpleMessage(
+      "Subscriptions",
+    ),
+    "backupScopeSubscriptionsDesc": MessageLookupByLibrary.simpleMessage(
+      "Subscription settings and saved data",
+    ),
+    "backupSize": MessageLookupByLibrary.simpleMessage("Backup size"),
+    "backupSpaceUsed": MessageLookupByLibrary.simpleMessage("Space used"),
     "backupSuccess": MessageLookupByLibrary.simpleMessage("Backup successful"),
+    "backupTime": MessageLookupByLibrary.simpleMessage("Backup time"),
+    "backupType": MessageLookupByLibrary.simpleMessage("Backup type"),
     "basicInfo": MessageLookupByLibrary.simpleMessage("Basic info"),
     "basicStrategy": MessageLookupByLibrary.simpleMessage("Basic strategies"),
     "batchAdd": MessageLookupByLibrary.simpleMessage("Batch add"),
@@ -405,6 +473,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Ignore battery optimization keeps the app running in the background.",
     ),
     "bind": MessageLookupByLibrary.simpleMessage("Bind"),
+    "bindWebDAV": MessageLookupByLibrary.simpleMessage("Bind WebDAV"),
     "blacklistMode": MessageLookupByLibrary.simpleMessage("Blacklist mode"),
     "blockConnection": MessageLookupByLibrary.simpleMessage("Block connection"),
     "brightness": MessageLookupByLibrary.simpleMessage("Brightness"),
@@ -548,6 +617,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "crashDetectedTip": m6,
     "crashTest": MessageLookupByLibrary.simpleMessage("Crash test"),
     "create": MessageLookupByLibrary.simpleMessage("Create"),
+    "createFullBackup": MessageLookupByLibrary.simpleMessage(
+      "Create full backup",
+    ),
     "createProfileFromUrlTip": m7,
     "creationTime": MessageLookupByLibrary.simpleMessage("Creation time"),
     "currentOutboundDesc": MessageLookupByLibrary.simpleMessage(
@@ -592,12 +664,14 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "dashboardSplitStack": MessageLookupByLibrary.simpleMessage("Split stack"),
     "data": MessageLookupByLibrary.simpleMessage("Data"),
+    "dataVersion": MessageLookupByLibrary.simpleMessage("Data version"),
     "database": MessageLookupByLibrary.simpleMessage("Database"),
     "databaseWriteFailedTip": MessageLookupByLibrary.simpleMessage(
       "Failed to save the change; it has been rolled back",
     ),
     "daysAgo": m20,
     "daysAgoShort": m21,
+    "defaultLabel": MessageLookupByLibrary.simpleMessage("Default"),
     "defaultSelected": MessageLookupByLibrary.simpleMessage(
       "Default selection",
     ),
@@ -612,6 +686,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "Delay test timeout",
     ),
     "delete": MessageLookupByLibrary.simpleMessage("Delete"),
+    "deleteBackupConfirm": MessageLookupByLibrary.simpleMessage(
+      "Delete this backup record? The backup file in Download/Skyward is deleted too.",
+    ),
+    "deleteBackupFailed": MessageLookupByLibrary.simpleMessage(
+      "Could not delete the backup file. Remove it from Download/Skyward by hand, then delete the record.",
+    ),
+    "deleteBackupTitle": MessageLookupByLibrary.simpleMessage("Delete backup"),
     "deleteMultipTip": m22,
     "deleteTip": m23,
     "desc": MessageLookupByLibrary.simpleMessage(
@@ -1201,6 +1282,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "When off, LAN, loopback and multicast addresses bypass the virtual interface.",
     ),
     "localProxies": MessageLookupByLibrary.simpleMessage("Local proxies"),
+    "localStorage": MessageLookupByLibrary.simpleMessage("Local storage"),
     "locationPermission": MessageLookupByLibrary.simpleMessage(
       "Location permission",
     ),
@@ -1316,6 +1398,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "networkType": MessageLookupByLibrary.simpleMessage("Network type"),
     "nextMatch": MessageLookupByLibrary.simpleMessage("Next match"),
     "no": MessageLookupByLibrary.simpleMessage("No"),
+    "noBackupYet": MessageLookupByLibrary.simpleMessage("No backups yet"),
+    "noBackupYetDesc": MessageLookupByLibrary.simpleMessage(
+      "Tap \"Back up now\" above; your first archive takes a few seconds.",
+    ),
     "noData": MessageLookupByLibrary.simpleMessage("No data"),
     "noInfo": MessageLookupByLibrary.simpleMessage("No info"),
     "noLongerRemind": MessageLookupByLibrary.simpleMessage(
@@ -1546,8 +1632,27 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "quickActions": MessageLookupByLibrary.simpleMessage("Quick actions"),
     "quickEdit": MessageLookupByLibrary.simpleMessage("Quick edit"),
+    "recentBackup": MessageLookupByLibrary.simpleMessage("Recent backup"),
+    "recentBackups": MessageLookupByLibrary.simpleMessage("Recent backups"),
     "recentRequests": MessageLookupByLibrary.simpleMessage("Recent requests"),
     "recommendedIcons": MessageLookupByLibrary.simpleMessage("Suggested"),
+    "recordDelete": MessageLookupByLibrary.simpleMessage("Delete this record"),
+    "recordDeleteDesc": MessageLookupByLibrary.simpleMessage(
+      "The file in Download/Skyward is deleted too",
+    ),
+    "recordExport": MessageLookupByLibrary.simpleMessage(
+      "Export or upload to WebDAV",
+    ),
+    "recordExportDesc": MessageLookupByLibrary.simpleMessage("Makes a copy"),
+    "recordOnlyMetadata": MessageLookupByLibrary.simpleMessage(
+      "This record keeps metadata only; the archive was cleaned up. Restore from the original file.",
+    ),
+    "recordRestore": MessageLookupByLibrary.simpleMessage(
+      "Restore from this backup",
+    ),
+    "recordRestoreDesc": MessageLookupByLibrary.simpleMessage(
+      "Confirmation required",
+    ),
     "recordType": MessageLookupByLibrary.simpleMessage("Record type"),
     "redirPort": MessageLookupByLibrary.simpleMessage("Redir port"),
     "redo": MessageLookupByLibrary.simpleMessage("Redo"),
@@ -1557,6 +1662,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Failed to release memory",
     ),
     "remote": MessageLookupByLibrary.simpleMessage("Remote"),
+    "remoteBackup": MessageLookupByLibrary.simpleMessage("Remote backup"),
     "remoteDestination": MessageLookupByLibrary.simpleMessage(
       "Remote destination",
     ),
@@ -1599,16 +1705,74 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "restore": MessageLookupByLibrary.simpleMessage("Restore"),
     "restoreAllData": MessageLookupByLibrary.simpleMessage("Restore all data"),
+    "restoreBackup": MessageLookupByLibrary.simpleMessage("Restore backup"),
+    "restoreConfirmAction": MessageLookupByLibrary.simpleMessage("Restore"),
+    "restoreConfirmDesc": MessageLookupByLibrary.simpleMessage(
+      "Restoring changes data on this device and cannot be undone automatically. Back up first.",
+    ),
+    "restoreConfirmTitle": MessageLookupByLibrary.simpleMessage(
+      "Confirm restore",
+    ),
+    "restoreImpactOverwritten": MessageLookupByLibrary.simpleMessage(
+      "Will be overwritten",
+    ),
+    "restoreImpactOverwrittenItems": MessageLookupByLibrary.simpleMessage(
+      "App settings, proxies, subscriptions, rules, core database",
+    ),
+    "restoreImpactStrategy": MessageLookupByLibrary.simpleMessage("Strategy"),
+    "restoreImpactUnaffected": MessageLookupByLibrary.simpleMessage(
+      "Not affected",
+    ),
+    "restoreImpactUnaffectedItems": MessageLookupByLibrary.simpleMessage(
+      "Downloaded subscription caches, system permissions and network settings",
+    ),
     "restoreOnlyConfig": MessageLookupByLibrary.simpleMessage(
       "Restore profiles only",
+    ),
+    "restoreSettings": MessageLookupByLibrary.simpleMessage("Restore settings"),
+    "restoreSettingsDesc": MessageLookupByLibrary.simpleMessage(
+      "Decides how an archive meets the data already on this device.",
+    ),
+    "restoreSourceDesc": MessageLookupByLibrary.simpleMessage(
+      "After you pick a source, the next step confirms what will change.",
+    ),
+    "restoreSourceLocal": MessageLookupByLibrary.simpleMessage(
+      "Pick a file on this device",
+    ),
+    "restoreSourceLocalDesc": MessageLookupByLibrary.simpleMessage(
+      "A .zip in Download/Skyward or anywhere else",
+    ),
+    "restoreSourceRecord": MessageLookupByLibrary.simpleMessage(
+      "Pick from backup records",
+    ),
+    "restoreSourceRecordDesc": MessageLookupByLibrary.simpleMessage(
+      "Open all records",
+    ),
+    "restoreSourceTitle": MessageLookupByLibrary.simpleMessage(
+      "Where to restore from",
+    ),
+    "restoreSourceWebDAV": MessageLookupByLibrary.simpleMessage(
+      "Download from WebDAV",
+    ),
+    "restoreSourceWebDAVDesc": MessageLookupByLibrary.simpleMessage(
+      "Uses the latest archive on the server you bound",
     ),
     "restoreStrategy": MessageLookupByLibrary.simpleMessage("Restore strategy"),
     "restoreStrategyCompatible": MessageLookupByLibrary.simpleMessage(
       "Compatible",
     ),
+    "restoreStrategyCompatibleDesc": MessageLookupByLibrary.simpleMessage(
+      "Keeps the data on this device and merges it; same-name items follow the archive.",
+    ),
     "restoreStrategyOverride": MessageLookupByLibrary.simpleMessage("Override"),
+    "restoreStrategyOverrideDesc": MessageLookupByLibrary.simpleMessage(
+      "Clears this device\'s data first, then restores the archive in full.",
+    ),
     "restoreSuccess": MessageLookupByLibrary.simpleMessage(
       "Restore successful",
+    ),
+    "restoreWipeAction": MessageLookupByLibrary.simpleMessage(
+      "Wipe and restore",
     ),
     "result": MessageLookupByLibrary.simpleMessage("Result"),
     "retry": MessageLookupByLibrary.simpleMessage("Retry"),
@@ -1833,6 +1997,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Scan the code with your phone\'s camera and paste the link on the page that opens. Both devices need to be on the same network.",
     ),
     "server": MessageLookupByLibrary.simpleMessage("Server"),
+    "serverAddress": MessageLookupByLibrary.simpleMessage("Server address"),
     "serviceAbnormalCount": m76,
     "serviceAllAvailable": MessageLookupByLibrary.simpleMessage(
       "All available",
@@ -1948,6 +2113,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Standard mode: adds rules on top of the profile",
     ),
     "start": MessageLookupByLibrary.simpleMessage("Start"),
+    "startBackup": MessageLookupByLibrary.simpleMessage("Start backup"),
     "startFromScratch": MessageLookupByLibrary.simpleMessage(
       "Start from scratch",
     ),
@@ -1962,6 +2128,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "stop": MessageLookupByLibrary.simpleMessage("Stop"),
     "stopVpn": MessageLookupByLibrary.simpleMessage("Stopping VPN…"),
     "storage": MessageLookupByLibrary.simpleMessage("Storage"),
+    "storageLocation": MessageLookupByLibrary.simpleMessage("Storage location"),
     "strategy": MessageLookupByLibrary.simpleMessage("Strategy"),
     "strictRoute": MessageLookupByLibrary.simpleMessage("Strict route"),
     "strictRouteDesc": MessageLookupByLibrary.simpleMessage(
@@ -1995,6 +2162,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "target": MessageLookupByLibrary.simpleMessage("Target"),
     "tcpConcurrent": MessageLookupByLibrary.simpleMessage("TCP concurrent"),
     "temporary": MessageLookupByLibrary.simpleMessage("Temporary files"),
+    "testConnection": MessageLookupByLibrary.simpleMessage("Test connection"),
     "testInterval": MessageLookupByLibrary.simpleMessage("Test interval"),
     "testUrl": MessageLookupByLibrary.simpleMessage("Test URL"),
     "testWhenUsed": MessageLookupByLibrary.simpleMessage("Test when used"),
@@ -2053,6 +2221,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "The UDP timeout is in seconds and works only with the gvisor, system and mixed stacks.",
     ),
     "ultra": MessageLookupByLibrary.simpleMessage("Ultra"),
+    "unbind": MessageLookupByLibrary.simpleMessage("Unbind"),
     "undo": MessageLookupByLibrary.simpleMessage("Undo"),
     "unifiedDelay": MessageLookupByLibrary.simpleMessage("Unified delay"),
     "unknown": MessageLookupByLibrary.simpleMessage("Unknown"),
@@ -2097,6 +2266,22 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "webDAVConfiguration": MessageLookupByLibrary.simpleMessage(
       "WebDAV configuration",
+    ),
+    "webdavBoundDescShort": MessageLookupByLibrary.simpleMessage(
+      "Bound. Upload and download backups manually.",
+    ),
+    "webdavConnectFailed": MessageLookupByLibrary.simpleMessage(
+      "Connection failed",
+    ),
+    "webdavConnectFailedDesc": MessageLookupByLibrary.simpleMessage(
+      "Cannot reach the server. Check the address and your connection, then retry.",
+    ),
+    "webdavNotBound": MessageLookupByLibrary.simpleMessage("Not bound"),
+    "webdavNotBoundDesc": MessageLookupByLibrary.simpleMessage(
+      "Bind your own WebDAV server to upload backups, browse remote files and restore from them.",
+    ),
+    "webdavPrivacyNote": MessageLookupByLibrary.simpleMessage(
+      "Your data stays on your own server; Skyward neither handles nor keeps a copy.",
     ),
     "webrtcGuard": MessageLookupByLibrary.simpleMessage("WebRTC"),
     "webrtcGuardBlock": MessageLookupByLibrary.simpleMessage("Block"),

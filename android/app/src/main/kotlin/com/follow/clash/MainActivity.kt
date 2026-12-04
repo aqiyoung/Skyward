@@ -3,6 +3,7 @@ package com.follow.clash
 import android.content.Intent
 import android.os.Bundle
 import com.follow.clash.plugins.AppPlugin
+import com.follow.clash.plugins.BackupFilePlugin
 import com.follow.clash.plugins.BatteryPlugin
 import com.follow.clash.plugins.DownloadPlugin
 import com.follow.clash.plugins.ServicePlugin
@@ -35,6 +36,7 @@ class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         flutterEngine.plugins.add(AppPlugin())
+        flutterEngine.plugins.add(BackupFilePlugin())
         flutterEngine.plugins.add(BatteryPlugin())
         flutterEngine.plugins.add(DownloadPlugin())
         flutterEngine.plugins.add(ServicePlugin())
