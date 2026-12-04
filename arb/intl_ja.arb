@@ -2367,7 +2367,7 @@
   "downloadRestore": "ダウンロードして復元",
   "backupScopeCurrent": "バックアップ範囲",
   "backupScopeAll": "すべてのデータ",
-  "backupScopeAllDesc": "このバージョンでは、設定、ノード、購読、ルール、データベースを常にバックアップします。",
+  "backupScopeAllDesc": "設定、ノード、購読、ルール、データベース",
   "restoreConfirmTitle": "復元の確認",
   "restoreConfirmDesc": "復元すると現在のデータが上書きされ、自動的に元に戻せません。事前にバックアップしてください。"
 }

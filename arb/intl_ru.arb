@@ -2367,7 +2367,7 @@
   "downloadRestore": "Skachat' i vosstanovit'",
   "backupScopeCurrent": "Oblast' kopirovaniya",
   "backupScopeAll": "Vse dannyye",
-  "backupScopeAllDesc": "Eta versiya vsegda kopiruet nastroiki, profili, podpiski, pravila i bazu dannykh.",
+  "backupScopeAllDesc": "Nastroyki, profili, podpiski, pravila i baza dannykh",
   "restoreConfirmTitle": "Podtverdit' vosstanovleniye",
   "restoreConfirmDesc": "Vosstanovleniye perezapyshtekushchiye dannyye i ne mozhet byt' otmeneno. Snabdiye backupom."
 }

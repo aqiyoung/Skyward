@@ -2367,7 +2367,7 @@
   "downloadRestore": "Download & restore",
   "backupScopeCurrent": "Backup scope",
   "backupScopeAll": "All data",
-  "backupScopeAllDesc": "This version always backs up settings, profiles, subscriptions, rules and the database.",
+  "backupScopeAllDesc": "Settings, profiles, subscriptions, rules and database",
   "restoreConfirmTitle": "Confirm restore",
   "restoreConfirmDesc": "Restore overwrites current data and cannot be undone automatically. Make sure you have a backup first."
 }

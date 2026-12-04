@@ -498,7 +498,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "backupRecords": MessageLookupByLibrary.simpleMessage("备份记录"),
     "backupScopeAll": MessageLookupByLibrary.simpleMessage("全部数据"),
     "backupScopeAllDesc": MessageLookupByLibrary.simpleMessage(
-      "当前版本固定备份配置、节点、订阅、规则及数据库。",
+      "配置、节点、订阅、规则及数据库",
     ),
     "backupScopeConfig": MessageLookupByLibrary.simpleMessage("应用配置"),
     "backupScopeConfigDesc": MessageLookupByLibrary.simpleMessage(

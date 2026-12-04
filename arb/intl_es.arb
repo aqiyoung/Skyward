@@ -2367,7 +2367,7 @@
   "downloadRestore": "Descargar y restaurar",
   "backupScopeCurrent": "Ámbito de copia",
   "backupScopeAll": "Todos los datos",
-  "backupScopeAllDesc": "Esta versión siempre copia ajustes, nodos, suscripciones, reglas y la base de datos.",
+  "backupScopeAllDesc": "Ajustes, nodos, suscripciones, reglas y base de datos",
   "restoreConfirmTitle": "Confirmar restauración",
   "restoreConfirmDesc": "La restauración sobrescribe los datos actuales y no se puede deshacer. Asegúrate de tener una copia antes."
 }

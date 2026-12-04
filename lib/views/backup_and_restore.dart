@@ -466,9 +466,7 @@ String _formatBackupTime(DateTime time) =>
 /// width. The full timestamp is kept in the history rows.
 String _formatOverviewTime(DateTime time) =>
     '${time.month.toString().padLeft(2, '0')}-'
-    '${time.day.toString().padLeft(2, '0')} '
-    '${time.hour.toString().padLeft(2, '0')}:'
-    '${time.minute.toString().padLeft(2, '0')}';
+    '${time.day.toString().padLeft(2, '0')}';
 
 class _OverviewCard extends StatelessWidget {
   const _OverviewCard({required this.history});
@@ -481,85 +479,99 @@ class _OverviewCard extends StatelessWidget {
     final colorScheme = context.colorScheme;
     final latest = history.isEmpty ? null : history.first;
     final total = history.fold<int>(0, (sum, item) => sum + item.size);
+    // One card, not a card inside a card: the extra inset surface only added
+    // a second edge to read. The three figures are separated by rules instead.
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: ShapeDecoration(
         color: SurfaceLevel.card.colorOf(colorScheme),
         shape: AppShape.xl,
       ),
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: ShapeDecoration(
-          color: SurfaceLevel.block.colorOf(colorScheme),
-          shape: AppShape.lg,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              const IconWell(AppGlyphs.resources),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l.dataBackupCenter,
+                      style: AppTextStyle.headline.of(context),
+                    ),
+                    Text(
+                      l.manageYourData,
+                      style: AppTextStyle.caption1
+                          .of(context)
+                          .copyWith(color: colorScheme.onSurfaceVariant),
+                    ),
+                  ],
+                ),
+              ),
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                decoration: ShapeDecoration(
+                  color: const Color(0xFF16A34A).withValues(alpha: 0.12),
+                  shape: AppShape.full,
+                ),
+                child: Text(
+                  l.localStorage,
+                  style: AppTextStyle.caption2
+                      .of(context)
+                      .copyWith(color: const Color(0xFF16A34A)),
+                ),
+              ),
+            ],
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 16),
+            child: Divider(height: 1, color: colorScheme.outlineVariant),
+          ),
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const IconWell(AppGlyphs.resources),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l.dataBackupCenter,
-                        style: AppTextStyle.headline.of(context),
-                      ),
-                      Text(
-                        l.manageYourData,
-                        style: AppTextStyle.caption1
-                            .of(context)
-                            .copyWith(color: colorScheme.onSurfaceVariant),
-                      ),
-                    ],
-                  ),
-                ),
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                  decoration: ShapeDecoration(
-                    color: const Color(0xFF16A34A).withValues(alpha: 0.12),
-                    shape: AppShape.full,
-                  ),
-                  child: Text(
-                    l.localStorage,
-                    style: AppTextStyle.caption2
-                        .of(context)
-                        .copyWith(color: const Color(0xFF16A34A)),
-                  ),
-                ),
-              ],
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 16),
-              child: Divider(height: 1, color: colorScheme.outlineVariant),
-            ),
-            Row(
-              children: [
-                _Stat(
-                  value: '${history.length}',
-                  label: l.backupCount,
-                ),
+                _Stat(value: '${history.length}', label: l.backupCount),
+                _StatRule(color: colorScheme.outlineVariant),
                 _Stat(
                   value: latest == null
                       ? '--'
                       : _formatOverviewTime(latest.createdAt),
                   label: l.recentBackup,
                 ),
+                _StatRule(color: colorScheme.outlineVariant),
                 _Stat(
                   value: total == 0 ? '--' : total.traffic.show,
                   label: l.backupSize,
                 ),
               ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
+}
+
+/// A hairline between two figures, so each column reads as its own cell
+/// instead of three numbers floating in one box.
+class _StatRule extends StatelessWidget {
+  const _StatRule({required this.color});
+
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => VerticalDivider(
+    width: 1,
+    thickness: 1,
+    indent: 2,
+    endIndent: 2,
+    color: color,
+  );
 }
 
 class _Stat extends StatelessWidget {
@@ -570,31 +582,34 @@ class _Stat extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Scale the figure down rather than letting it wrap: a long size or
-    // timestamp used to break into two lines and lose its visual boundary.
+    // One size for all three figures. Scaling each value to fit made the
+    // count render large and the timestamp render small, so the row looked
+    // like three different type sizes by accident.
     return Expanded(
-      child: Column(
-        children: [
-          SizedBox(
-            width: double.infinity,
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(
-                value,
-                maxLines: 1,
-                style: AppTextStyle.title2.of(context),
-              ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              value,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+              style: AppTextStyle.title2.of(context),
             ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            label,
-            textAlign: TextAlign.center,
-            style: AppTextStyle.caption1
-                .of(context)
-                .copyWith(color: context.colorScheme.onSurfaceVariant),
-          ),
-        ],
+            const SizedBox(height: 4),
+            Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+              style: AppTextStyle.caption2
+                  .of(context)
+                  .copyWith(color: context.colorScheme.onSurfaceVariant),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -676,11 +691,11 @@ class _WebDavCard extends StatelessWidget {
           if (!bound) ...[
             Text(
               l.webdavNotBoundDesc,
-              style: AppTextStyle.body
+              style: AppTextStyle.subheadline
                   .of(context)
                   .copyWith(color: colorScheme.onSurfaceVariant),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 16),
             SizedBox(
               width: double.infinity,
               child: TonalButton(label: l.bindWebDAV, onPressed: onBind),
@@ -789,17 +804,22 @@ class _LocalCard extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               l.localBackupDesc,
-              style: AppTextStyle.body
+              style: AppTextStyle.subheadline
                   .of(context)
                   .copyWith(color: context.colorScheme.onSurfaceVariant),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 8),
             ListItem(
               leading: const IconWell(AppGlyphs.export),
               onTap: onBackup,
               title: Text(l.createFullBackup),
               subtitle: Text(l.createBackupDesc),
               trailing: const GlyphIcon(AppGlyphs.chevronForward, size: 18),
+            ),
+            Divider(
+              height: 1,
+              indent: 40,
+              color: context.colorScheme.outlineVariant,
             ),
             ListItem(
               leading: const IconWell(AppGlyphs.importFile),
@@ -952,9 +972,19 @@ class _RecordTile extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 8),
-                for (final (label, value) in fields)
+                Divider(height: 1, color: colorScheme.outlineVariant),
+                const SizedBox(height: 4),
+                for (final (index, (label, value)) in fields.indexed) ...[
+                  if (index > 0)
+                    Divider(
+                      height: 1,
+                      indent: 84,
+                      color: colorScheme.outlineVariant.withValues(
+                        alpha: 0.5,
+                      ),
+                    ),
                   Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 3),
+                    padding: const EdgeInsets.symmetric(vertical: 6),
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -962,7 +992,7 @@ class _RecordTile extends StatelessWidget {
                           width: 84,
                           child: Text(
                             label,
-                            style: AppTextStyle.caption2
+                            style: AppTextStyle.caption1
                                 .of(context)
                                 .copyWith(color: colorScheme.onSurfaceVariant),
                           ),
@@ -973,12 +1003,13 @@ class _RecordTile extends StatelessWidget {
                             value,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
-                            style: AppTextStyle.caption1.of(context),
+                            style: AppTextStyle.footnote.of(context),
                           ),
                         ),
                       ],
                     ),
                   ),
+                ],
               ],
             ),
           ),

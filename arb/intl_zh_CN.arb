@@ -2367,7 +2367,7 @@
   "downloadRestore": "下载恢复",
   "backupScopeCurrent": "备份范围",
   "backupScopeAll": "全部数据",
-  "backupScopeAllDesc": "当前版本固定备份配置、节点、订阅、规则及数据库。",
+  "backupScopeAllDesc": "配置、节点、订阅、规则及数据库",
   "restoreConfirmTitle": "确认恢复",
   "restoreConfirmDesc": "恢复会覆盖当前数据，且无法自动撤销。请确认已备份当前配置。"
 }

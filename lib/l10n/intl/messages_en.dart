@@ -585,7 +585,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "backupRecords": MessageLookupByLibrary.simpleMessage("Backup records"),
     "backupScopeAll": MessageLookupByLibrary.simpleMessage("All data"),
     "backupScopeAllDesc": MessageLookupByLibrary.simpleMessage(
-      "This version always backs up settings, profiles, subscriptions, rules and the database.",
+      "Settings, profiles, subscriptions, rules and database",
     ),
     "backupScopeConfig": MessageLookupByLibrary.simpleMessage("App settings"),
     "backupScopeConfigDesc": MessageLookupByLibrary.simpleMessage(

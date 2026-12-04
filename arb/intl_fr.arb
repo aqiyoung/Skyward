@@ -2367,7 +2367,7 @@
   "downloadRestore": "Télécharger et restaurer",
   "backupScopeCurrent": "Portée de la sauvegarde",
   "backupScopeAll": "Toutes les données",
-  "backupScopeAllDesc": "Cette version sauvegarde toujours les réglages, profils, abonnements, règles et la base de données.",
+  "backupScopeAllDesc": "Réglages, profils, abonnements, règles et base de données",
   "restoreConfirmTitle": "Confirmer la restauration",
   "restoreConfirmDesc": "La restauration écrase les données actuelles et ne peut pas être annulée. Assurez-vous d'avoir une sauvegarde."
 }

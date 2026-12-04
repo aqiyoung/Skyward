@@ -623,7 +623,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Toutes les données",
     ),
     "backupScopeAllDesc": MessageLookupByLibrary.simpleMessage(
-      "Cette version sauvegarde toujours les réglages, profils, abonnements, règles et la base de données.",
+      "Réglages, profils, abonnements, règles et base de données",
     ),
     "backupScopeConfig": MessageLookupByLibrary.simpleMessage(
       "Réglages de l'application",

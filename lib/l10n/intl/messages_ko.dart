@@ -513,7 +513,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "backupRecords": MessageLookupByLibrary.simpleMessage("백업 기록"),
     "backupScopeAll": MessageLookupByLibrary.simpleMessage("전체 데이터"),
     "backupScopeAllDesc": MessageLookupByLibrary.simpleMessage(
-      "이 버전은 설정, 노드, 구독, 규칙 및 데이터베이스를 항상 백업합니다.",
+      "설정, 노드, 구독, 규칙 및 데이터베이스",
     ),
     "backupScopeConfig": MessageLookupByLibrary.simpleMessage("앱 설정"),
     "backupScopeConfigDesc": MessageLookupByLibrary.simpleMessage(

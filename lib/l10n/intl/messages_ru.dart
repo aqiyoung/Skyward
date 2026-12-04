@@ -600,7 +600,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "backupRecords": MessageLookupByLibrary.simpleMessage("Zapisi kopiy"),
     "backupScopeAll": MessageLookupByLibrary.simpleMessage("Vse dannyye"),
     "backupScopeAllDesc": MessageLookupByLibrary.simpleMessage(
-      "Eta versiya vsegda kopiruet nastroiki, profili, podpiski, pravila i bazu dannykh.",
+      "Nastroyki, profili, podpiski, pravila i baza dannykh",
     ),
     "backupScopeConfig": MessageLookupByLibrary.simpleMessage(
       "Nastroyki prilozheniya",

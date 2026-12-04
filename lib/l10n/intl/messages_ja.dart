@@ -511,7 +511,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "backupRecords": MessageLookupByLibrary.simpleMessage("バックアップ記録"),
     "backupScopeAll": MessageLookupByLibrary.simpleMessage("すべてのデータ"),
     "backupScopeAllDesc": MessageLookupByLibrary.simpleMessage(
-      "このバージョンでは、設定、ノード、購読、ルール、データベースを常にバックアップします。",
+      "設定、ノード、購読、ルール、データベース",
     ),
     "backupScopeConfig": MessageLookupByLibrary.simpleMessage("アプリ設定"),
     "backupScopeConfigDesc": MessageLookupByLibrary.simpleMessage(
