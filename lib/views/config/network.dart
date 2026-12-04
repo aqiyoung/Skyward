@@ -580,7 +580,7 @@ List<Widget> tunItems({required bool isMipsStack}) {
           ),
         ),
       ),
-    const _RestartTagged(child: RouteAddressItem()),
+    const RouteAddressItem(),
     _RestartTagged(
       child: ConfigListEditItem(
         title: (l) => l.routeExcludeAddress,
