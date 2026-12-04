@@ -357,21 +357,23 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m159(value) => "峰值 ${value}";
 
-  static String m160(hour, value) => "峰值 ${hour}:00 · ${value}";
+  static String m160(date, value) => "峰值 ${date} · ${value}";
 
-  static String m161(value) => "累计 ${value}";
+  static String m161(hour, value) => "峰值 ${hour}:00 · ${value}";
 
-  static String m162(transport) => "${transport} 请求头";
+  static String m162(value) => "累计 ${value}";
 
-  static String m163(label) => "${label}必须为URL";
+  static String m163(transport) => "${transport} 请求头";
 
-  static String m164(week, year) => "${year}年 第${week}周";
+  static String m164(label) => "${label}必须为URL";
 
-  static String m165(month, day) => "${month}/${day} 当周";
+  static String m165(week, year) => "${year}年 第${week}周";
 
-  static String m166(count) => "${count} 年前";
+  static String m166(month, day) => "${month}/${day} 当周";
 
   static String m167(count) => "${count} 年前";
+
+  static String m168(count) => "${count} 年前";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -482,9 +484,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "backgroundBlur": MessageLookupByLibrary.simpleMessage("背景模糊"),
     "backup": MessageLookupByLibrary.simpleMessage("备份"),
     "backupAndRestore": MessageLookupByLibrary.simpleMessage("备份与恢复"),
+    "backupCount": MessageLookupByLibrary.simpleMessage("备份数量"),
     "backupFromNewerVersion": MessageLookupByLibrary.simpleMessage(
       "该备份来自更高版本的应用，请先更新应用再恢复",
     ),
+    "backupFullDesc": MessageLookupByLibrary.simpleMessage("导出配置、节点、订阅、规则及数据库"),
     "backupSuccess": MessageLookupByLibrary.simpleMessage("备份成功"),
     "basicInfo": MessageLookupByLibrary.simpleMessage("基础信息"),
     "basicStrategy": MessageLookupByLibrary.simpleMessage("基础策略"),
@@ -660,6 +664,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "deleteTip": m24,
     "desc": MessageLookupByLibrary.simpleMessage(
       "基于ClashMeta的多平台代理客户端，简单易用，开源无广告。",
+    ),
+    "descRust": MessageLookupByLibrary.simpleMessage(
+      "基于自研 Rust 内核的多平台代理客户端，简单易用，开源无广告。",
     ),
     "destination": MessageLookupByLibrary.simpleMessage("目标地址"),
     "destinationGeoIP": MessageLookupByLibrary.simpleMessage("目标地理定位"),
@@ -1879,6 +1886,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "restartCoreTip": MessageLookupByLibrary.simpleMessage("您确定要重启核心吗？"),
     "restore": MessageLookupByLibrary.simpleMessage("恢复"),
     "restoreAllData": MessageLookupByLibrary.simpleMessage("恢复所有数据"),
+    "restoreFullDesc": MessageLookupByLibrary.simpleMessage("从本地文件导入完整数据"),
     "restoreOnlyConfig": MessageLookupByLibrary.simpleMessage("仅恢复配置文件"),
     "restoreStrategy": MessageLookupByLibrary.simpleMessage("恢复策略"),
     "restoreStrategyCompatible": MessageLookupByLibrary.simpleMessage("兼容"),
@@ -2234,13 +2242,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "traffic": MessageLookupByLibrary.simpleMessage("流量"),
     "trafficOverview": MessageLookupByLibrary.simpleMessage("流量概览"),
     "trafficPeak": m159,
-    "trafficPeakLine": m160,
+    "trafficPeakDateLine": m160,
+    "trafficPeakLine": m161,
     "trafficRanking": MessageLookupByLibrary.simpleMessage("流量排行"),
-    "trafficTotal": m161,
+    "trafficTotal": m162,
     "trafficTrend": MessageLookupByLibrary.simpleMessage("流量趋势"),
     "trafficUsage": MessageLookupByLibrary.simpleMessage("流量统计"),
     "transport": MessageLookupByLibrary.simpleMessage("传输协议"),
-    "transportHeaders": m162,
+    "transportHeaders": m163,
     "tun": MessageLookupByLibrary.simpleMessage("虚拟网卡"),
     "tunAuthorizationFailed": MessageLookupByLibrary.simpleMessage(
       "虚拟网卡授权失败，已关闭。",
@@ -2274,7 +2283,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "upload": MessageLookupByLibrary.simpleMessage("上传"),
     "uploadBandwidth": MessageLookupByLibrary.simpleMessage("上行带宽"),
     "url": MessageLookupByLibrary.simpleMessage("URL"),
-    "urlTip": m163,
+    "urlTip": m164,
     "usageDetails": MessageLookupByLibrary.simpleMessage("使用详情"),
     "usageStats": MessageLookupByLibrary.simpleMessage("使用统计"),
     "useHosts": MessageLookupByLibrary.simpleMessage("使用Hosts"),
@@ -2302,6 +2311,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "VPN 通过 VpnService 自动路由系统所有流量。",
     ),
     "webDAVConfiguration": MessageLookupByLibrary.simpleMessage("WebDAV配置"),
+    "webdavDesc": MessageLookupByLibrary.simpleMessage(
+      "使用自己的 WebDAV 服务器存储备份文件，手动上传与下载",
+    ),
     "webrtcGuard": MessageLookupByLibrary.simpleMessage("WebRTC"),
     "webrtcGuardBlock": MessageLookupByLibrary.simpleMessage("拦截"),
     "webrtcGuardDesc": MessageLookupByLibrary.simpleMessage(
@@ -2335,15 +2347,15 @@ class MessageLookup extends MessageLookupByLibrary {
       "无法解析 STUN 服务，网络不可用",
     ),
     "week": MessageLookupByLibrary.simpleMessage("周"),
-    "weekOfYear": m164,
-    "weeklyRange": m165,
+    "weekOfYear": m165,
+    "weeklyRange": m166,
     "whitelistMode": MessageLookupByLibrary.simpleMessage("白名单模式"),
     "writeToSystem": MessageLookupByLibrary.simpleMessage("写入系统"),
     "writeToSystemDesc": MessageLookupByLibrary.simpleMessage(
       "写入系统会同时设置系统时钟，Android 上不生效。",
     ),
-    "yearsAgo": m166,
-    "yearsAgoShort": m167,
+    "yearsAgo": m167,
+    "yearsAgoShort": m168,
     "yes": MessageLookupByLibrary.simpleMessage("是"),
     "zhCN": MessageLookupByLibrary.simpleMessage("中文简体"),
   };

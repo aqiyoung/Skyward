@@ -159,6 +159,7 @@
   "core": "Ядро",
   "tabAnimation": "Анимация вкладок",
   "desc": "Многоплатформенный прокси-клиент на основе ClashMeta: простой и удобный, с открытым исходным кодом и без рекламы.",
+  "descRust": "Многоплатформенный прокси-клиент на собственном ядре Rust: простой и удобный, с открытым исходным кодом и без рекламы.",
   "startVpn": "Запуск VPN…",
   "stopVpn": "Остановка VPN…",
   "localNetworkDeniedTip": "Доступ к локальной сети запрещён: используется стек gvisor, локальная сеть недоступна.",
@@ -1116,6 +1117,7 @@
   "durationHours": "{hours} ч {minutes} мин",
   "durationDays": "{days} д {hours} ч",
   "trafficPeakLine": "Пик {hour}:00 · {value}",
+  "trafficPeakDateLine": "Пик {date} · {value}",
   "ruleHitShare": "{percent} трафика срабатываний · {count}",
   "ruleHitCount": "сработало правил: {count}",
   "ruleHitDetail": "{count} · ↑ {upload} ↓ {download}",
@@ -2306,5 +2308,9 @@
   },
   "@rcxYaml": {
     "description": "Action / page title"
-  }
+  },
+  "backupFullDesc": "Eksportirovat konfiguraciyu, uzly, podpiski, pravila i bazu dannykh",
+  "restoreFullDesc": "Importirovat polnye dannye iz lokalnogo fayla",
+  "webdavDesc": "Khranit rezervnye kopii na svoem servere WebDAV, vruchnuyu zagruzhat i skachivat",
+  "backupCount": "Kopii"
 }

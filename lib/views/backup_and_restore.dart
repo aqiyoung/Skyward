@@ -340,7 +340,7 @@ class _OverviewCard extends StatelessWidget {
             children: [
               _Stat(
                 value: '${history.length}',
-                label: context.appLocalizations.size,
+                label: context.appLocalizations.backupCount,
               ),
               _Stat(
                 value: latest == null
@@ -444,7 +444,7 @@ class _WebDavCard extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            l.pleaseBindWebDAV,
+            l.webdavDesc,
             style: AppTextStyle.body
                 .of(context)
                 .copyWith(color: context.colorScheme.onSurfaceVariant),
@@ -513,13 +513,15 @@ class _LocalCard extends StatelessWidget {
             leading: const IconWell(AppGlyphs.export),
             onTap: onBackup,
             title: Text(l.backup),
-            subtitle: Text(l.backupSuccess),
+            subtitle: Text(l.backupFullDesc),
+            trailing: const GlyphIcon(AppGlyphs.openExternal, size: 18),
           ),
           ListItem(
             leading: const IconWell(AppGlyphs.importFile),
             onTap: onRestore,
             title: Text(l.restore),
-            subtitle: Text(l.restoreSuccess),
+            subtitle: Text(l.restoreFullDesc),
+            trailing: const GlyphIcon(AppGlyphs.openExternal, size: 18),
           ),
         ],
       ),

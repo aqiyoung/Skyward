@@ -362,21 +362,23 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m159(value) => "ピーク ${value}";
 
-  static String m160(hour, value) => "ピーク ${hour}:00 · ${value}";
+  static String m160(date, value) => "ピーク ${date} · ${value}";
 
-  static String m161(value) => "累計 ${value}";
+  static String m161(hour, value) => "ピーク ${hour}:00 · ${value}";
 
-  static String m162(transport) => "${transport} リクエストヘッダー";
+  static String m162(value) => "累計 ${value}";
 
-  static String m163(label) => "${label}はURLである必要があります";
+  static String m163(transport) => "${transport} リクエストヘッダー";
 
-  static String m164(week, year) => "${year}年 第${week}週";
+  static String m164(label) => "${label}はURLである必要があります";
 
-  static String m165(month, day) => "${month}/${day} の週";
+  static String m165(week, year) => "${year}年 第${week}週";
 
-  static String m166(count) => "${count} 年前";
+  static String m166(month, day) => "${month}/${day} の週";
 
   static String m167(count) => "${count} 年前";
+
+  static String m168(count) => "${count} 年前";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -493,8 +495,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "backgroundBlur": MessageLookupByLibrary.simpleMessage("背景のぼかし"),
     "backup": MessageLookupByLibrary.simpleMessage("バックアップ"),
     "backupAndRestore": MessageLookupByLibrary.simpleMessage("バックアップと復元"),
+    "backupCount": MessageLookupByLibrary.simpleMessage("バックアップ数"),
     "backupFromNewerVersion": MessageLookupByLibrary.simpleMessage(
       "このバックアップは新しいバージョンのアプリで作成されています。アプリを更新してから復元してください",
+    ),
+    "backupFullDesc": MessageLookupByLibrary.simpleMessage(
+      "設定・ノード・サブスクリプション・ルール・データベースを書き出す",
     ),
     "backupSuccess": MessageLookupByLibrary.simpleMessage("バックアップが完了しました"),
     "basicInfo": MessageLookupByLibrary.simpleMessage("基本情報"),
@@ -701,6 +707,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "deleteTip": m24,
     "desc": MessageLookupByLibrary.simpleMessage(
       "ClashMetaベースのマルチプラットフォーム対応プロキシクライアント。シンプルで使いやすく、オープンソースで広告もありません。",
+    ),
+    "descRust": MessageLookupByLibrary.simpleMessage(
+      "自社開発の Rust コアを搭載したマルチプラットフォーム対応プロキシクライアント。シンプルで使いやすく、オープンソースで広告もありません。",
     ),
     "destination": MessageLookupByLibrary.simpleMessage("宛先"),
     "destinationGeoIP": MessageLookupByLibrary.simpleMessage("宛先GeoIP"),
@@ -2038,6 +2047,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "restartCoreTip": MessageLookupByLibrary.simpleMessage("コアを再起動してもよろしいですか？"),
     "restore": MessageLookupByLibrary.simpleMessage("復元"),
     "restoreAllData": MessageLookupByLibrary.simpleMessage("すべてのデータを復元"),
+    "restoreFullDesc": MessageLookupByLibrary.simpleMessage(
+      "ローカルファイルから完全なデータを読み込む",
+    ),
     "restoreOnlyConfig": MessageLookupByLibrary.simpleMessage("プロファイルのみ復元"),
     "restoreStrategy": MessageLookupByLibrary.simpleMessage("復元方式"),
     "restoreStrategyCompatible": MessageLookupByLibrary.simpleMessage("互換"),
@@ -2437,13 +2449,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "traffic": MessageLookupByLibrary.simpleMessage("通信量"),
     "trafficOverview": MessageLookupByLibrary.simpleMessage("トラフィック概要"),
     "trafficPeak": m159,
-    "trafficPeakLine": m160,
+    "trafficPeakDateLine": m160,
+    "trafficPeakLine": m161,
     "trafficRanking": MessageLookupByLibrary.simpleMessage("トラフィックランキング"),
-    "trafficTotal": m161,
+    "trafficTotal": m162,
     "trafficTrend": MessageLookupByLibrary.simpleMessage("トラフィック傾向"),
     "trafficUsage": MessageLookupByLibrary.simpleMessage("トラフィック統計"),
     "transport": MessageLookupByLibrary.simpleMessage("トランスポート"),
-    "transportHeaders": m162,
+    "transportHeaders": m163,
     "tun": MessageLookupByLibrary.simpleMessage("TUN"),
     "tunAuthorizationFailed": MessageLookupByLibrary.simpleMessage(
       "TUN の権限を取得できなかったため、オフにしました。",
@@ -2479,7 +2492,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "upload": MessageLookupByLibrary.simpleMessage("アップロード"),
     "uploadBandwidth": MessageLookupByLibrary.simpleMessage("アップロード帯域幅"),
     "url": MessageLookupByLibrary.simpleMessage("URL"),
-    "urlTip": m163,
+    "urlTip": m164,
     "usageDetails": MessageLookupByLibrary.simpleMessage("使用の詳細"),
     "usageStats": MessageLookupByLibrary.simpleMessage("使用状況"),
     "useHosts": MessageLookupByLibrary.simpleMessage("Hostsを使用"),
@@ -2509,6 +2522,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "VPN は VpnService でシステムの全トラフィックを自動的にルーティングします。",
     ),
     "webDAVConfiguration": MessageLookupByLibrary.simpleMessage("WebDAV設定"),
+    "webdavDesc": MessageLookupByLibrary.simpleMessage(
+      "自分の WebDAV サーバーにバックアップを保存し、手動でアップロード／ダウンロード",
+    ),
     "webrtcGuard": MessageLookupByLibrary.simpleMessage("WebRTC"),
     "webrtcGuardBlock": MessageLookupByLibrary.simpleMessage("遮断"),
     "webrtcGuardDesc": MessageLookupByLibrary.simpleMessage(
@@ -2544,15 +2560,15 @@ class MessageLookup extends MessageLookupByLibrary {
       "STUN ホストを解決できません。ネットワークが利用できません",
     ),
     "week": MessageLookupByLibrary.simpleMessage("週"),
-    "weekOfYear": m164,
-    "weeklyRange": m165,
+    "weekOfYear": m165,
+    "weeklyRange": m166,
     "whitelistMode": MessageLookupByLibrary.simpleMessage("ホワイトリストモード"),
     "writeToSystem": MessageLookupByLibrary.simpleMessage("システムに書き込む"),
     "writeToSystemDesc": MessageLookupByLibrary.simpleMessage(
       "システムに書き込むを有効にするとシステムクロックも設定します。Android では無視されます。",
     ),
-    "yearsAgo": m166,
-    "yearsAgoShort": m167,
+    "yearsAgo": m167,
+    "yearsAgoShort": m168,
     "yes": MessageLookupByLibrary.simpleMessage("はい"),
     "zhCN": MessageLookupByLibrary.simpleMessage("簡体字中国語"),
   };

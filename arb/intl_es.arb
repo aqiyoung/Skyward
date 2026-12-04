@@ -159,6 +159,7 @@
   "core": "Núcleo",
   "tabAnimation": "Animación de pestañas",
   "desc": "Un cliente proxy multiplataforma basado en ClashMeta, sencillo de usar, de código abierto y sin anuncios.",
+  "descRust": "Un cliente proxy multiplataforma con un núcleo Rust propio, sencillo de usar, de código abierto y sin anuncios.",
   "startVpn": "Iniciando VPN…",
   "stopVpn": "Deteniendo VPN…",
   "localNetworkDeniedTip": "Permiso de red local denegado: con la pila gvisor, la LAN no es accesible.",
@@ -1116,6 +1117,7 @@
   "durationHours": "{hours} h {minutes} min",
   "durationDays": "{days} d {hours} h",
   "trafficPeakLine": "Pico {hour}:00 · {value}",
+  "trafficPeakDateLine": "Pico {date} · {value}",
   "ruleHitShare": "{percent} del tráfico con aciertos · {count}",
   "ruleHitCount": "{count} reglas con aciertos",
   "ruleHitDetail": "{count} · ↑ {upload} ↓ {download}",
@@ -2306,5 +2308,9 @@
   },
   "@rcxYaml": {
     "description": "Action / page title"
-  }
+  },
+  "backupFullDesc": "Exportar config, nodos, suscripciones, reglas y base de datos",
+  "restoreFullDesc": "Importar datos completos desde un archivo local",
+  "webdavDesc": "Guardar copias en tu servidor WebDAV, subir y bajar manualmente",
+  "backupCount": "Copias"
 }

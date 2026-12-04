@@ -1271,6 +1271,16 @@ class AppLocalizations {
     );
   }
 
+  /// `A multi-platform proxy client powered by a from-scratch Rust core, simple and easy to use, open-source and ad-free.`
+  String get descRust {
+    return Intl.message(
+      'A multi-platform proxy client powered by a from-scratch Rust core, simple and easy to use, open-source and ad-free.',
+      name: 'descRust',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Starting VPN…`
   String get startVpn {
     return Intl.message('Starting VPN…', name: 'startVpn', desc: '', args: []);
@@ -9337,6 +9347,16 @@ class AppLocalizations {
     );
   }
 
+  /// `Peak {date} · {value}`
+  String trafficPeakDateLine(Object date, Object value) {
+    return Intl.message(
+      'Peak $date · $value',
+      name: 'trafficPeakDateLine',
+      desc: '',
+      args: [date, value],
+    );
+  }
+
   /// `{percent} of hit traffic · {count}`
   String ruleHitShare(Object percent, Object count) {
     return Intl.message(
@@ -12792,6 +12812,41 @@ class AppLocalizations {
       desc: '',
       args: [],
     );
+  }
+
+  /// `Export config, nodes, subscriptions, rules and database`
+  String get backupFullDesc {
+    return Intl.message(
+      'Export config, nodes, subscriptions, rules and database',
+      name: 'backupFullDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Import full data from a local file`
+  String get restoreFullDesc {
+    return Intl.message(
+      'Import full data from a local file',
+      name: 'restoreFullDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Store backups on your own WebDAV server, upload and download manually`
+  String get webdavDesc {
+    return Intl.message(
+      'Store backups on your own WebDAV server, upload and download manually',
+      name: 'webdavDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Backups`
+  String get backupCount {
+    return Intl.message('Backups', name: 'backupCount', desc: '', args: []);
   }
 }
 

@@ -403,22 +403,24 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m159(value) => "Peak ${value}";
 
-  static String m160(hour, value) => "Peak ${hour}:00 · ${value}";
+  static String m160(date, value) => "Peak ${date} · ${value}";
 
-  static String m161(value) => "Total ${value}";
+  static String m161(hour, value) => "Peak ${hour}:00 · ${value}";
 
-  static String m162(transport) => "${transport} Headers";
+  static String m162(value) => "Total ${value}";
 
-  static String m163(label) => "${label} must be a URL";
+  static String m163(transport) => "${transport} Headers";
 
-  static String m164(week, year) => "Week ${week} of ${year}";
+  static String m164(label) => "${label} must be a URL";
 
-  static String m165(month, day) => "Week of ${month}/${day}";
+  static String m165(week, year) => "Week ${week} of ${year}";
 
-  static String m166(count) =>
+  static String m166(month, day) => "Week of ${month}/${day}";
+
+  static String m167(count) =>
       "${Intl.plural(count, one: '1 year ago', other: '${count} years ago')}";
 
-  static String m167(count) => "${Intl.plural(count, other: '${count}y ago')}";
+  static String m168(count) => "${Intl.plural(count, other: '${count}y ago')}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -565,8 +567,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "backupAndRestore": MessageLookupByLibrary.simpleMessage(
       "Backup and restore",
     ),
+    "backupCount": MessageLookupByLibrary.simpleMessage("Backups"),
     "backupFromNewerVersion": MessageLookupByLibrary.simpleMessage(
       "This backup comes from a newer version of the app. Update the app before restoring it",
+    ),
+    "backupFullDesc": MessageLookupByLibrary.simpleMessage(
+      "Export config, nodes, subscriptions, rules and database",
     ),
     "backupSuccess": MessageLookupByLibrary.simpleMessage("Backup successful"),
     "basicInfo": MessageLookupByLibrary.simpleMessage("Basic info"),
@@ -803,6 +809,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "deleteTip": m24,
     "desc": MessageLookupByLibrary.simpleMessage(
       "A multi-platform proxy client based on ClashMeta, simple and easy to use, open-source and ad-free.",
+    ),
+    "descRust": MessageLookupByLibrary.simpleMessage(
+      "A multi-platform proxy client powered by a from-scratch Rust core, simple and easy to use, open-source and ad-free.",
     ),
     "destination": MessageLookupByLibrary.simpleMessage("Destination"),
     "destinationGeoIP": MessageLookupByLibrary.simpleMessage(
@@ -2372,6 +2381,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "restore": MessageLookupByLibrary.simpleMessage("Restore"),
     "restoreAllData": MessageLookupByLibrary.simpleMessage("Restore all data"),
+    "restoreFullDesc": MessageLookupByLibrary.simpleMessage(
+      "Import full data from a local file",
+    ),
     "restoreOnlyConfig": MessageLookupByLibrary.simpleMessage(
       "Restore profiles only",
     ),
@@ -2827,13 +2839,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "traffic": MessageLookupByLibrary.simpleMessage("Traffic"),
     "trafficOverview": MessageLookupByLibrary.simpleMessage("Traffic overview"),
     "trafficPeak": m159,
-    "trafficPeakLine": m160,
+    "trafficPeakDateLine": m160,
+    "trafficPeakLine": m161,
     "trafficRanking": MessageLookupByLibrary.simpleMessage("Traffic ranking"),
-    "trafficTotal": m161,
+    "trafficTotal": m162,
     "trafficTrend": MessageLookupByLibrary.simpleMessage("Traffic trend"),
     "trafficUsage": MessageLookupByLibrary.simpleMessage("Traffic usage"),
     "transport": MessageLookupByLibrary.simpleMessage("Transport"),
-    "transportHeaders": m162,
+    "transportHeaders": m163,
     "tun": MessageLookupByLibrary.simpleMessage("TUN"),
     "tunAuthorizationFailed": MessageLookupByLibrary.simpleMessage(
       "TUN could not be authorized, so it was turned off.",
@@ -2873,7 +2886,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "upload": MessageLookupByLibrary.simpleMessage("Upload"),
     "uploadBandwidth": MessageLookupByLibrary.simpleMessage("Upload bandwidth"),
     "url": MessageLookupByLibrary.simpleMessage("URL"),
-    "urlTip": m163,
+    "urlTip": m164,
     "usageDetails": MessageLookupByLibrary.simpleMessage("Usage details"),
     "usageStats": MessageLookupByLibrary.simpleMessage("Usage stats"),
     "useHosts": MessageLookupByLibrary.simpleMessage("Use hosts"),
@@ -2906,6 +2919,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "webDAVConfiguration": MessageLookupByLibrary.simpleMessage(
       "WebDAV configuration",
+    ),
+    "webdavDesc": MessageLookupByLibrary.simpleMessage(
+      "Store backups on your own WebDAV server, upload and download manually",
     ),
     "webrtcGuard": MessageLookupByLibrary.simpleMessage("WebRTC"),
     "webrtcGuardBlock": MessageLookupByLibrary.simpleMessage("Block"),
@@ -2944,15 +2960,15 @@ class MessageLookup extends MessageLookupByLibrary {
       "No STUN host could be resolved; the network is unavailable",
     ),
     "week": MessageLookupByLibrary.simpleMessage("Week"),
-    "weekOfYear": m164,
-    "weeklyRange": m165,
+    "weekOfYear": m165,
+    "weeklyRange": m166,
     "whitelistMode": MessageLookupByLibrary.simpleMessage("Whitelist mode"),
     "writeToSystem": MessageLookupByLibrary.simpleMessage("Write to system"),
     "writeToSystemDesc": MessageLookupByLibrary.simpleMessage(
       "Write to system also sets the system clock; Android ignores it.",
     ),
-    "yearsAgo": m166,
-    "yearsAgoShort": m167,
+    "yearsAgo": m167,
+    "yearsAgoShort": m168,
     "yes": MessageLookupByLibrary.simpleMessage("Yes"),
     "zhCN": MessageLookupByLibrary.simpleMessage("Simplified Chinese"),
   };

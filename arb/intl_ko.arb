@@ -159,6 +159,7 @@
   "core": "코어",
   "tabAnimation": "탭 애니메이션",
   "desc": "ClashMeta 기반의 멀티 플랫폼 프록시 클라이언트로, 간편하게 사용할 수 있으며 오픈 소스이고 광고가 없습니다.",
+  "descRust": "자체 개발한 Rust 코어 기반의 멀티 플랫폼 프록시 클라이언트로, 간편하게 사용할 수 있으며 오픈 소스이고 광고가 없습니다.",
   "startVpn": "VPN 시작 중…",
   "stopVpn": "VPN 중지 중…",
   "localNetworkDeniedTip": "로컬 네트워크 권한이 거부되었습니다. gvisor 스택을 사용하므로 LAN에 연결할 수 없습니다.",
@@ -1116,6 +1117,7 @@
   "durationHours": "{hours}시간 {minutes}분",
   "durationDays": "{days}일 {hours}시간",
   "trafficPeakLine": "피크 {hour}:00 · {value}",
+  "trafficPeakDateLine": "최고 {date} · {value}",
   "ruleHitShare": "히트 트래픽의 {percent} · {count}",
   "ruleHitCount": "{count}개 규칙에 히트",
   "ruleHitDetail": "{count} · ↑ {upload} ↓ {download}",
@@ -2306,5 +2308,9 @@
   },
   "@rcxYaml": {
     "description": "Action / page title"
-  }
+  },
+  "backupFullDesc": "설정, 노드, 구독, 규칙 및 데이터베이스 내보내기",
+  "restoreFullDesc": "로컬 파일에서 전체 데이터 가져오기",
+  "webdavDesc": "내 WebDAV 서버에 백업을 저장하고 수동으로 업로드/다운로드",
+  "backupCount": "백업 수"
 }

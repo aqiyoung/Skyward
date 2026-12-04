@@ -159,6 +159,7 @@
   "core": "Cœur",
   "tabAnimation": "Animation des onglets",
   "desc": "Un client proxy multiplateforme basé sur ClashMeta, simple d’utilisation, open source et sans publicité.",
+  "descRust": "Un client proxy multiplateforme propulsé par un cœur Rust développé en interne, simple d’utilisation, open source et sans publicité.",
   "startVpn": "Démarrage du VPN…",
   "stopVpn": "Arrêt du VPN…",
   "localNetworkDeniedTip": "Autorisation du réseau local refusée : la pile gvisor est utilisée, le LAN est inaccessible.",
@@ -1116,6 +1117,7 @@
   "durationHours": "{hours} h {minutes} min",
   "durationDays": "{days} j {hours} h",
   "trafficPeakLine": "Pic {hour}:00 · {value}",
+  "trafficPeakDateLine": "Pic {date} · {value}",
   "ruleHitShare": "{percent} du trafic correspondant · {count}",
   "ruleHitCount": "{count} règles correspondantes",
   "ruleHitDetail": "{count} · ↑ {upload} ↓ {download}",
@@ -2306,5 +2308,9 @@
   },
   "@rcxYaml": {
     "description": "Action / page title"
-  }
+  },
+  "backupFullDesc": "Exporter config, noeuds, abonnements, regles et base de donnees",
+  "restoreFullDesc": "Importer les donnees completes depuis un fichier local",
+  "webdavDesc": "Stocker les sauvegardes sur votre serveur WebDAV, upload et download manuels",
+  "backupCount": "Sauvegardes"
 }

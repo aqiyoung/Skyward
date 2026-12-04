@@ -368,21 +368,23 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m159(value) => "최고 ${value}";
 
-  static String m160(hour, value) => "피크 ${hour}:00 · ${value}";
+  static String m160(date, value) => "최고 ${date} · ${value}";
 
-  static String m161(value) => "합계 ${value}";
+  static String m161(hour, value) => "피크 ${hour}:00 · ${value}";
 
-  static String m162(transport) => "${transport} 요청 헤더";
+  static String m162(value) => "합계 ${value}";
 
-  static String m163(label) => "${label}은(는) URL이어야 합니다";
+  static String m163(transport) => "${transport} 요청 헤더";
 
-  static String m164(week, year) => "${year}년 ${week}주차";
+  static String m164(label) => "${label}은(는) URL이어야 합니다";
 
-  static String m165(month, day) => "${month}/${day} 주간";
+  static String m165(week, year) => "${year}년 ${week}주차";
 
-  static String m166(count) => "${Intl.plural(count, other: '${count}년 전')}";
+  static String m166(month, day) => "${month}/${day} 주간";
 
   static String m167(count) => "${Intl.plural(count, other: '${count}년 전')}";
+
+  static String m168(count) => "${Intl.plural(count, other: '${count}년 전')}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -495,8 +497,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "backgroundBlur": MessageLookupByLibrary.simpleMessage("배경 흐림"),
     "backup": MessageLookupByLibrary.simpleMessage("백업"),
     "backupAndRestore": MessageLookupByLibrary.simpleMessage("백업 및 복원"),
+    "backupCount": MessageLookupByLibrary.simpleMessage("백업 수"),
     "backupFromNewerVersion": MessageLookupByLibrary.simpleMessage(
       "이 백업은 더 최신 버전의 앱에서 만들어졌습니다. 복원하기 전에 앱을 업데이트하세요",
+    ),
+    "backupFullDesc": MessageLookupByLibrary.simpleMessage(
+      "설정, 노드, 구독, 규칙 및 데이터베이스 내보내기",
     ),
     "backupSuccess": MessageLookupByLibrary.simpleMessage("백업 완료"),
     "basicInfo": MessageLookupByLibrary.simpleMessage("기본 정보"),
@@ -693,6 +699,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "deleteTip": m24,
     "desc": MessageLookupByLibrary.simpleMessage(
       "ClashMeta 기반의 멀티 플랫폼 프록시 클라이언트로, 간편하게 사용할 수 있으며 오픈 소스이고 광고가 없습니다.",
+    ),
+    "descRust": MessageLookupByLibrary.simpleMessage(
+      "자체 개발한 Rust 코어 기반의 멀티 플랫폼 프록시 클라이언트로, 간편하게 사용할 수 있으며 오픈 소스이고 광고가 없습니다.",
     ),
     "destination": MessageLookupByLibrary.simpleMessage("목적지"),
     "destinationGeoIP": MessageLookupByLibrary.simpleMessage("목적지 GeoIP"),
@@ -2028,6 +2037,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "restartCoreTip": MessageLookupByLibrary.simpleMessage("코어를 다시 시작하시겠습니까?"),
     "restore": MessageLookupByLibrary.simpleMessage("복원"),
     "restoreAllData": MessageLookupByLibrary.simpleMessage("모든 데이터 복원"),
+    "restoreFullDesc": MessageLookupByLibrary.simpleMessage(
+      "로컬 파일에서 전체 데이터 가져오기",
+    ),
     "restoreOnlyConfig": MessageLookupByLibrary.simpleMessage("프로필만 복원"),
     "restoreStrategy": MessageLookupByLibrary.simpleMessage("복원 방식"),
     "restoreStrategyCompatible": MessageLookupByLibrary.simpleMessage("호환"),
@@ -2421,13 +2433,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "traffic": MessageLookupByLibrary.simpleMessage("트래픽"),
     "trafficOverview": MessageLookupByLibrary.simpleMessage("트래픽 개요"),
     "trafficPeak": m159,
-    "trafficPeakLine": m160,
+    "trafficPeakDateLine": m160,
+    "trafficPeakLine": m161,
     "trafficRanking": MessageLookupByLibrary.simpleMessage("트래픽 순위"),
-    "trafficTotal": m161,
+    "trafficTotal": m162,
     "trafficTrend": MessageLookupByLibrary.simpleMessage("트래픽 추이"),
     "trafficUsage": MessageLookupByLibrary.simpleMessage("트래픽 사용량"),
     "transport": MessageLookupByLibrary.simpleMessage("전송"),
-    "transportHeaders": m162,
+    "transportHeaders": m163,
     "tun": MessageLookupByLibrary.simpleMessage("TUN"),
     "tunAuthorizationFailed": MessageLookupByLibrary.simpleMessage(
       "TUN 권한을 얻지 못해 끄기로 되돌렸습니다.",
@@ -2465,7 +2478,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "upload": MessageLookupByLibrary.simpleMessage("업로드"),
     "uploadBandwidth": MessageLookupByLibrary.simpleMessage("업로드 대역폭"),
     "url": MessageLookupByLibrary.simpleMessage("URL"),
-    "urlTip": m163,
+    "urlTip": m164,
     "usageDetails": MessageLookupByLibrary.simpleMessage("사용 상세"),
     "usageStats": MessageLookupByLibrary.simpleMessage("사용 통계"),
     "useHosts": MessageLookupByLibrary.simpleMessage("hosts 사용"),
@@ -2493,6 +2506,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "VPN은 VpnService를 통해 모든 시스템 트래픽을 자동으로 라우팅합니다.",
     ),
     "webDAVConfiguration": MessageLookupByLibrary.simpleMessage("WebDAV 구성"),
+    "webdavDesc": MessageLookupByLibrary.simpleMessage(
+      "내 WebDAV 서버에 백업을 저장하고 수동으로 업로드/다운로드",
+    ),
     "webrtcGuard": MessageLookupByLibrary.simpleMessage("WebRTC"),
     "webrtcGuardBlock": MessageLookupByLibrary.simpleMessage("차단"),
     "webrtcGuardDesc": MessageLookupByLibrary.simpleMessage(
@@ -2528,15 +2544,15 @@ class MessageLookup extends MessageLookupByLibrary {
       "STUN 호스트를 해석할 수 없습니다. 네트워크를 사용할 수 없습니다",
     ),
     "week": MessageLookupByLibrary.simpleMessage("주"),
-    "weekOfYear": m164,
-    "weeklyRange": m165,
+    "weekOfYear": m165,
+    "weeklyRange": m166,
     "whitelistMode": MessageLookupByLibrary.simpleMessage("화이트리스트 모드"),
     "writeToSystem": MessageLookupByLibrary.simpleMessage("시스템에 기록"),
     "writeToSystemDesc": MessageLookupByLibrary.simpleMessage(
       "시스템에 기록하면 시스템 시계도 설정합니다. Android에서는 무시됩니다.",
     ),
-    "yearsAgo": m166,
-    "yearsAgoShort": m167,
+    "yearsAgo": m167,
+    "yearsAgoShort": m168,
     "yes": MessageLookupByLibrary.simpleMessage("예"),
     "zhCN": MessageLookupByLibrary.simpleMessage("중국어 간체"),
   };

@@ -159,6 +159,7 @@
   "core": "コア",
   "tabAnimation": "タブアニメーション",
   "desc": "ClashMetaベースのマルチプラットフォーム対応プロキシクライアント。シンプルで使いやすく、オープンソースで広告もありません。",
+  "descRust": "自社開発の Rust コアを搭載したマルチプラットフォーム対応プロキシクライアント。シンプルで使いやすく、オープンソースで広告もありません。",
   "startVpn": "VPNを起動しています…",
   "stopVpn": "VPNを停止しています…",
   "localNetworkDeniedTip": "ローカルネットワークの権限が拒否されたため gvisor スタックを使用します。LAN にはアクセスできません。",
@@ -1116,6 +1117,7 @@
   "durationHours": "{hours}時間 {minutes}分",
   "durationDays": "{days}日 {hours}時間",
   "trafficPeakLine": "ピーク {hour}:00 · {value}",
+  "trafficPeakDateLine": "ピーク {date} · {value}",
   "ruleHitShare": "ヒット流量の {percent} · {count}",
   "ruleHitCount": "{count} 件のルールにヒット",
   "ruleHitDetail": "{count} · ↑ {upload} ↓ {download}",
@@ -2306,5 +2308,9 @@
   },
   "@rcxYaml": {
     "description": "Action / page title"
-  }
+  },
+  "backupFullDesc": "設定・ノード・サブスクリプション・ルール・データベースを書き出す",
+  "restoreFullDesc": "ローカルファイルから完全なデータを読み込む",
+  "webdavDesc": "自分の WebDAV サーバーにバックアップを保存し、手動でアップロード／ダウンロード",
+  "backupCount": "バックアップ数"
 }
