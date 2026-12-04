@@ -601,8 +601,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "backupAndRestore": MessageLookupByLibrary.simpleMessage(
       "Sauvegarde et restauration",
     ),
+    "backupCount": MessageLookupByLibrary.simpleMessage("Sauvegardes"),
     "backupFromNewerVersion": MessageLookupByLibrary.simpleMessage(
       "Cette sauvegarde provient d’une version plus récente de l’app. Mettez l’app à jour avant de la restaurer",
+    ),
+    "backupFullDesc": MessageLookupByLibrary.simpleMessage(
+      "Exporter config, noeuds, abonnements, regles et base de donnees",
     ),
     "backupSuccess": MessageLookupByLibrary.simpleMessage("Sauvegarde réussie"),
     "basicInfo": MessageLookupByLibrary.simpleMessage("Infos de base"),
@@ -2579,6 +2583,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "restoreAllData": MessageLookupByLibrary.simpleMessage(
       "Restaurer toutes les données",
     ),
+    "restoreFullDesc": MessageLookupByLibrary.simpleMessage(
+      "Importer les donnees completes depuis un fichier local",
+    ),
     "restoreOnlyConfig": MessageLookupByLibrary.simpleMessage(
       "Restaurer uniquement les profils",
     ),
@@ -3166,6 +3173,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "webDAVConfiguration": MessageLookupByLibrary.simpleMessage(
       "Configuration WebDAV",
+    ),
+    "webdavDesc": MessageLookupByLibrary.simpleMessage(
+      "Stocker les sauvegardes sur votre serveur WebDAV, upload et download manuels",
     ),
     "webrtcGuard": MessageLookupByLibrary.simpleMessage("WebRTC"),
     "webrtcGuardBlock": MessageLookupByLibrary.simpleMessage("Bloquer"),

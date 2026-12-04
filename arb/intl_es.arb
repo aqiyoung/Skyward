@@ -2308,5 +2308,9 @@
   },
   "@rcxYaml": {
     "description": "Action / page title"
-  }
+  },
+  "backupFullDesc": "Exportar config, nodos, suscripciones, reglas y base de datos",
+  "restoreFullDesc": "Importar datos completos desde un archivo local",
+  "webdavDesc": "Guardar copias en tu servidor WebDAV, subir y bajar manualmente",
+  "backupCount": "Copias"
 }

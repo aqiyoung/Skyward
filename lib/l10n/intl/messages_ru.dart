@@ -582,8 +582,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "backupAndRestore": MessageLookupByLibrary.simpleMessage(
       "Резервное копирование и восстановление",
     ),
+    "backupCount": MessageLookupByLibrary.simpleMessage("Kopii"),
     "backupFromNewerVersion": MessageLookupByLibrary.simpleMessage(
       "Резервная копия создана более новой версией приложения. Обновите приложение перед восстановлением",
+    ),
+    "backupFullDesc": MessageLookupByLibrary.simpleMessage(
+      "Eksportirovat konfiguraciyu, uzly, podpiski, pravila i bazu dannykh",
     ),
     "backupSuccess": MessageLookupByLibrary.simpleMessage(
       "Резервная копия создана",
@@ -2470,6 +2474,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "restoreAllData": MessageLookupByLibrary.simpleMessage(
       "Восстановить все данные",
     ),
+    "restoreFullDesc": MessageLookupByLibrary.simpleMessage(
+      "Importirovat polnye dannye iz lokalnogo fayla",
+    ),
     "restoreOnlyConfig": MessageLookupByLibrary.simpleMessage(
       "Восстановить только профили",
     ),
@@ -3043,6 +3050,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "webDAVConfiguration": MessageLookupByLibrary.simpleMessage(
       "Настройка WebDAV",
+    ),
+    "webdavDesc": MessageLookupByLibrary.simpleMessage(
+      "Khranit rezervnye kopii na svoem servere WebDAV, vruchnuyu zagruzhat i skachivat",
     ),
     "webrtcGuard": MessageLookupByLibrary.simpleMessage("WebRTC"),
     "webrtcGuardBlock": MessageLookupByLibrary.simpleMessage("Блокировать"),

@@ -567,8 +567,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "backupAndRestore": MessageLookupByLibrary.simpleMessage(
       "Backup and restore",
     ),
+    "backupCount": MessageLookupByLibrary.simpleMessage("Backups"),
     "backupFromNewerVersion": MessageLookupByLibrary.simpleMessage(
       "This backup comes from a newer version of the app. Update the app before restoring it",
+    ),
+    "backupFullDesc": MessageLookupByLibrary.simpleMessage(
+      "Export config, nodes, subscriptions, rules and database",
     ),
     "backupSuccess": MessageLookupByLibrary.simpleMessage("Backup successful"),
     "basicInfo": MessageLookupByLibrary.simpleMessage("Basic info"),
@@ -2377,6 +2381,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "restore": MessageLookupByLibrary.simpleMessage("Restore"),
     "restoreAllData": MessageLookupByLibrary.simpleMessage("Restore all data"),
+    "restoreFullDesc": MessageLookupByLibrary.simpleMessage(
+      "Import full data from a local file",
+    ),
     "restoreOnlyConfig": MessageLookupByLibrary.simpleMessage(
       "Restore profiles only",
     ),
@@ -2912,6 +2919,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "webDAVConfiguration": MessageLookupByLibrary.simpleMessage(
       "WebDAV configuration",
+    ),
+    "webdavDesc": MessageLookupByLibrary.simpleMessage(
+      "Store backups on your own WebDAV server, upload and download manually",
     ),
     "webrtcGuard": MessageLookupByLibrary.simpleMessage("WebRTC"),
     "webrtcGuardBlock": MessageLookupByLibrary.simpleMessage("Block"),

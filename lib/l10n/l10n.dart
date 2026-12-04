@@ -12813,6 +12813,41 @@ class AppLocalizations {
       args: [],
     );
   }
+
+  /// `Export config, nodes, subscriptions, rules and database`
+  String get backupFullDesc {
+    return Intl.message(
+      'Export config, nodes, subscriptions, rules and database',
+      name: 'backupFullDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Import full data from a local file`
+  String get restoreFullDesc {
+    return Intl.message(
+      'Import full data from a local file',
+      name: 'restoreFullDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Store backups on your own WebDAV server, upload and download manually`
+  String get webdavDesc {
+    return Intl.message(
+      'Store backups on your own WebDAV server, upload and download manually',
+      name: 'webdavDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Backups`
+  String get backupCount {
+    return Intl.message('Backups', name: 'backupCount', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<AppLocalizations> {

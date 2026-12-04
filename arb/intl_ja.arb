@@ -2308,5 +2308,9 @@
   },
   "@rcxYaml": {
     "description": "Action / page title"
-  }
+  },
+  "backupFullDesc": "設定・ノード・サブスクリプション・ルール・データベースを書き出す",
+  "restoreFullDesc": "ローカルファイルから完全なデータを読み込む",
+  "webdavDesc": "自分の WebDAV サーバーにバックアップを保存し、手動でアップロード／ダウンロード",
+  "backupCount": "バックアップ数"
 }

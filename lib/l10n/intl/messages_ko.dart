@@ -497,8 +497,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "backgroundBlur": MessageLookupByLibrary.simpleMessage("배경 흐림"),
     "backup": MessageLookupByLibrary.simpleMessage("백업"),
     "backupAndRestore": MessageLookupByLibrary.simpleMessage("백업 및 복원"),
+    "backupCount": MessageLookupByLibrary.simpleMessage("백업 수"),
     "backupFromNewerVersion": MessageLookupByLibrary.simpleMessage(
       "이 백업은 더 최신 버전의 앱에서 만들어졌습니다. 복원하기 전에 앱을 업데이트하세요",
+    ),
+    "backupFullDesc": MessageLookupByLibrary.simpleMessage(
+      "설정, 노드, 구독, 규칙 및 데이터베이스 내보내기",
     ),
     "backupSuccess": MessageLookupByLibrary.simpleMessage("백업 완료"),
     "basicInfo": MessageLookupByLibrary.simpleMessage("기본 정보"),
@@ -2033,6 +2037,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "restartCoreTip": MessageLookupByLibrary.simpleMessage("코어를 다시 시작하시겠습니까?"),
     "restore": MessageLookupByLibrary.simpleMessage("복원"),
     "restoreAllData": MessageLookupByLibrary.simpleMessage("모든 데이터 복원"),
+    "restoreFullDesc": MessageLookupByLibrary.simpleMessage(
+      "로컬 파일에서 전체 데이터 가져오기",
+    ),
     "restoreOnlyConfig": MessageLookupByLibrary.simpleMessage("프로필만 복원"),
     "restoreStrategy": MessageLookupByLibrary.simpleMessage("복원 방식"),
     "restoreStrategyCompatible": MessageLookupByLibrary.simpleMessage("호환"),
@@ -2499,6 +2506,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "VPN은 VpnService를 통해 모든 시스템 트래픽을 자동으로 라우팅합니다.",
     ),
     "webDAVConfiguration": MessageLookupByLibrary.simpleMessage("WebDAV 구성"),
+    "webdavDesc": MessageLookupByLibrary.simpleMessage(
+      "내 WebDAV 서버에 백업을 저장하고 수동으로 업로드/다운로드",
+    ),
     "webrtcGuard": MessageLookupByLibrary.simpleMessage("WebRTC"),
     "webrtcGuardBlock": MessageLookupByLibrary.simpleMessage("차단"),
     "webrtcGuardDesc": MessageLookupByLibrary.simpleMessage(

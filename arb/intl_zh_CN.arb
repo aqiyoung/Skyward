@@ -2308,5 +2308,9 @@
   },
   "@rcxYaml": {
     "description": "Action / page title"
-  }
+  },
+  "backupFullDesc": "导出配置、节点、订阅、规则及数据库",
+  "restoreFullDesc": "从本地文件导入完整数据",
+  "webdavDesc": "使用自己的 WebDAV 服务器存储备份文件，手动上传与下载",
+  "backupCount": "备份数量"
 }

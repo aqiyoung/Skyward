@@ -599,8 +599,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "backupAndRestore": MessageLookupByLibrary.simpleMessage(
       "Copia de seguridad y restauración",
     ),
+    "backupCount": MessageLookupByLibrary.simpleMessage("Copias"),
     "backupFromNewerVersion": MessageLookupByLibrary.simpleMessage(
       "Esta copia de seguridad procede de una versión más reciente de la app. Actualiza la app antes de restaurarla",
+    ),
+    "backupFullDesc": MessageLookupByLibrary.simpleMessage(
+      "Exportar config, nodos, suscripciones, reglas y base de datos",
     ),
     "backupSuccess": MessageLookupByLibrary.simpleMessage(
       "Copia de seguridad completada",
@@ -2569,6 +2573,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "restoreAllData": MessageLookupByLibrary.simpleMessage(
       "Restaurar todos los datos",
     ),
+    "restoreFullDesc": MessageLookupByLibrary.simpleMessage(
+      "Importar datos completos desde un archivo local",
+    ),
     "restoreOnlyConfig": MessageLookupByLibrary.simpleMessage(
       "Restaurar solo los perfiles",
     ),
@@ -3160,6 +3167,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "webDAVConfiguration": MessageLookupByLibrary.simpleMessage(
       "Configuración de WebDAV",
+    ),
+    "webdavDesc": MessageLookupByLibrary.simpleMessage(
+      "Guardar copias en tu servidor WebDAV, subir y bajar manualmente",
     ),
     "webrtcGuard": MessageLookupByLibrary.simpleMessage("WebRTC"),
     "webrtcGuardBlock": MessageLookupByLibrary.simpleMessage("Bloquear"),

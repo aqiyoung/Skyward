@@ -2308,5 +2308,9 @@
   },
   "@rcxYaml": {
     "description": "Action / page title"
-  }
+  },
+  "backupFullDesc": "Eksportirovat konfiguraciyu, uzly, podpiski, pravila i bazu dannykh",
+  "restoreFullDesc": "Importirovat polnye dannye iz lokalnogo fayla",
+  "webdavDesc": "Khranit rezervnye kopii na svoem servere WebDAV, vruchnuyu zagruzhat i skachivat",
+  "backupCount": "Kopii"
 }

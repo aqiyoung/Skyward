@@ -367,7 +367,7 @@ final class TrafficStatisticsProvider
   }
 }
 
-String _$trafficStatisticsHash() => r'9a75e5e12efd751e7d6be6180c942380c385ce36';
+String _$trafficStatisticsHash() => r'2de1f0ae979466663a7e6060eef8628015b8d569';
 
 /// Loads history for the selected period and aggregates it off-isolate.
 
