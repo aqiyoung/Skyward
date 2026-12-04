@@ -71,17 +71,15 @@ class Navigation implements NavigationPort {
             ? [NavigationItemMode.desktop, NavigationItemMode.more]
             : [],
       ),
-      // The global search: one index over pages, tool entries and settings.
-      // Fourth in the mobile row, immediately before "Mine": the three pages
-      // ahead of it are the walk through the app, while the settings centre
-      // stays the corner a row is expected to end on. Desktop keeps its
-      // sidebar, so this is mobile-only.
+      // The global search page is kept with its builder, but it is no longer
+      // offered in the mobile dock or the "more" list. An empty mode set leaves
+      // it addressable by code without putting an entry in either list.
       NavigationItem(
         glyph: AppGlyphs.search,
         label: PageLabel.search,
         builder: (_) =>
             const GlobalSearchView(key: GlobalObjectKey(PageLabel.search)),
-        modes: [NavigationItemMode.mobile],
+        modes: const [],
       ),
       // "Mine" is the settings centre: the former tools page (tool entries +
       // settings + about) under a label and glyph that read as one's own. It
