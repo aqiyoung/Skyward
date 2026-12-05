@@ -5,7 +5,6 @@ import 'package:skyward/enum/enum.dart';
 import 'package:skyward/features/form/form.dart';
 import 'package:skyward/models/models.dart';
 import 'package:skyward/providers/providers.dart';
-import 'package:skyward/ui/shape.dart';
 import 'package:skyward/views/access.dart';
 import 'package:skyward/views/config/override.dart';
 import 'package:skyward/views/config/tun.dart';
