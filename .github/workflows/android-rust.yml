@@ -9,8 +9,15 @@ name: android-rust
 #
 
 on:
+  push:
+    branches:
+      - fix/network-settings-ui
   workflow_dispatch:
     inputs:
+      app_ref:
+        description: 'Branch or commit checked out for the Flutter app; push runs use the triggering ref'
+        required: false
+        default: rust-core
       so_url:
         description: 'Optional prebuilt skyward-core package URL; empty builds the pinned source'
         required: false
@@ -47,6 +54,10 @@ concurrency:
 env:
   FLUTTER_VERSION: '3.47.6'
   NDK_VERSION: r28c
+  APP_REF: ${{ inputs.app_ref || github.ref_name }}
+  SO_URL: ${{ inputs.so_url || '' }}
+  CORE_REF: ${{ inputs.core_ref || '3ec7a09e1721a4965265ef1a06f0db34293f56a7' }}
+  CHANNEL: ${{ inputs.channel || 'artifact' }}
 
 jobs:
   build:
@@ -55,14 +66,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # The Rust-core Gradle switches + JNI classes live on this branch.
-          ref: rust-core
+          # The Rust-core Gradle switches + JNI classes live on the selected app ref.
+          ref: ${{ env.APP_REF }}
           # pubspec.yaml bundles the Go submodule's CA cert as a Flutter asset;
           # that file must exist even though the core itself is now Rust.
           submodules: recursive
 
       - name: Checkout pinned Rust core source
-        if: ${{ inputs.so_url == '' }}
+        if: ${{ env.SO_URL == '' }}
         uses: actions/checkout@v4
         with:
           repository: aqiyoung/skyward-core
@@ -70,21 +81,21 @@ jobs:
           path: skyward-core
 
       - name: Install Rust Android target
-        if: ${{ inputs.so_url == '' }}
+        if: ${{ env.SO_URL == '' }}
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-linux-android
 
       - name: Cache Rust core build
-        if: ${{ inputs.so_url == '' }}
+        if: ${{ env.SO_URL == '' }}
         uses: Swatinem/rust-cache@v2
         with:
           workspaces: skyward-core -> skyward-core/target
 
       - name: Resolve version for this channel
         env:
-          CHANNEL: ${{ inputs.channel }}
-          RAW_VERSION: ${{ inputs.version }}
+          CHANNEL: ${{ env.CHANNEL }}
+          RAW_VERSION: ${{ inputs.version || '1.0.0.99-rust' }}
         run: |
           set -euo pipefail
           if [ "$CHANNEL" = "test" ] || [ "$CHANNEL" = "artifact" ]; then
@@ -98,9 +109,9 @@ jobs:
           echo "channel=$CHANNEL version=$resolved"
 
       - name: Download Rust core .so package
-        if: ${{ inputs.so_url != '' }}
+        if: ${{ env.SO_URL != '' }}
         env:
-          SO_URL: ${{ inputs.so_url }}
+          SO_URL: ${{ env.SO_URL }}
         run: |
           set -euo pipefail
           curl -fsSL "$SO_URL" -o /tmp/core.zip
@@ -145,10 +156,10 @@ jobs:
           link-to-sdk: true
 
       - name: Build Rust core from pinned source
-        if: ${{ inputs.so_url == '' }}
+        if: ${{ env.SO_URL == '' }}
         env:
           ANDROID_NDK_HOME: ${{ steps.ndk.outputs.ndk-path }}
-          CORE_REF: ${{ inputs.core_ref || '3ec7a09e1721a4965265ef1a06f0db34293f56a7' }}
+          CORE_REF: ${{ env.CORE_REF }}
         run: |
           set -euo pipefail
           NDK="$ANDROID_NDK_HOME"
@@ -171,7 +182,7 @@ jobs:
           echo "Rust core: $actual_ref" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Install formal Release keystore
-        if: inputs.channel == 'release'
+        if: env.CHANNEL == 'release'
         env:
           KEYSTORE_B64: ${{ secrets.KEYSTORE }}
           STORE_PW: ${{ secrets.STORE_PASSWORD }}
@@ -201,7 +212,7 @@ jobs:
           echo "installed formal Release keystore for release build"
 
       - name: Install fixed test keystore (stable signature)
-        if: inputs.channel != 'release'
+        if: env.CHANNEL != 'release'
         env:
           KEYSTORE_B64: ${{ secrets.KEYSTORE_RUST_TEST }}
           STORE_PASS: ${{ secrets.KEYSTORE_RUST_PASS }}
@@ -246,7 +257,7 @@ jobs:
 
       - name: Verify APK
         env:
-          CHANNEL: ${{ inputs.channel }}
+          CHANNEL: ${{ env.CHANNEL }}
         run: |
           set -euo pipefail
           if [ "$CHANNEL" = "release" ]; then
@@ -268,7 +279,7 @@ jobs:
           fi
 
       - name: Publish GitHub Release
-        if: inputs.channel == 'release'
+        if: env.CHANNEL == 'release'
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ env.VERSION }}
@@ -288,7 +299,7 @@ jobs:
           fi
           echo "release published: $tag"
       - name: Push APK to Telegram (subscription channel)
-        if: inputs.channel == 'release'
+        if: env.CHANNEL == 'release'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -317,7 +328,7 @@ jobs:
           echo "APK pushed to Telegram"
 
       - name: Push APK to Telegram (Bot private chat, test builds)
-        if: inputs.channel == 'test'
+        if: env.CHANNEL == 'test'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_PREVIEW_CHAT_ID }}
