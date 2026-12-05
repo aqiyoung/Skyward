@@ -4,7 +4,7 @@ import 'package:skyward/common/common.dart';
 import 'package:skyward/enum/enum.dart';
 import 'package:skyward/features/form/form.dart';
 import 'package:skyward/models/models.dart';
-import 'package:skyward/providers/config.dart';
+import 'package:skyward/providers/providers.dart';
 import 'package:skyward/views/access.dart';
 import 'package:skyward/views/config/override.dart';
 import 'package:skyward/views/config/tun.dart';
@@ -173,6 +173,7 @@ class VpnSystemProxyItem extends ConsumerWidget {
   Widget build(BuildContext context, ref) {
     return _vpnToggle(
       title: (l) => l.systemProxy,
+      subtitle: (l) => 'Route device proxy traffic through Skyward.',
       select: (state) => state.systemProxy,
       update: (state, value) => state.copyWith(systemProxy: value),
     );
@@ -199,6 +200,7 @@ class Ipv6Item extends ConsumerWidget {
   Widget build(BuildContext context, ref) {
     return _vpnToggle(
       title: (l) => 'IPv6',
+      subtitle: (l) => l.ipv6InboundDesc,
       select: (state) => state.ipv6,
       update: (state, value) => state.copyWith(ipv6: value),
     );
@@ -225,6 +227,7 @@ class DNSHijackingItem extends ConsumerWidget {
   Widget build(BuildContext context, ref) {
     return _vpnToggle(
       title: (l) => l.dnsHijacking,
+      subtitle: (l) => 'Redirects DNS requests through the proxy.',
       select: (state) => state.dnsHijacking,
       update: (state, value) => state.copyWith(dnsHijacking: value),
     );
@@ -242,10 +245,10 @@ class TunStackItem extends ConsumerWidget {
     return ConfigOptionsItem<TunStack>(
       title: (l) => l.stackMode,
       subtitle: (l) => switch (stack) {
-        TunStack.mips => l.stackMipsDesc,
-        TunStack.gvisor => l.stackGvisorDesc,
-        TunStack.system => l.stackSystemDesc,
-        TunStack.mixed => l.stackMixedDesc,
+        TunStack.mips => 'Lightweight default; supports TCP congestion control.',
+        TunStack.gvisor => 'Most compatible; uses more memory.',
+        TunStack.system => 'Uses the system network stack.',
+        TunStack.mixed => 'Combines system TCP with gVisor UDP.',
       },
       options: TunStack.values,
       textBuilder: (stack) => stack.name,
@@ -267,8 +270,19 @@ class WebrtcGuardItem extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return ConfigOptionsItem<WebrtcGuard>(
       title: (l) => l.webrtcGuard,
+      subtitle: (l) => switch (ref.watch(
+        appSettingProvider.select((state) => state.webrtcGuard),
+      )) {
+        WebrtcGuard.block => 'Blocks address discovery; some calls may fail.',
+        WebrtcGuard.proxy => 'Routes discovery through a UDP-capable node.',
+        WebrtcGuard.off => 'Follows the profile rules.',
+      },
       options: WebrtcGuard.values,
-      textBuilder: (guard) => guard.label,
+      textBuilder: (guard) => '${guard.label} · ${switch (guard) {
+        WebrtcGuard.block => 'safest; some calls may fail',
+        WebrtcGuard.proxy => 'node must support UDP',
+        WebrtcGuard.off => 'follow profile rules',
+      }}',
       selector: appSettingProvider.select((state) => state.webrtcGuard),
       onChanged: (ref, value) => ref
           .read(appSettingProvider.notifier)
@@ -334,13 +348,38 @@ class BypassDomainItem extends ConsumerWidget {
   const BypassDomainItem({super.key});
 
   @override
-  Widget build(BuildContext context, ref) {
-    return ConfigListEditItem(
-      title: (l) => l.bypassDomain,
-      itemMaxLength: TextInputLimits.domain,
-      selector: networkSettingProvider.select((state) => state.bypassDomain),
-      onChanged: _networkWriter(
-        (state, value) => state.copyWith(bypassDomain: value),
+  Widget build(BuildContext context, WidgetRef ref) {
+    final appLocalizations = context.appLocalizations;
+    final enabled = system.isAndroid
+        ? ref.watch(vpnSettingProvider.select((state) => state.systemProxy))
+        : ref.watch(networkSettingProvider.select((state) => state.systemProxy));
+    final items = ref.watch(
+      networkSettingProvider.select((state) => state.bypassDomain),
+    );
+    final label = appLocalizations.bypassDomain;
+    return Opacity(
+      opacity: enabled ? 1 : 0.48,
+      child: IgnorePointer(
+        ignoring: !enabled,
+        child: ListItem.open(
+          title: Text(label),
+          subtitle: Text(
+            enabled
+                ? items.isEmpty
+                    ? appLocalizations.none
+                    : appLocalizations.itemsCount(items.length)
+                : 'Enable system proxy first',
+          ),
+          widget: ListEditView(
+            title: label,
+            items: items,
+            itemMaxLength: TextInputLimits.domain,
+            titleBuilder: (item) => Text(item),
+          ),
+          onChanged: (value) => _networkWriter<List<String>>(
+            (state, value) => state.copyWith(bypassDomain: value),
+          )(ref, List<String>.from(value as List)),
+        ),
       ),
     );
   }
@@ -373,10 +412,11 @@ class LoopbackItem extends StatelessWidget {
     return ListItem(
       title: Text(context.appLocalizations.loopback),
       onTap: () {
-        windows?.runas(
-          '"${join(dirname(Platform.resolvedExecutable), "EnableLoopback.exe")}"',
-          '',
+        final executable = join(
+          dirname(Platform.resolvedExecutable),
+          'EnableLoopback.exe',
         );
+        windows?.runas('"$executable"', '');
       },
     );
   }
@@ -406,11 +446,28 @@ class _NumberItem extends ConsumerWidget {
     final appLocalizations = context.appLocalizations;
     final label = title(appLocalizations);
     final value = ref.watch(patchClashConfigProvider.select(select));
+    final isMtu = label == 'MTU';
     return ListItem.input(
       title: Text(label),
-      subtitle: Text(
-        isSeconds ? appLocalizations.secondsCount(value) : '$value',
-      ),
+      subtitle: isMtu
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text('$value'),
+                Text(
+                  value < 1280 || value > 1500
+                      ? 'Warning: recommended range 1280–1500'
+                      : 'Suggested: 1280–1500',
+                  style: value < 1280 || value > 1500
+                      ? TextStyle(color: context.colorScheme.error)
+                      : null,
+                ),
+              ],
+            )
+          : Text(
+              isSeconds ? appLocalizations.secondsCount(value) : '$value',
+            ),
       dialogTitle: label,
       value: '$value',
       resetValue: '${select(defaultClashConfig)}',
@@ -592,7 +649,14 @@ List<Widget> networkOptionsItems({
 }
 
 class VpnSections extends ConsumerWidget {
-  const VpnSections({super.key});
+  const VpnSections({
+    super.key,
+    this.advancedExpanded = false,
+    this.onAdvancedChanged,
+  });
+
+  final bool advancedExpanded;
+  final ValueChanged<bool>? onAdvancedChanged;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -600,13 +664,55 @@ class VpnSections extends ConsumerWidget {
     final authenticationEnable = ref.watch(
       networkSettingProvider.select((state) => state.authentication.enable),
     );
+    final running = ref.watch(isStartProvider);
+    final suspended = ref.watch(suspendProvider);
+    final safeMode = ref.watch(safeModeProvider);
+    final enabled = ref.watch(vpnSettingProvider.select((state) => state.enable));
+    final options = ref.watch(vpnOptionsProvider).value;
+    final runningOptions = ref.watch(runningVpnOptionsProvider);
+    final restartRequired = system.isAndroid &&
+        running &&
+        options != null &&
+        runningOptions != null &&
+        options.effective != runningOptions.effective;
+
     return Column(
       children: [
+        const SizedBox(height: 8),
         generateSection(
-          items: const [VPNItem()],
+          items: [
+            ConfigToggleItem(
+              title: (l) => 'VPN',
+              subtitle: (l) => running && enabled && !suspended && !safeMode
+                  ? l.enabled
+                  : l.disabled,
+              selector: vpnSettingProvider.select((state) => state.enable),
+              onChanged: _vpnWriter((state, value) => state.copyWith(enable: value)),
+            ),
+          ],
           footer: appLocalizations.vpnEnableDesc,
           leadingGap: false,
         ),
+        if (restartRequired)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Material(
+              color: context.colorScheme.secondaryContainer,
+              shape: AppShape.md,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                child: Row(
+                  children: [
+                    Expanded(child: Text(appLocalizations.vpnConfigChangeDetected)),
+                    TextButton(
+                      onPressed: () => ref.read(setupActionProvider.notifier).restartVpn(),
+                      child: const Text('Apply and restart VPN'),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
         generateSection(
           title: appLocalizations.vpnBehavior,
           items: const [
@@ -614,22 +720,40 @@ class VpnSections extends ConsumerWidget {
             LocalNetworkItem(),
             AllowBypassItem(),
             PerAppItem(),
-          ],
-        ),
-        generateSection(
-          title: 'VPN',
-          items: const [
             VpnSystemProxyItem(),
             BypassDomainItem(),
             Ipv6Item(),
             DNSHijackingItem(),
           ],
-          footer: [
-            if (authenticationEnable)
-              appLocalizations.authenticationSystemProxyDesc,
-            appLocalizations.bypassDomainDesc,
-            appLocalizations.ipv6InboundDesc,
-          ].join('\n'),
+          footer: authenticationEnable
+              ? appLocalizations.authenticationSystemProxyDesc
+              : null,
+        ),
+        const SizedBox(height: 8),
+        generateSection(
+          title: appLocalizations.webrtcGuard,
+          items: const [WebrtcGuardItem()],
+        ),
+        const SizedBox(height: 8),
+        generateSection(
+          title: '${appLocalizations.advancedConfig} · recommended for advanced users only',
+          items: [
+            ListItem(
+              title: Text(advancedExpanded ? 'Hide advanced settings' : 'Show advanced settings'),
+              trailing: Text(advancedExpanded ? '⌃' : '⌄'),
+              minTileHeight: 48,
+              onTap: () => onAdvancedChanged?.call(!advancedExpanded),
+            ),
+            if (advancedExpanded) ...[
+              const TunStackItem(),
+              ...tunItems(
+                isMipsStack: ref.watch(
+                  patchClashConfigProvider.select((state) => state.tun.stack == TunStack.mips),
+                ),
+              ),
+            ],
+          ],
+          footer: advancedExpanded ? appLocalizations.tunRouteDesc : null,
         ),
       ],
     );
@@ -646,10 +770,8 @@ class SystemProxySection extends StatelessWidget {
       title: appLocalizations.system,
       items: [
         const SystemProxyItem(),
-        const BypassDomainItem(),
         if (system.isWindows) const LoopbackItem(),
       ],
-      footer: appLocalizations.bypassDomainDesc,
     );
   }
 }
@@ -683,8 +805,15 @@ class NetworkOptionsSection extends ConsumerWidget {
   }
 }
 
-class NetworkListView extends StatelessWidget {
+class NetworkListView extends StatefulWidget {
   const NetworkListView({super.key});
+
+  @override
+  State<NetworkListView> createState() => _NetworkListViewState();
+}
+
+class _NetworkListViewState extends State<NetworkListView> {
+  bool _advancedExpanded = false;
 
   @override
   Widget build(BuildContext context) {
@@ -694,26 +823,32 @@ class NetworkListView extends StatelessWidget {
         bottom: 16 + context.bottomInset,
       ),
       children: [
-        if (system.isAndroid) const VpnSections(),
-        if (system.isDesktop) const SystemProxySection(),
-        const NetworkOptionsSection(),
-        TunSection(
-          isDesktop: system.isDesktop,
-          isLinux: system.isLinux,
-          isWindows: system.isWindows,
-        ),
-        generateSection(
-          title: context.appLocalizations.webrtcGuard,
-          items: const [WebrtcGuardItem()],
-          footer: context.appLocalizations.webrtcGuardDesc,
-        ),
-        generateSection(
-          title: context.appLocalizations.outbound,
-          items: outboundItems(
-            isDesktop: system.isDesktop,
-            isLinux: system.isLinux,
+        if (system.isAndroid)
+          VpnSections(
+            advancedExpanded: _advancedExpanded,
+            onAdvancedChanged: (value) => setState(() => _advancedExpanded = value),
           ),
-        ),
+        if (system.isDesktop) const SystemProxySection(),
+        if (system.isDesktop) const NetworkOptionsSection(),
+        if (system.isDesktop)
+          TunSection(
+            isDesktop: true,
+            isLinux: system.isLinux,
+            isWindows: system.isWindows,
+          ),
+        if (system.isDesktop)
+          generateSection(
+            title: context.appLocalizations.webrtcGuard,
+            items: const [WebrtcGuardItem()],
+          ),
+        if (system.isDesktop)
+          generateSection(
+            title: context.appLocalizations.outbound,
+            items: outboundItems(
+              isDesktop: system.isDesktop,
+              isLinux: system.isLinux,
+            ),
+          ),
       ],
     );
   }
