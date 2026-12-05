@@ -449,18 +449,25 @@ class _NumberItem extends ConsumerWidget {
     final isMtu = label == 'MTU';
     return ListItem.input(
       title: Text(label),
-      subtitle: Text(
-        isSeconds
-            ? appLocalizations.secondsCount(value)
-            : isMtu
-            ? value < 1280 || value > 1500
-                ? '$value · Warning: recommended range 1280–1500'
-                : '$value · Suggested: 1280–1500'
-            : '$value',
-        style: isMtu && (value < 1280 || value > 1500)
-            ? TextStyle(color: context.colorScheme.error)
-            : null,
-      ),
+      subtitle: isMtu
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text('$value'),
+                Text(
+                  value < 1280 || value > 1500
+                      ? 'Warning: recommended range 1280–1500'
+                      : 'Suggested: 1280–1500',
+                  style: value < 1280 || value > 1500
+                      ? TextStyle(color: context.colorScheme.error)
+                      : null,
+                ),
+              ],
+            )
+          : Text(
+              isSeconds ? appLocalizations.secondsCount(value) : '$value',
+            ),
       dialogTitle: label,
       value: '$value',
       resetValue: '${select(defaultClashConfig)}',
