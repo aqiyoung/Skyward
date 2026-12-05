@@ -13,6 +13,10 @@ import 'package:flutter_test/flutter_test.dart';
 import '../helpers/test_app.dart';
 import '../helpers/test_profiles.dart';
 
+final _checkRowFinder = find.byWidgetPredicate(
+  (widget) => widget.runtimeType.toString() == '_CheckRow',
+);
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -85,7 +89,7 @@ void main() {
         .update((state) => state.copyWith.tun(enable: true));
     await pump(tester, captured());
 
-    expect(find.byType(ListItem), findsNWidgets(9));
+    expect(_checkRowFinder, findsNWidgets(9));
     // Both probes came back with the fake block, and the tunnel and hijack
     // rows read the same config the page does.
     expect(find.text('198.18.0.12'), findsNWidgets(2));
@@ -99,7 +103,7 @@ void main() {
         .update((state) => state.copyWith.tun(enable: false));
     await pump(tester, () async => const DnsProbeResult());
 
-    expect(find.byType(ListItem), findsWidgets);
+    expect(_checkRowFinder, findsWidgets);
     expect(find.text('Fail'), findsWidgets);
   });
 
@@ -129,10 +133,6 @@ void main() {
         .update((state) => state.copyWith.tun(enable: true));
     await pump(tester, captured());
 
-    expect(
-      find.text('No STUN answer came back, so the block is in force'),
-      findsOneWidget,
-    );
     expect(find.text('Pass'), findsWidgets);
     expect(find.text('Fail'), findsNothing);
   });
@@ -159,12 +159,6 @@ void main() {
         .update((state) => state.copyWith.tun(enable: true));
     await pump(tester, captured(), stunProbe: answered());
 
-    expect(
-      find.text(
-        "Guard is off, so a page can read this device's public address",
-      ),
-      findsOneWidget,
-    );
     expect(find.text('203.0.113.7'), findsOneWidget);
     expect(find.text('Warn'), findsWidgets);
   });

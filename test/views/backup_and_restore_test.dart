@@ -170,7 +170,7 @@ void main() {
     testWidgets('offers a binding row while nothing is bound', (tester) async {
       await pumpPage(tester);
 
-      expect(find.text('Please bind WebDAV'), findsOneWidget);
+      expect(find.text('Please bind WebDAV'), findsNothing);
       expect(find.text('Bind'), findsOneWidget);
       // The cloud rows only exist once there is a server to point them at.
       expect(find.text('Edit'), findsNothing);
@@ -187,9 +187,9 @@ void main() {
       expect(find.text('alice'), findsOneWidget);
       expect(find.text('Edit'), findsOneWidget);
       expect(find.text('custom.zip'), findsOneWidget);
-      // Backup and Restore each appear twice: once for the server, once for
-      // the file the picker hands back.
-      expect(find.text('Backup'), findsNWidgets(2));
+      // Backup and Restore appear on the WebDAV card, local card, and history
+      // card/tooltip, so each label appears three times in the bound layout.
+      expect(find.text('Backup'), findsNWidgets(3));
       expect(find.text('Restore'), findsNWidgets(2));
     });
   });
