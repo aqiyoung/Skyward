@@ -374,55 +374,58 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m146(count) =>
       "${Intl.plural(count, one: 'Выбор из ${count} сервера этой группы.', few: 'Выбор из ${count} серверов этой группы.', many: 'Выбор из ${count} серверов этой группы.', other: 'Выбор из ${count} сервера этой группы.')}";
 
-  static String m147(count) => "сработало правил: ${count}";
+  static String m147(count) =>
+      "Изменено настроек: ${count}. Требуется перезапуск VPN";
 
-  static String m148(count, upload, download) =>
+  static String m148(count) => "сработало правил: ${count}";
+
+  static String m149(count, upload, download) =>
       "${count} · ↑ ${upload} ↓ ${download}";
 
-  static String m149(percent, count) =>
+  static String m150(percent, count) =>
       "${percent} трафика срабатываний · ${count}";
 
-  static String m150(count, label) =>
+  static String m151(count, label) =>
       "${Intl.plural(count, one: '${label} правило', few: '${label} правила', many: '${label} правил', other: '${label} правила')}";
 
-  static String m151(appName) => "${appName} (Безопасный режим)";
+  static String m152(appName) => "${appName} (Безопасный режим)";
 
-  static String m152(count) =>
+  static String m153(count) =>
       "${Intl.plural(count, one: '${count} секунда', few: '${count} секунды', many: '${count} секунд', other: '${count} секунды')}";
 
-  static String m153(count) => "Действуют: ${count}";
+  static String m154(count) => "Действуют: ${count}";
 
-  static String m154(count) => "Проблем: ${count}";
+  static String m155(count) => "Проблем: ${count}";
 
-  static String m155(time) => "Проверено в ${time}";
+  static String m156(time) => "Проверено в ${time}";
 
-  static String m156(count) =>
+  static String m157(count) =>
       "${Intl.plural(count, one: '${count} настройка', few: '${count} настройки', many: '${count} настроек', other: '${count} настройки')}";
 
-  static String m157(link) => "Не удалось прочитать прокси из ${link}";
+  static String m158(link) => "Не удалось прочитать прокси из ${link}";
 
-  static String m158(label) => "«${label}» — только одно значение";
+  static String m159(label) => "«${label}» — только одно значение";
 
-  static String m159(value) => "Пик ${value}";
+  static String m160(value) => "Пик ${value}";
 
-  static String m160(date, value) => "Пик ${date} · ${value}";
+  static String m161(date, value) => "Пик ${date} · ${value}";
 
-  static String m161(hour, value) => "Пик ${hour}:00 · ${value}";
+  static String m162(hour, value) => "Пик ${hour}:00 · ${value}";
 
-  static String m162(value) => "Всего ${value}";
+  static String m163(value) => "Всего ${value}";
 
-  static String m163(transport) => "Заголовки ${transport}";
+  static String m164(transport) => "Заголовки ${transport}";
 
-  static String m164(label) => "Значение «${label}» должно быть URL";
+  static String m165(label) => "Значение «${label}» должно быть URL";
 
-  static String m165(week, year) => "${year} год, неделя ${week}";
+  static String m166(week, year) => "${year} год, неделя ${week}";
 
-  static String m166(month, day) => "Неделя с ${month}/${day}";
-
-  static String m167(count) =>
-      "${Intl.plural(count, one: '${count} год назад', few: '${count} года назад', many: '${count} лет назад', other: '${count} года назад')}";
+  static String m167(month, day) => "Неделя с ${month}/${day}";
 
   static String m168(count) =>
+      "${Intl.plural(count, one: '${count} год назад', few: '${count} года назад', many: '${count} лет назад', other: '${count} года назад')}";
+
+  static String m169(count) =>
       "${Intl.plural(count, one: '${count} г. назад', few: '${count} г. назад', many: '${count} л. назад', other: '${count} г. назад')}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -1057,6 +1060,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Без этого параметра TUN перехватывает все DNS-запросы на порт 53 (any:53).",
     ),
     "dnsHijacking": MessageLookupByLibrary.simpleMessage("Перехват DNS"),
+    "dnsHijackingDesc": MessageLookupByLibrary.simpleMessage(
+      "DNS-запросы обрабатывает Skyward",
+    ),
     "dnsLeakAdvice": MessageLookupByLibrary.simpleMessage(
       "Для непройденных пунктов включите VPN и перехват DNS в разделе «Дополнительно → Сеть», отключите Private DNS в настройках системы и замените обычные вышестоящие серверы на DoH в переопределениях DNS.",
     ),
@@ -1640,6 +1646,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Дополнительные настройки темы",
     ),
     "motionSection": MessageLookupByLibrary.simpleMessage("Анимация"),
+    "mtuFarAboveHint": MessageLookupByLibrary.simpleMessage(
+      "Текущее значение намного выше обычного 1500 — возможны обрывы связи и подвисания.",
+    ),
     "mtuRangeHint": MessageLookupByLibrary.simpleMessage("Suggested 1280–1500"),
     "name": MessageLookupByLibrary.simpleMessage("Название"),
     "navigationBarStyle": MessageLookupByLibrary.simpleMessage("Нижняя панель"),
@@ -2579,6 +2588,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "restartPending": MessageLookupByLibrary.simpleMessage(
       "Changes require applying and restarting VPN",
     ),
+    "restartPendingCount": m147,
     "restartTag": MessageLookupByLibrary.simpleMessage("Restart VPN"),
     "restore": MessageLookupByLibrary.simpleMessage("Восстановить"),
     "restoreAllData": MessageLookupByLibrary.simpleMessage(
@@ -2749,9 +2759,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Сопоставить Linux USER ID",
     ),
     "ruleEmpty": MessageLookupByLibrary.simpleMessage("Правило пусто"),
-    "ruleHitCount": m147,
-    "ruleHitDetail": m148,
-    "ruleHitShare": m149,
+    "ruleHitCount": m148,
+    "ruleHitDetail": m149,
+    "ruleHitShare": m150,
     "ruleHits": MessageLookupByLibrary.simpleMessage("Срабатывания правил"),
     "ruleListInvalid": MessageLookupByLibrary.simpleMessage(
       "Правила должны быть YAML-списком, по одному правилу в элементе, например - DOMAIN,example.com,DIRECT",
@@ -2794,14 +2804,14 @@ class MessageLookup extends MessageLookupByLibrary {
       "Правило должно начинаться с поддерживаемого типа, например DOMAIN,example.com,DIRECT",
     ),
     "rules": MessageLookupByLibrary.simpleMessage("Правила"),
-    "rulesCount": m150,
+    "rulesCount": m151,
     "runTime": MessageLookupByLibrary.simpleMessage("Время работы"),
     "running": MessageLookupByLibrary.simpleMessage("Работает"),
     "runtimeConfig": MessageLookupByLibrary.simpleMessage(
       "Конфигурация выполнения",
     ),
     "safeMode": MessageLookupByLibrary.simpleMessage("Безопасный режим"),
-    "safeModeAppTitle": m151,
+    "safeModeAppTitle": m152,
     "saturation": MessageLookupByLibrary.simpleMessage("Насыщенность"),
     "save": MessageLookupByLibrary.simpleMessage("Сохранить"),
     "saveChanges": MessageLookupByLibrary.simpleMessage("Сохранить изменения?"),
@@ -2817,9 +2827,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Поиск страниц, узлов, инструментов и настроек",
     ),
     "seconds": MessageLookupByLibrary.simpleMessage("секунд"),
-    "secondsCount": m152,
+    "secondsCount": m153,
     "secretKey": MessageLookupByLibrary.simpleMessage("Ключ"),
-    "sectionsInEffect": m153,
+    "sectionsInEffect": m154,
     "select": MessageLookupByLibrary.simpleMessage("Выбрать"),
     "selectAll": MessageLookupByLibrary.simpleMessage("Выбрать всё"),
     "selectRuleSet": MessageLookupByLibrary.simpleMessage(
@@ -2858,13 +2868,13 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "server": MessageLookupByLibrary.simpleMessage("Сервер"),
     "serverAddress": MessageLookupByLibrary.simpleMessage("Adres servera"),
-    "serviceAbnormalCount": m154,
+    "serviceAbnormalCount": m155,
     "serviceAllAvailable": MessageLookupByLibrary.simpleMessage("Все доступны"),
     "serviceAvailable": MessageLookupByLibrary.simpleMessage("Доступен"),
     "serviceBlocked": MessageLookupByLibrary.simpleMessage("Заблокировано"),
     "serviceCheck": MessageLookupByLibrary.simpleMessage("Проверить"),
     "serviceCheckAll": MessageLookupByLibrary.simpleMessage("Проверить все"),
-    "serviceCheckedAt": m155,
+    "serviceCheckedAt": m156,
     "serviceComingSoon": MessageLookupByLibrary.simpleMessage("Скоро появится"),
     "serviceDisallowedIsp": MessageLookupByLibrary.simpleMessage(
       "Недопустимый провайдер",
@@ -2890,8 +2900,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "settingEntries": MessageLookupByLibrary.simpleMessage("параметры"),
     "settings": MessageLookupByLibrary.simpleMessage("Настройки"),
-    "settingsCount": m156,
-    "shareLinkUnreadable": m157,
+    "settingsCount": m157,
+    "shareLinkUnreadable": m158,
     "shareLinksInvalid": MessageLookupByLibrary.simpleMessage(
       "Не удалось прочитать прокси из ссылок",
     ),
@@ -2918,7 +2928,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "singleShareLinkOnly": MessageLookupByLibrary.simpleMessage(
       "Здесь укажите одну ссылку, несколько можно задать в быстром редактировании списка",
     ),
-    "singleValueTip": m158,
+    "singleValueTip": m159,
     "size": MessageLookupByLibrary.simpleMessage("Размер"),
     "skipCertVerify": MessageLookupByLibrary.simpleMessage(
       "Пропускать проверку сертификата",
@@ -3040,6 +3050,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "system": MessageLookupByLibrary.simpleMessage("Система"),
     "systemApp": MessageLookupByLibrary.simpleMessage("Системные приложения"),
     "systemProxy": MessageLookupByLibrary.simpleMessage("Системный прокси"),
+    "systemProxyDesc": MessageLookupByLibrary.simpleMessage(
+      "Настроить HTTP-прокси для системы",
+    ),
     "tab": MessageLookupByLibrary.simpleMessage("Вкладки"),
     "tabAnimation": MessageLookupByLibrary.simpleMessage("Анимация вкладок"),
     "takeoverScope": MessageLookupByLibrary.simpleMessage("Охват трафика"),
@@ -3096,18 +3109,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "tproxyPort": MessageLookupByLibrary.simpleMessage("Порт TProxy"),
     "traffic": MessageLookupByLibrary.simpleMessage("Трафик"),
     "trafficOverview": MessageLookupByLibrary.simpleMessage("Обзор трафика"),
-    "trafficPeak": m159,
-    "trafficPeakDateLine": m160,
-    "trafficPeakLine": m161,
+    "trafficPeak": m160,
+    "trafficPeakDateLine": m161,
+    "trafficPeakLine": m162,
     "trafficProcessing": MessageLookupByLibrary.simpleMessage(
       "Traffic processing",
     ),
     "trafficRanking": MessageLookupByLibrary.simpleMessage("Рейтинг трафика"),
-    "trafficTotal": m162,
+    "trafficTotal": m163,
     "trafficTrend": MessageLookupByLibrary.simpleMessage("Динамика трафика"),
     "trafficUsage": MessageLookupByLibrary.simpleMessage("Статистика трафика"),
     "transport": MessageLookupByLibrary.simpleMessage("Транспорт"),
-    "transportHeaders": m163,
+    "transportHeaders": m164,
     "tun": MessageLookupByLibrary.simpleMessage("TUN"),
     "tunAuthorizationFailed": MessageLookupByLibrary.simpleMessage(
       "Не удалось получить права для TUN, поэтому он выключен.",
@@ -3151,7 +3164,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "uploadBackup": MessageLookupByLibrary.simpleMessage("Zagruzit\' kopiyu"),
     "uploadBandwidth": MessageLookupByLibrary.simpleMessage("Скорость отдачи"),
     "url": MessageLookupByLibrary.simpleMessage("URL"),
-    "urlTip": m164,
+    "urlTip": m165,
     "usageDetails": MessageLookupByLibrary.simpleMessage("Подробности"),
     "usageStats": MessageLookupByLibrary.simpleMessage(
       "Статистика использования",
@@ -3261,8 +3274,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "Needs UDP-capable node",
     ),
     "week": MessageLookupByLibrary.simpleMessage("Неделя"),
-    "weekOfYear": m165,
-    "weeklyRange": m166,
+    "weekOfYear": m166,
+    "weeklyRange": m167,
     "whitelistMode": MessageLookupByLibrary.simpleMessage(
       "Режим белого списка",
     ),
@@ -3272,8 +3285,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "writeToSystemDesc": MessageLookupByLibrary.simpleMessage(
       "«Записывать в систему» также устанавливает системные часы; Android это игнорирует.",
     ),
-    "yearsAgo": m167,
-    "yearsAgoShort": m168,
+    "yearsAgo": m168,
+    "yearsAgoShort": m169,
     "yes": MessageLookupByLibrary.simpleMessage("Да"),
     "zhCN": MessageLookupByLibrary.simpleMessage("Упрощённый китайский"),
   };

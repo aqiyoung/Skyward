@@ -2384,5 +2384,17 @@
   "webrtcFollowRules": "不额外干预，按规则处理",
   "mtuRangeHint": "建议范围 1280–1500",
   "restoreDefault": "恢复默认",
-  "bypassDomainRequiresSystemProxy": "需先开启系统代理"
+  "bypassDomainRequiresSystemProxy": "需先开启系统代理",
+  "restartPendingCount": "已修改 {count} 项设置，需重启 VPN 后生效",
+  "@restartPendingCount": {
+    "description": "Banner above the network settings: how many changed settings now wait on a VPN restart.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "systemProxyDesc": "为系统设置 HTTP 代理",
+  "dnsHijackingDesc": "由 Skyward 接管 DNS 解析",
+  "mtuFarAboveHint": "当前值远高于常见值 1500，可能导致断网或卡顿。"
 }

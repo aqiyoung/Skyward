@@ -2384,5 +2384,17 @@
   "webrtcFollowRules": "Don't intervene; follow rules",
   "mtuRangeHint": "Suggested 1280–1500",
   "restoreDefault": "Restore default",
-  "bypassDomainRequiresSystemProxy": "Enable system proxy first"
+  "bypassDomainRequiresSystemProxy": "Enable system proxy first",
+  "restartPendingCount": "{count} réglages modifiés ; un redémarrage du VPN est requis",
+  "@restartPendingCount": {
+    "description": "Banner above the network settings: how many changed settings now wait on a VPN restart.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "systemProxyDesc": "Définir le proxy HTTP du système",
+  "dnsHijackingDesc": "Skyward résout le DNS du tunnel",
+  "mtuFarAboveHint": "La valeur actuelle dépasse largement les 1500 habituels et peut provoquer des coupures ou des saccades."
 }

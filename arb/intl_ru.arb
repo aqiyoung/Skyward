@@ -2384,5 +2384,17 @@
   "webrtcFollowRules": "Don't intervene; follow rules",
   "mtuRangeHint": "Suggested 1280–1500",
   "restoreDefault": "Restore default",
-  "bypassDomainRequiresSystemProxy": "Enable system proxy first"
+  "bypassDomainRequiresSystemProxy": "Enable system proxy first",
+  "restartPendingCount": "Изменено настроек: {count}. Требуется перезапуск VPN",
+  "@restartPendingCount": {
+    "description": "Banner above the network settings: how many changed settings now wait on a VPN restart.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "systemProxyDesc": "Настроить HTTP-прокси для системы",
+  "dnsHijackingDesc": "DNS-запросы обрабатывает Skyward",
+  "mtuFarAboveHint": "Текущее значение намного выше обычного 1500 — возможны обрывы связи и подвисания."
 }

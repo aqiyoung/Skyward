@@ -388,56 +388,59 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m146(count) =>
       "${Intl.plural(count, one: 'Il choisit parmi ${count} serveur de ce groupe.', other: 'Il choisit parmi les ${count} serveurs de ce groupe.')}";
 
-  static String m147(count) => "${count} règles correspondantes";
+  static String m147(count) =>
+      "${count} réglages modifiés ; un redémarrage du VPN est requis";
 
-  static String m148(count, upload, download) =>
+  static String m148(count) => "${count} règles correspondantes";
+
+  static String m149(count, upload, download) =>
       "${count} · ↑ ${upload} ↓ ${download}";
 
-  static String m149(percent, count) =>
+  static String m150(percent, count) =>
       "${percent} du trafic correspondant · ${count}";
 
-  static String m150(count, label) =>
+  static String m151(count, label) =>
       "${Intl.plural(count, one: '1 règle', other: '${label} règles')}";
 
-  static String m151(appName) => "${appName} (mode sans échec)";
+  static String m152(appName) => "${appName} (mode sans échec)";
 
-  static String m152(count) =>
+  static String m153(count) =>
       "${Intl.plural(count, one: '1 seconde', other: '${count} secondes')}";
 
-  static String m153(count) => "${count} actifs";
+  static String m154(count) => "${count} actifs";
 
-  static String m154(count) =>
+  static String m155(count) =>
       "${Intl.plural(count, one: '1 problème', other: '${count} problèmes')}";
 
-  static String m155(time) => "Vérifié à ${time}";
+  static String m156(time) => "Vérifié à ${time}";
 
-  static String m156(count) =>
+  static String m157(count) =>
       "${Intl.plural(count, one: '1 réglage', other: '${count} réglages')}";
 
-  static String m157(link) => "Aucun proxy n’a pu être lu dans ${link}";
+  static String m158(link) => "Aucun proxy n’a pu être lu dans ${link}";
 
-  static String m158(label) => "${label} doit être un seul élément";
+  static String m159(label) => "${label} doit être un seul élément";
 
-  static String m159(value) => "Pic ${value}";
+  static String m160(value) => "Pic ${value}";
 
-  static String m160(date, value) => "Pic ${date} · ${value}";
+  static String m161(date, value) => "Pic ${date} · ${value}";
 
-  static String m161(hour, value) => "Pic ${hour}:00 · ${value}";
+  static String m162(hour, value) => "Pic ${hour}:00 · ${value}";
 
-  static String m162(value) => "Total ${value}";
+  static String m163(value) => "Total ${value}";
 
-  static String m163(transport) => "En-têtes ${transport}";
+  static String m164(transport) => "En-têtes ${transport}";
 
-  static String m164(label) => "${label} doit être une URL";
+  static String m165(label) => "${label} doit être une URL";
 
-  static String m165(week, year) => "Semaine ${week} de ${year}";
+  static String m166(week, year) => "Semaine ${week} de ${year}";
 
-  static String m166(month, day) => "Semaine du ${month}/${day}";
-
-  static String m167(count) =>
-      "${Intl.plural(count, one: 'il y a 1 an', other: 'il y a ${count} ans')}";
+  static String m167(month, day) => "Semaine du ${month}/${day}";
 
   static String m168(count) =>
+      "${Intl.plural(count, one: 'il y a 1 an', other: 'il y a ${count} ans')}";
+
+  static String m169(count) =>
       "${Intl.plural(count, other: 'il y a ${count} a')}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -1086,6 +1089,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Sans cette entrée, TUN détourne toutes les requêtes DNS vers le port 53 (any:53).",
     ),
     "dnsHijacking": MessageLookupByLibrary.simpleMessage("Détournement DNS"),
+    "dnsHijackingDesc": MessageLookupByLibrary.simpleMessage(
+      "Skyward résout le DNS du tunnel",
+    ),
     "dnsLeakAdvice": MessageLookupByLibrary.simpleMessage(
       "Pour les points en échec, activez le VPN et le détournement DNS dans « Avancé → Réseau », désactivez le DNS privé dans les réglages système et remplacez les amonts en clair par DoH dans les substitutions DNS.",
     ),
@@ -1687,6 +1693,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Plus d\'options de thème",
     ),
     "motionSection": MessageLookupByLibrary.simpleMessage("Animation"),
+    "mtuFarAboveHint": MessageLookupByLibrary.simpleMessage(
+      "La valeur actuelle dépasse largement les 1500 habituels et peut provoquer des coupures ou des saccades.",
+    ),
     "mtuRangeHint": MessageLookupByLibrary.simpleMessage("Suggested 1280–1500"),
     "name": MessageLookupByLibrary.simpleMessage("Nom"),
     "navigationBarStyle": MessageLookupByLibrary.simpleMessage(
@@ -2692,6 +2701,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "restartPending": MessageLookupByLibrary.simpleMessage(
       "Changes require applying and restarting VPN",
     ),
+    "restartPendingCount": m147,
     "restartTag": MessageLookupByLibrary.simpleMessage("Restart VPN"),
     "restore": MessageLookupByLibrary.simpleMessage("Restaurer"),
     "restoreAllData": MessageLookupByLibrary.simpleMessage(
@@ -2860,9 +2870,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Correspond à l’ID d’utilisateur Linux",
     ),
     "ruleEmpty": MessageLookupByLibrary.simpleMessage("La règle est vide"),
-    "ruleHitCount": m147,
-    "ruleHitDetail": m148,
-    "ruleHitShare": m149,
+    "ruleHitCount": m148,
+    "ruleHitDetail": m149,
+    "ruleHitShare": m150,
     "ruleHits": MessageLookupByLibrary.simpleMessage(
       "Correspondances de règles",
     ),
@@ -2905,14 +2915,14 @@ class MessageLookup extends MessageLookupByLibrary {
       "La règle doit commencer par un type pris en charge, par exemple DOMAIN,example.com,DIRECT",
     ),
     "rules": MessageLookupByLibrary.simpleMessage("Règles"),
-    "rulesCount": m150,
+    "rulesCount": m151,
     "runTime": MessageLookupByLibrary.simpleMessage("Durée d’exécution"),
     "running": MessageLookupByLibrary.simpleMessage("En cours d’exécution"),
     "runtimeConfig": MessageLookupByLibrary.simpleMessage(
       "Configuration d’exécution",
     ),
     "safeMode": MessageLookupByLibrary.simpleMessage("Mode sans échec"),
-    "safeModeAppTitle": m151,
+    "safeModeAppTitle": m152,
     "saturation": MessageLookupByLibrary.simpleMessage("Saturation"),
     "save": MessageLookupByLibrary.simpleMessage("Enregistrer"),
     "saveChanges": MessageLookupByLibrary.simpleMessage(
@@ -2930,9 +2940,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Rechercher pages, nœuds, outils et réglages",
     ),
     "seconds": MessageLookupByLibrary.simpleMessage("secondes"),
-    "secondsCount": m152,
+    "secondsCount": m153,
     "secretKey": MessageLookupByLibrary.simpleMessage("Clé"),
-    "sectionsInEffect": m153,
+    "sectionsInEffect": m154,
     "select": MessageLookupByLibrary.simpleMessage("Sélectionner"),
     "selectAll": MessageLookupByLibrary.simpleMessage("Tout sélectionner"),
     "selectRuleSet": MessageLookupByLibrary.simpleMessage(
@@ -2971,7 +2981,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "server": MessageLookupByLibrary.simpleMessage("Serveur"),
     "serverAddress": MessageLookupByLibrary.simpleMessage("Adresse du serveur"),
-    "serviceAbnormalCount": m154,
+    "serviceAbnormalCount": m155,
     "serviceAllAvailable": MessageLookupByLibrary.simpleMessage(
       "Tout est disponible",
     ),
@@ -2979,7 +2989,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "serviceBlocked": MessageLookupByLibrary.simpleMessage("Bloqué"),
     "serviceCheck": MessageLookupByLibrary.simpleMessage("Vérifier"),
     "serviceCheckAll": MessageLookupByLibrary.simpleMessage("Tout vérifier"),
-    "serviceCheckedAt": m155,
+    "serviceCheckedAt": m156,
     "serviceComingSoon": MessageLookupByLibrary.simpleMessage(
       "Bientôt disponible",
     ),
@@ -3007,8 +3017,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "settingEntries": MessageLookupByLibrary.simpleMessage("réglages"),
     "settings": MessageLookupByLibrary.simpleMessage("Paramètres"),
-    "settingsCount": m156,
-    "shareLinkUnreadable": m157,
+    "settingsCount": m157,
+    "shareLinkUnreadable": m158,
     "shareLinksInvalid": MessageLookupByLibrary.simpleMessage(
       "Aucun proxy n’a pu être lu dans les liens",
     ),
@@ -3039,7 +3049,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "singleShareLinkOnly": MessageLookupByLibrary.simpleMessage(
       "Saisissez un seul lien ici ; pour en modifier plusieurs, utilisez la modification rapide de la liste",
     ),
-    "singleValueTip": m158,
+    "singleValueTip": m159,
     "size": MessageLookupByLibrary.simpleMessage("Taille"),
     "skipCertVerify": MessageLookupByLibrary.simpleMessage(
       "Ignorer la vérification du certificat",
@@ -3159,6 +3169,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "system": MessageLookupByLibrary.simpleMessage("Système"),
     "systemApp": MessageLookupByLibrary.simpleMessage("Apps système"),
     "systemProxy": MessageLookupByLibrary.simpleMessage("Proxy système"),
+    "systemProxyDesc": MessageLookupByLibrary.simpleMessage(
+      "Définir le proxy HTTP du système",
+    ),
     "tab": MessageLookupByLibrary.simpleMessage("Onglet"),
     "tabAnimation": MessageLookupByLibrary.simpleMessage(
       "Animation des onglets",
@@ -3217,20 +3230,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "tproxyPort": MessageLookupByLibrary.simpleMessage("Port TProxy"),
     "traffic": MessageLookupByLibrary.simpleMessage("Trafic"),
     "trafficOverview": MessageLookupByLibrary.simpleMessage("Aperçu du trafic"),
-    "trafficPeak": m159,
-    "trafficPeakDateLine": m160,
-    "trafficPeakLine": m161,
+    "trafficPeak": m160,
+    "trafficPeakDateLine": m161,
+    "trafficPeakLine": m162,
     "trafficProcessing": MessageLookupByLibrary.simpleMessage(
       "Traffic processing",
     ),
     "trafficRanking": MessageLookupByLibrary.simpleMessage(
       "Classement du trafic",
     ),
-    "trafficTotal": m162,
+    "trafficTotal": m163,
     "trafficTrend": MessageLookupByLibrary.simpleMessage("Tendance du trafic"),
     "trafficUsage": MessageLookupByLibrary.simpleMessage("Trafic utilisé"),
     "transport": MessageLookupByLibrary.simpleMessage("Transport"),
-    "transportHeaders": m163,
+    "transportHeaders": m164,
     "tun": MessageLookupByLibrary.simpleMessage("TUN"),
     "tunAuthorizationFailed": MessageLookupByLibrary.simpleMessage(
       "TUN n’a pas pu être autorisé et a donc été désactivé.",
@@ -3278,7 +3291,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Bande passante d’envoi",
     ),
     "url": MessageLookupByLibrary.simpleMessage("URL"),
-    "urlTip": m164,
+    "urlTip": m165,
     "usageDetails": MessageLookupByLibrary.simpleMessage(
       "Détails d’utilisation",
     ),
@@ -3394,8 +3407,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "Needs UDP-capable node",
     ),
     "week": MessageLookupByLibrary.simpleMessage("Semaine"),
-    "weekOfYear": m165,
-    "weeklyRange": m166,
+    "weekOfYear": m166,
+    "weeklyRange": m167,
     "whitelistMode": MessageLookupByLibrary.simpleMessage("Mode liste blanche"),
     "writeToSystem": MessageLookupByLibrary.simpleMessage(
       "Écrire dans le système",
@@ -3403,8 +3416,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "writeToSystemDesc": MessageLookupByLibrary.simpleMessage(
       "Écrire dans le système règle aussi l’horloge système ; Android l’ignore.",
     ),
-    "yearsAgo": m167,
-    "yearsAgoShort": m168,
+    "yearsAgo": m168,
+    "yearsAgoShort": m169,
     "yes": MessageLookupByLibrary.simpleMessage("Oui"),
     "zhCN": MessageLookupByLibrary.simpleMessage("Chinois simplifié"),
   };

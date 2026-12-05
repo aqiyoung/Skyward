@@ -214,8 +214,8 @@ void main() {
       final l = currentAppLocalizations;
 
       expect(find.text(l.trafficProcessing), findsOneWidget);
-      expect(find.text(l.takeoverScope), findsOneWidget);
-      expect(find.text(l.takeoverScopeAlways), findsOneWidget);
+      expect(find.text(l.takeoverScope), findsNothing);
+      expect(find.text(l.takeoverScopeAlways), findsNothing);
       expect(find.text(l.localNetwork), findsOneWidget);
       expect(find.text(l.allowBypass), findsOneWidget);
       expect(find.text(l.perApp), findsOneWidget);
@@ -301,6 +301,17 @@ void main() {
       await tester.tap(find.text(l.reset));
       await tester.pumpAndSettle();
       expect(container.read(patchClashConfigProvider).tun.mtu, 9000);
+    });
+
+    testWidgets('an excessive MTU offers an inline restore', (tester) async {
+      await pumpItem(tester, items().first);
+      final l = currentAppLocalizations;
+
+      expect(find.text(l.mtuFarAboveHint), findsOneWidget);
+      await tester.tap(find.text(l.restoreDefault));
+      await tester.pumpAndSettle();
+
+      expect(container.read(patchClashConfigProvider).tun.mtu, defaultTunMtu);
     });
 
     test('keep-alive rows stay off Android and the mark is Linux only', () {

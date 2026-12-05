@@ -2384,5 +2384,17 @@
   "webrtcFollowRules": "Don't intervene; follow rules",
   "mtuRangeHint": "Suggested 1280–1500",
   "restoreDefault": "Restore default",
-  "bypassDomainRequiresSystemProxy": "Enable system proxy first"
+  "bypassDomainRequiresSystemProxy": "Enable system proxy first",
+  "restartPendingCount": "{count} 件の設定を変更しました。VPN の再起動が必要です",
+  "@restartPendingCount": {
+    "description": "Banner above the network settings: how many changed settings now wait on a VPN restart.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "systemProxyDesc": "システムの HTTP プロキシを設定します",
+  "dnsHijackingDesc": "DNS 解決を Skyward が引き受けます",
+  "mtuFarAboveHint": "現在の値は一般的な 1500 より大幅に大きく、通信断やカクつきの原因になります。"
 }

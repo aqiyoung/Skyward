@@ -13508,6 +13508,48 @@ class AppLocalizations {
       args: [],
     );
   }
+
+  /// `{count, plural, =1{1 setting changed, needs a VPN restart} other{{count} settings changed, need a VPN restart}}`
+  String restartPendingCount(int count) {
+    return Intl.plural(
+      count,
+      one: '1 setting changed, needs a VPN restart',
+      other: '$count settings changed, need a VPN restart',
+      name: 'restartPendingCount',
+      desc: 'Banner above the network settings: how many changed settings now wait on a VPN restart.',
+      args: [count],
+    );
+  }
+
+  /// `Route system HTTP traffic through Skyward`
+  String get systemProxyDesc {
+    return Intl.message(
+      'Route system HTTP traffic through Skyward',
+      name: 'systemProxyDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Skyward answers DNS for the tunnel`
+  String get dnsHijackingDesc {
+    return Intl.message(
+      'Skyward answers DNS for the tunnel',
+      name: 'dnsHijackingDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The current value is far above the usual 1500 and can cause dropped connections or stutter.`
+  String get mtuFarAboveHint {
+    return Intl.message(
+      'The current value is far above the usual 1500 and can cause dropped connections or stutter.',
+      name: 'mtuFarAboveHint',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<AppLocalizations> {

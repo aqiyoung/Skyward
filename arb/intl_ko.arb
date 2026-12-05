@@ -2384,5 +2384,17 @@
   "webrtcFollowRules": "Don't intervene; follow rules",
   "mtuRangeHint": "Suggested 1280–1500",
   "restoreDefault": "Restore default",
-  "bypassDomainRequiresSystemProxy": "Enable system proxy first"
+  "bypassDomainRequiresSystemProxy": "Enable system proxy first",
+  "restartPendingCount": "설정 {count}개를 변경했습니다. VPN을 다시 시작해야 합니다",
+  "@restartPendingCount": {
+    "description": "Banner above the network settings: how many changed settings now wait on a VPN restart.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "systemProxyDesc": "시스템 HTTP 프록시를 설정합니다",
+  "dnsHijackingDesc": "DNS 조회를 Skyward가 처리합니다",
+  "mtuFarAboveHint": "현재 값이 일반적인 1500보다 훨씬 커서 연결 끊김이나 끊김 현상이 생길 수 있습니다."
 }
