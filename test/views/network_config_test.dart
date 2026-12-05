@@ -1,1 +1,1 @@
-/home/user/.doubao/agent_mode/workspace/.sessions/38456274402336514/agents/m_0cwGpiGSXTk/scratch/Skyward/test/views/network_config_test.dart
+https://aka.doubaocdn.com/s/Pcmcw9G9ut
