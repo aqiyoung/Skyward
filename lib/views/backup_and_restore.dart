@@ -13,7 +13,6 @@ import 'package:skyward/providers/app.dart';
 import 'package:skyward/providers/config.dart';
 import 'package:skyward/state.dart';
 import 'package:skyward/ui/icons/icons.dart';
-import 'package:skyward/views/page_large_title.dart';
 import 'package:skyward/ui/ui.dart';
 import 'package:skyward/widgets/config_item.dart';
 import 'package:material_ui/material_ui.dart';
@@ -239,69 +238,62 @@ class _BackupAndRestoreState extends ConsumerState<BackupAndRestore> {
     final l = context.appLocalizations;
     final dav = ref.watch(davSettingProvider);
     final isLoading = ref.watch(loadingProvider(LoadingTag.backup_restore));
-    final statusBarTop = MediaQuery.paddingOf(context).top;
+    // A page reached from the tools list, so it wears the same bar as every
+    // other one: the title sits in the bar, not as a heading in the body.
     return CommonScaffold(
       rowSeparators: false,
       isLoading: isLoading,
       title: l.backupAndRestore,
-      largeTitle: true,
-      body: PageLargeTitle(
-        title: l.backupAndRestore,
-        statusBarTop: statusBarTop,
-        subtitle: Text(
-          l.manageYourData,
-          style: AppTextStyle.subheadline
-              .of(context)
-              .copyWith(color: context.colorScheme.onSurfaceVariant),
+      body: ListView(
+        padding: const EdgeInsets.symmetric(horizontal: 16).copyWith(
+          top: context.cardTopPadding,
+          bottom: 16 + context.bottomInset,
         ),
-        body: ListView(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 16,
-          ).copyWith(bottom: 16 + context.bottomInset),
-          children: [
-            _WebDavCard(
-              dav: dav,
-              connectivity: _davConnection.value,
-              onBind: () => _showAddWebDAV(dav),
-              onTest: _updateDAVClient,
-              onUpload: () => _showCreateBackup(webdav: true),
-              onBrowse: _restoreOnWebDAV,
-              onUnbind: () async {
-                final bound = dav;
-                if (bound == null) return;
-                final ok = await dialogs.showMessage(
-                  title: l.unbind,
-                  message: TextSpan(text: '${bound.user} · ${bound.uri}'),
-                  confirmText: l.unbind,
-                  destructive: true,
-                );
-                if (ok != true || !mounted) return;
-                ref.read(davSettingProvider.notifier).update((_) => null);
-              },
-            ),
-            const SizedBox(height: 16),
-            _LocalCard(
-              onBackup: () => _showCreateBackup(webdav: false),
-              onRestore: _restoreOnLocal,
-            ),
-            const SizedBox(height: 16),
-            _RestoreCard(
-              strategyItems: [
-                ConfigOptionsItem<RestoreStrategy>(
-                  title: (l) => l.restoreStrategy,
-                  options: RestoreStrategy.values,
-                  textBuilder: (strategy) => strategy.label,
-                  selector: appSettingProvider.select(
-                    (state) => state.restoreStrategy,
-                  ),
-                  onChanged: (ref, value) => ref
-                      .read(appSettingProvider.notifier)
-                      .update(
-                        (state) => state.copyWith(restoreStrategy: value),
-                      ),
+        children: [
+          _WebDavCard(
+            dav: dav,
+            connectivity: _davConnection.value,
+            onBind: () => _showAddWebDAV(dav),
+            onTest: _updateDAVClient,
+            onUpload: () => _showCreateBackup(webdav: true),
+            onBrowse: _restoreOnWebDAV,
+            onUnbind: () async {
+              final bound = dav;
+              if (bound == null) return;
+              final ok = await dialogs.showMessage(
+                title: l.unbind,
+                message: TextSpan(text: '${bound.user} · ${bound.uri}'),
+                confirmText: l.unbind,
+                destructive: true,
+              );
+              if (ok != true || !mounted) return;
+              ref.read(davSettingProvider.notifier).update((_) => null);
+            },
+          ),
+          const SizedBox(height: 16),
+          _LocalCard(
+            onBackup: () => _showCreateBackup(webdav: false),
+            onRestore: _restoreOnLocal,
+          ),
+          const SizedBox(height: 16),
+          // Restore settings are ordinary settings rows, so they take the
+          // shared section shape instead of a card with a heading of its own.
+          // The section header brings its own gap above.
+          generateSection(
+            title: l.restoreSettings,
+            items: [
+              ConfigOptionsItem<RestoreStrategy>(
+                title: (l) => l.restoreStrategy,
+                options: RestoreStrategy.values,
+                textBuilder: (strategy) => strategy.label,
+                selector: appSettingProvider.select(
+                  (state) => state.restoreStrategy,
                 ),
-              ],
-              scopeItem: ListItem(
+                onChanged: (ref, value) => ref
+                    .read(appSettingProvider.notifier)
+                    .update((state) => state.copyWith(restoreStrategy: value)),
+              ),
+              ListItem(
                 leading: const IconWell(AppGlyphs.resources),
                 title: Text(l.backupScopeCurrent),
                 subtitle: Text(l.backupScopeAllDesc),
@@ -312,9 +304,10 @@ class _BackupAndRestoreState extends ConsumerState<BackupAndRestore> {
                       .copyWith(color: context.colorScheme.onSurfaceVariant),
                 ),
               ),
-            ),
-          ],
-        ),
+            ],
+          ),
+          const SizedBox(height: 16),
+        ],
       ),
     );
   }
@@ -473,41 +466,6 @@ class _WebDavCard extends StatelessWidget {
                 ],
               ),
             ],
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _RestoreCard extends StatelessWidget {
-  const _RestoreCard({required this.strategyItems, required this.scopeItem});
-
-  final List<Widget> strategyItems;
-  final Widget scopeItem;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.appLocalizations;
-    return Material(
-      color: SurfaceLevel.card.colorOf(context.colorScheme),
-      shape: AppShape.xl,
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(l.restoreSettings, style: AppTextStyle.headline.of(context)),
-            const SizedBox(height: 4),
-            Text(
-              l.restoreStrategy,
-              style: AppTextStyle.caption1
-                  .of(context)
-                  .copyWith(color: context.colorScheme.onSurfaceVariant),
-            ),
-            const SizedBox(height: 8),
-            ...strategyItems,
-            scopeItem,
           ],
         ),
       ),
